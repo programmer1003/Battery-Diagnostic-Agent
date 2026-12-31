@@ -14,6 +14,7 @@ from langchain_openai import ChatOpenAI
 from langchain_huggingface import HuggingFaceEmbeddings
 from dotenv import load_dotenv
 import time
+import uuid
 
 load_dotenv()
 
@@ -48,10 +49,15 @@ def setup_environment():
     session_id = None
     try:
         with open(TEST_CSV_PATH, "rb") as f:
-            res1 = requests.post(f"{BASE_URL}/upload_csv", files={"file": f})
-            if res1.json().get("status") == "success":
-                session_id = res1.json().get("session_id")
-                print(f"✅ 成功获取会话暗号: {session_id}")
+            res1 = requests.post(f"{BASE_URL}/upload_csv", files={"file": f}, timeout=120)
+            res1.raise_for_status()
+            result = res1.json()
+            if result.get("status") != "success":
+                raise RuntimeError(result.get("message", "CSV 上传接口返回失败"))
+            session_id = result.get("session_id")
+            if not session_id:
+                raise RuntimeError("CSV 上传成功但没有返回 session_id")
+            print(f"✅ 成功获取会话暗号: {session_id}")
     except Exception as e:
         print(f"❌ CSV 上传失败，请检查后端是否启动或路径是否正确: {e}")
         return None
@@ -59,9 +65,17 @@ def setup_environment():
     print("⚙️ [初始化] 正在向系统上传 PDF 并编译 LangGraph 大脑...")
     try:
         with open(TEST_PDF_PATH, "rb") as f:
-            res2 = requests.post(f"{BASE_URL}/build_agent", files={"file": f})
-            if res2.json().get("status") == "success":
-                print("✅ 系统大脑编译完成，准备开始考试！\n")
+            res2 = requests.post(
+                f"{BASE_URL}/build_agent",
+                files={"file": f},
+                data={"session_id": session_id},
+                timeout=120,
+            )
+            res2.raise_for_status()
+            result = res2.json()
+            if result.get("status") != "success":
+                raise RuntimeError(result.get("message", "PDF 构建接口返回失败"))
+            print("✅ 系统大脑编译完成，准备开始考试！\n")
     except Exception as e:
         print(f"❌ PDF 上传失败: {e}")
         return None
@@ -82,11 +96,20 @@ def run_evaluation_pipeline(session_id):
         print(f"正在测试问题: {question}")
 
         try:
+            conversation_id = str(uuid.uuid4())
             res = requests.post(
                 f"{BASE_URL}/diagnose",
-                json={"query": question, "session_id": session_id}
+                json={
+                    "query": question,
+                    "session_id": session_id,
+                    "conversation_id": conversation_id,
+                },
+                timeout=180,
             )
+            res.raise_for_status()
             res_json = res.json()
+            if res_json.get("status") != "success":
+                raise RuntimeError(res_json.get("message", "诊断接口返回失败"))
             answer = res_json.get("diagnosis", "系统无响应")
 
             # 🌟 核心替换：抛弃假的模拟数据，接收后端真正查到的 PDF 上下文
@@ -97,13 +120,16 @@ def run_evaluation_pipeline(session_id):
             if real_contexts:
                 print(f"   📜 证据内容预览: {str(real_contexts[0])[:150]}...")
 
-            # 防呆机制：如果这道题模型没查文档（比如闲聊），就塞入原题垫底，防报错
-            if not real_contexts or len(real_contexts) == 0:
-                real_contexts = [item["ground_truth"]]
+            if not real_contexts:
+                print("   ⚠️ 本题没有检索到上下文，将保留为空并跳过虚假证据回填。")
+
+            if not answer or answer == "系统无响应":
+                print("   ⚠️ 本题没有有效回答，跳过该样本。")
+                continue
 
             questions.append(question)
             answers.append(answer)
-            contexts.append(real_contexts)  # 🌟 递给裁判真正的参考资料！
+            contexts.append(real_contexts)
             ground_truths.append(item["ground_truth"])
 
         except Exception as e:
@@ -126,7 +152,9 @@ def run_evaluation_pipeline(session_id):
 
     print("\n⚖️ 数据收集完毕，正在呼叫大模型裁判进行 Ragas 打分...")
 
-    deepseek_key = os.getenv("DEEPSEEK_API_KEY")
+    deepseek_key = os.getenv("DEEPSEEK_API_KEY") or os.getenv("OPENAI_API_KEY")
+    if not deepseek_key:
+        raise RuntimeError("缺少 DEEPSEEK_API_KEY 或 OPENAI_API_KEY，无法运行 Ragas 评测。")
     judge_llm = ChatOpenAI(
         api_key=deepseek_key,
         base_url="https://api.deepseek.com",

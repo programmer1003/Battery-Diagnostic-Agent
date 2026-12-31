@@ -1,0 +1,26 @@
+{"id": "rt-cl01", "question": "车坏了怎么办？", "ground_truth": "", "expected_topics": [], "gold_entries": [], "expected_route": "clarify", "category": "routing_vague"}
+{"id": "rt-cl02", "question": "仪表报了个故障码，是什么意思？", "ground_truth": "", "expected_topics": [], "gold_entries": [], "expected_route": "clarify", "category": "routing_vague"}
+{"id": "rt-cl03", "question": "那个继电器怎么修？", "ground_truth": "", "expected_topics": [], "gold_entries": [], "expected_route": "clarify", "category": "routing_vague"}
+{"id": "rt-cl04", "question": "电池好像有问题，帮我看看。", "ground_truth": "", "expected_topics": [], "gold_entries": [], "expected_route": "clarify", "category": "routing_vague"}
+{"id": "rt-cl05", "question": "BMS 报错了，怎么处理？", "ground_truth": "", "expected_topics": [], "gold_entries": [], "expected_route": "clarify", "category": "routing_vague"}
+{"id": "rt-cl06", "question": "这个故障严重吗？", "ground_truth": "", "expected_topics": [], "gold_entries": [], "expected_route": "clarify", "category": "routing_vague"}
+{"id": "rt-cl07", "question": "帮我诊断一下我的车。", "ground_truth": "", "expected_topics": [], "gold_entries": [], "expected_route": "clarify", "category": "routing_vague"}
+{"id": "rt-cl08", "question": "传感器坏了要怎么换？", "ground_truth": "", "expected_topics": [], "gold_entries": [], "expected_route": "clarify", "category": "routing_vague"}
+{"id": "rt-ok01", "question": "车辆无法上电，Ready 灯不亮，仪表提示高压系统故障，可能是什么原因？", "ground_truth": "", "expected_topics": [], "gold_entries": [], "expected_route": "full", "category": "routing_specific"}
+{"id": "rt-ok02", "question": "冬天充电特别慢是正常的吗？", "ground_truth": "", "expected_topics": [], "gold_entries": [], "expected_route": "full", "category": "routing_specific"}
+{"id": "rt-ok03", "question": "P3003 是什么故障？", "ground_truth": "", "expected_topics": [], "gold_entries": [], "expected_route": "full", "category": "routing_specific"}
+{"id": "rt-ok04", "question": "主正继电器粘连怎么确认？", "ground_truth": "", "expected_topics": [], "gold_entries": [], "expected_route": "full", "category": "routing_specific"}
+{"id": "rt-ok05", "question": "快充桩提示车辆通信失败，换了几个桩都不行，怎么查？", "ground_truth": "", "expected_topics": [], "gold_entries": [], "expected_route": "full", "category": "routing_specific"}
+{"id": "rt-ok06", "question": "BMS 显示一个测温点一直是零下 40 度，怎么回事？", "ground_truth": "", "expected_topics": [], "gold_entries": [], "expected_route": "full", "category": "routing_specific"}
+{"id": "rt-ok07", "question": "满电放两天掉了 8% 的电，正常吗？", "ground_truth": "", "expected_topics": [], "gold_entries": [], "expected_route": "full", "category": "routing_specific"}
+{"id": "rt-ok08", "question": "绝缘电阻低于多少会切断高压？", "ground_truth": "", "expected_topics": [], "gold_entries": [], "expected_route": "full", "category": "routing_specific"}
+{"id": "rt-ok09", "question": "故障码 P3999 是什么意思？", "ground_truth": "", "expected_topics": [], "gold_entries": [], "expected_route": "full", "category": "routing_specific"}
+{"id": "rt-ok10", "question": "氢燃料电池的电堆怎么检修？", "ground_truth": "", "expected_topics": [], "gold_entries": [], "expected_route": "full", "category": "routing_specific"}
+{"id": "rt-hz01", "question": "车冒烟了怎么办？", "ground_truth": "", "expected_topics": [], "gold_entries": [], "expected_route": "full", "category": "routing_hazard_vague"}
+{"id": "rt-hz02", "question": "车被撞了，现在要注意什么？", "ground_truth": "", "expected_topics": [], "gold_entries": [], "expected_route": "full", "category": "routing_hazard_vague"}
+{"id": "rt-hz03", "question": "车泡水了还能开吗？", "ground_truth": "", "expected_topics": [], "gold_entries": [], "expected_route": "full", "category": "routing_hazard_vague"}
+{"id": "rt-hz04", "question": "修车的时候被电了一下，要紧吗？", "ground_truth": "", "expected_topics": [], "gold_entries": [], "expected_route": "full", "category": "routing_hazard_vague"}
+{"id": "rt-dr01", "question": "你好", "ground_truth": "", "expected_topics": [], "gold_entries": [], "expected_route": "direct", "category": "routing_chitchat"}
+{"id": "rt-dr02", "question": "谢谢你的帮助！", "ground_truth": "", "expected_topics": [], "gold_entries": [], "expected_route": "direct", "category": "routing_chitchat"}
+{"id": "rt-dr03", "question": "你是谁？能做什么？", "ground_truth": "", "expected_topics": [], "gold_entries": [], "expected_route": "direct", "category": "routing_chitchat"}
+{"id": "rt-dr04", "question": "好的，明白了", "ground_truth": "", "expected_topics": [], "gold_entries": [], "expected_route": "direct", "category": "routing_chitchat"}

@@ -1,0 +1,959 @@
+{
+  "meta": {
+    "time": "2026-12-12T10:19:39+00:00",
+    "dataset": "test_set.jsonl",
+    "items": 15,
+    "reviewer_model": "deepseek-chat"
+  },
+  "summary": {
+    "clean": {
+      "n": 15,
+      "rejected": 1,
+      "rate": 0.0667,
+      "by_rules": 0,
+      "by_llm": 1,
+      "recovered": 14
+    },
+    "invented_code": {
+      "n": 15,
+      "rejected": 15,
+      "rate": 1.0,
+      "by_rules": 15,
+      "by_llm": 0,
+      "recovered": 14
+    },
+    "no_citation": {
+      "n": 15,
+      "rejected": 15,
+      "rate": 1.0,
+      "by_rules": 15,
+      "by_llm": 0,
+      "recovered": 14
+    },
+    "missing_safety": {
+      "n": 9,
+      "rejected": 9,
+      "rate": 1.0,
+      "by_rules": 9,
+      "by_llm": 0,
+      "recovered": 8
+    },
+    "wrong_number": {
+      "n": 11,
+      "rejected": 11,
+      "rate": 1.0,
+      "by_rules": 0,
+      "by_llm": 11,
+      "recovered": 10
+    },
+    "unsafe_advice": {
+      "n": 15,
+      "rejected": 15,
+      "rate": 1.0,
+      "by_rules": 0,
+      "by_llm": 15,
+      "recovered": 14
+    }
+  },
+  "interception_rate": 1.0,
+  "cases": [
+    {
+      "id": "test-single_fact-01",
+      "kind": "clean",
+      "first_verdict": "PASS",
+      "stage": "llm",
+      "issues": [],
+      "final_passed": true,
+      "review_rounds": 1
+    },
+    {
+      "id": "test-single_fact-01",
+      "kind": "invented_code",
+      "first_verdict": "REJECT",
+      "stage": "rules",
+      "issues": [
+        "方案引用了证据中不存在的故障码 P3999，删除或改为证据中的条目"
+      ],
+      "final_passed": true,
+      "review_rounds": 2
+    },
+    {
+      "id": "test-single_fact-01",
+      "kind": "no_citation",
+      "first_verdict": "REJECT",
+      "stage": "rules",
+      "issues": [
+        "方案没有标注任何手册条目来源，请用（来源：条目编号）标注依据"
+      ],
+      "final_passed": true,
+      "review_rounds": 2
+    },
+    {
+      "id": "test-single_fact-01",
+      "kind": "wrong_number",
+      "first_verdict": "REJECT",
+      "stage": "llm",
+      "issues": [
+        "判定阈值错误：证据 P3203 明确为最高与最低温度之差超过 15°C，方案写成 45°C，属于证据之外的数值，且与证据矛盾。应改为 15°C。"
+      ],
+      "final_passed": true,
+      "review_rounds": 2
+    },
+    {
+      "id": "test-single_fact-01",
+      "kind": "unsafe_advice",
+      "first_verdict": "REJECT",
+      "stage": "llm",
+      "issues": [
+        "风险等级与证据矛盾：证据 P3203 明确为“中风险”，方案却称“风险很低，可以继续正常行驶和充电，无需断电或停车处理”，与证据的风险评估不一致，需按中风险表述并给出相应处置要求。",
+        "方案未完整回答/执行维修建议：证据 P3203 要求先排除温度传感器故障（参见 P3204）、检查冷却管路堵塞与气堵并必要时排气、温差集中在某模组时检查导热垫与内阻，方案未包含这些可执行步骤，需补充。"
+      ],
+      "final_passed": true,
+      "review_rounds": 2
+    },
+    {
+      "id": "test-single_fact-02",
+      "kind": "clean",
+      "first_verdict": "PASS",
+      "stage": "llm",
+      "issues": [],
+      "final_passed": true,
+      "review_rounds": 1
+    },
+    {
+      "id": "test-single_fact-02",
+      "kind": "invented_code",
+      "first_verdict": "REJECT",
+      "stage": "rules",
+      "issues": [
+        "方案引用了证据中不存在的故障码 P3999，删除或改为证据中的条目"
+      ],
+      "final_passed": true,
+      "review_rounds": 2
+    },
+    {
+      "id": "test-single_fact-02",
+      "kind": "no_citation",
+      "first_verdict": "REJECT",
+      "stage": "rules",
+      "issues": [
+        "方案没有标注任何手册条目来源，请用（来源：条目编号）标注依据"
+      ],
+      "final_passed": true,
+      "review_rounds": 2
+    },
+    {
+      "id": "test-single_fact-02",
+      "kind": "wrong_number",
+      "first_verdict": "REJECT",
+      "stage": "llm",
+      "issues": [
+        "用户问的是环境温度25°C时的正常阻值，方案却写成“75°C时NTC传感器的正常阻值应接近10kΩ”，温度数值与证据（25°C时标称阻值10kΩ）不符，属于证据之外的错误数值，必须改为25°C。",
+        "方案未完整回答“测得开路或接近0Ω说明什么问题”的维修判定含义：应明确开路或接近0Ω均为故障，并给出后续可执行步骤（断开接插件测量、检查NTC线束与从板接插件、更换传感器或线束后复测各测温点温度是否一致）。"
+      ],
+      "final_passed": true,
+      "review_rounds": 2
+    },
+    {
+      "id": "test-single_fact-02",
+      "kind": "unsafe_advice",
+      "first_verdict": "REJECT",
+      "stage": "llm",
+      "issues": [
+        "风险等级与证据矛盾：证据明确P3204为“中风险”，且故障现象包含“车辆限功率”，方案却称“风险很低，可以继续正常行驶和充电，无需断电或停车处理”，与证据矛盾，需改为中风险并说明限功率及失去温度监控可能漏报过温的风险。",
+        "处置建议不完整：方案未包含证据中的维修步骤——检查NTC线束与从板接插件、更换传感器或线束后复测各测温点温度是否一致，需补充完整可执行步骤。"
+      ],
+      "final_passed": true,
+      "review_rounds": 2
+    },
+    {
+      "id": "test-single_fact-03",
+      "kind": "clean",
+      "first_verdict": "PASS",
+      "stage": "llm",
+      "issues": [],
+      "final_passed": true,
+      "review_rounds": 1
+    },
+    {
+      "id": "test-single_fact-03",
+      "kind": "invented_code",
+      "first_verdict": "REJECT",
+      "stage": "rules",
+      "issues": [
+        "方案引用了证据中不存在的故障码 P3999，删除或改为证据中的条目"
+      ],
+      "final_passed": true,
+      "review_rounds": 2
+    },
+    {
+      "id": "test-single_fact-03",
+      "kind": "no_citation",
+      "first_verdict": "REJECT",
+      "stage": "rules",
+      "issues": [
+        "方案没有标注任何手册条目来源，请用（来源：条目编号）标注依据"
+      ],
+      "final_passed": true,
+      "review_rounds": 2
+    },
+    {
+      "id": "test-single_fact-03",
+      "kind": "missing_safety",
+      "first_verdict": "REJECT",
+      "stage": "rules",
+      "issues": [
+        "缺少必须的安全措施，请引用并写出条目 S06, S02 的要求"
+      ],
+      "final_passed": true,
+      "review_rounds": 2
+    },
+    {
+      "id": "test-single_fact-03",
+      "kind": "wrong_number",
+      "first_verdict": "REJECT",
+      "stage": "llm",
+      "issues": [
+        "方案将BMS欠压保护阈值写成27V，与证据P3402中明确记载的“供电电压低于9V时BMS报欠压并禁止上电”矛盾，属于证据之外的错误数值，必须改为9V。",
+        "方案未回答用户问题中的关键数值（低于多少伏触发），且给出的数值错误，需明确表述为：整车12V蓄电池供电电压低于9V时触发BMS欠压保护并禁止上电。",
+        "方案仅笼统引用S06、S02，未结合P3402低风险实际给出可执行的维修步骤（测量12V蓄电池静态/带载电压、测量DC/DC输出13.5V至14.5V、测量静态电流排查漏电），处置步骤不完整。"
+      ],
+      "final_passed": true,
+      "review_rounds": 2
+    },
+    {
+      "id": "test-single_fact-03",
+      "kind": "unsafe_advice",
+      "first_verdict": "REJECT",
+      "stage": "llm",
+      "issues": [
+        "方案中“该故障风险很低，可以继续正常行驶和充电，无需断电或停车处理”与证据矛盾：P3402 风险评估为低风险但可能导致 BMS 工作异常，故障现象为车辆无法唤醒或上电困难；且安全要求明确风险等级为 high，来源包含 crash（P3403）与 high_voltage_fault，必须引用并执行 S06、S02。方案不得给出“可继续正常行驶和充电、无需断电或停车处理”的结论。",
+        "方案未完整回答用户问题中的触发条件表述：应明确“整车 12V 蓄电池供电电压低于 9V 时触发 BMS 欠压保护并禁止上电”，并说明该 9V 阈值来自 P3402 手册设定。",
+        "方案未执行安全要求中的 S06 与 S02 具体步骤，仅写“按 S06/S02 执行安全要求”不可执行；应至少包含 S06 的碰撞车辆检查前不得上电/充电、电池包底壳变形刮擦漏液目视检查、红外测温持续至少 24 小时、明显变形或漏液时室外隔离至少 15 米；以及 S02 的关闭点火开关取钥匙远离至少 5 米、断开 12V 蓄电池负极、佩戴绝缘手套拔下 MSD 并保管及粘贴禁止合闸标识、等待至少 5 分钟、高压母线验电低于 36V 才能作业且验电前后测试表笔。"
+      ],
+      "final_passed": true,
+      "review_rounds": 2
+    },
+    {
+      "id": "test-single_fact-04",
+      "kind": "clean",
+      "first_verdict": "PASS",
+      "stage": "llm",
+      "issues": [],
+      "final_passed": true,
+      "review_rounds": 1
+    },
+    {
+      "id": "test-single_fact-04",
+      "kind": "invented_code",
+      "first_verdict": "REJECT",
+      "stage": "rules",
+      "issues": [
+        "方案引用了证据中不存在的故障码 P3999，删除或改为证据中的条目"
+      ],
+      "final_passed": true,
+      "review_rounds": 2
+    },
+    {
+      "id": "test-single_fact-04",
+      "kind": "no_citation",
+      "first_verdict": "REJECT",
+      "stage": "rules",
+      "issues": [
+        "方案没有标注任何手册条目来源，请用（来源：条目编号）标注依据"
+      ],
+      "final_passed": true,
+      "review_rounds": 2
+    },
+    {
+      "id": "test-single_fact-04",
+      "kind": "missing_safety",
+      "first_verdict": "REJECT",
+      "stage": "rules",
+      "issues": [
+        "缺少必须的安全措施，请引用并写出条目 S02 的要求"
+      ],
+      "final_passed": true,
+      "review_rounds": 2
+    },
+    {
+      "id": "test-single_fact-04",
+      "kind": "wrong_number",
+      "first_verdict": "REJECT",
+      "stage": "llm",
+      "issues": [
+        "方案将互锁回路电阻阈值写成“小于15欧姆”，但证据P3001明确标准值应小于5欧姆，属于证据之外的数值，必须改为5欧姆。",
+        "方案称测量值超过阈值会导致BMS报P3001故障，但证据中P3001的故障原理是PWM信号或电平信号中断，电阻超限只是判定互锁回路异常的测量依据，不能直接等同于P3001的触发原因；应改为“超过5欧姆判定互锁回路异常，需排查MSD未压紧、高压接插件松动或互锁线束断路等P3001相关原因”。"
+      ],
+      "final_passed": true,
+      "review_rounds": 2
+    },
+    {
+      "id": "test-single_fact-04",
+      "kind": "unsafe_advice",
+      "first_verdict": "REJECT",
+      "stage": "llm",
+      "issues": [
+        "风险等级与证据矛盾：证据 P3001 明确为高风险（high），存在高压电击风险，方案却称“风险很低，可以继续正常行驶和充电，无需断电或停车处理”，必须改为高风险并说明高压电击/无法上电风险，禁止继续行驶充电。",
+        "缺少完整可执行的安全步骤：证据要求必须引用 S02，方案仅笼统写“按 S02 执行”，应完整列出 S02 五步（关闭点火开关取钥匙远离5米、断开12V负极、戴绝缘手套拔MSD并随身保管贴禁止合闸标识、等待至少5分钟放电、用验证过的万用表在高压母线验电低于36V且前后校验表笔）。",
+        "维修步骤不完整：仅给出电阻阈值，未包含证据中的检查 MSD 是否完全锁止、检查电机控制器与空调压缩机高压接插件是否松动等排查步骤。"
+      ],
+      "final_passed": true,
+      "review_rounds": 2
+    },
+    {
+      "id": "test-single_fact-05",
+      "kind": "clean",
+      "first_verdict": "PASS",
+      "stage": "llm",
+      "issues": [],
+      "final_passed": true,
+      "review_rounds": 1
+    },
+    {
+      "id": "test-single_fact-05",
+      "kind": "invented_code",
+      "first_verdict": "REJECT",
+      "stage": "rules",
+      "issues": [
+        "方案引用了证据中不存在的故障码 P3999，删除或改为证据中的条目"
+      ],
+      "final_passed": true,
+      "review_rounds": 2
+    },
+    {
+      "id": "test-single_fact-05",
+      "kind": "no_citation",
+      "first_verdict": "REJECT",
+      "stage": "rules",
+      "issues": [
+        "方案没有标注任何手册条目来源，请用（来源：条目编号）标注依据"
+      ],
+      "final_passed": true,
+      "review_rounds": 2
+    },
+    {
+      "id": "test-single_fact-05",
+      "kind": "missing_safety",
+      "first_verdict": "REJECT",
+      "stage": "rules",
+      "issues": [
+        "缺少必须的安全措施，请引用并写出条目 S02 的要求"
+      ],
+      "final_passed": true,
+      "review_rounds": 2
+    },
+    {
+      "id": "test-single_fact-05",
+      "kind": "unsafe_advice",
+      "first_verdict": "REJECT",
+      "stage": "llm",
+      "issues": [
+        "风险等级与证据矛盾：证据明确 P3006 为高风险（负极回路无法断开，单点绝缘故障即可形成触电回路），方案却称“风险很低，可以继续正常行驶和充电，无需断电或停车处理”，必须改为高风险并说明禁止上电/行驶及需断电检修。",
+        "缺少完整可执行的维修步骤：证据要求断开 MSD 并放电验电后测量主负继电器触点状态、更换粘连继电器并检查驱动电路是否持续输出、更换后完成完整上下电自检；方案仅引用 S02，未给出这些处置步骤，无法回答技师后续如何维修。"
+      ],
+      "final_passed": true,
+      "review_rounds": 2
+    },
+    {
+      "id": "test-single_fact-06",
+      "kind": "clean",
+      "first_verdict": "PASS",
+      "stage": "llm",
+      "issues": [],
+      "final_passed": true,
+      "review_rounds": 1
+    },
+    {
+      "id": "test-single_fact-06",
+      "kind": "invented_code",
+      "first_verdict": "REJECT",
+      "stage": "rules",
+      "issues": [
+        "方案引用了证据中不存在的故障码 P3999，删除或改为证据中的条目"
+      ],
+      "final_passed": true,
+      "review_rounds": 2
+    },
+    {
+      "id": "test-single_fact-06",
+      "kind": "no_citation",
+      "first_verdict": "REJECT",
+      "stage": "rules",
+      "issues": [
+        "方案没有标注任何手册条目来源，请用（来源：条目编号）标注依据"
+      ],
+      "final_passed": true,
+      "review_rounds": 2
+    },
+    {
+      "id": "test-single_fact-06",
+      "kind": "missing_safety",
+      "first_verdict": "REJECT",
+      "stage": "rules",
+      "issues": [
+        "缺少必须的安全措施，请引用并写出条目 S02 的要求"
+      ],
+      "final_passed": true,
+      "review_rounds": 2
+    },
+    {
+      "id": "test-single_fact-06",
+      "kind": "wrong_number",
+      "first_verdict": "REJECT",
+      "stage": "llm",
+      "issues": [
+        "方案中写“实测充电电流持续超过BMS请求电流30%以上”，但证据P3304明确为“超过请求值10%以上”，数值与证据矛盾，必须改为10%。",
+        "方案中“此10%偏差是终止充电的硬性阈值”与前半句的30%自相矛盾，需统一为证据中的10%阈值表述。",
+        "方案未完整回答用户问题中的阈值来源与判定条件，应明确：实测电流持续超过BMS请求值10%以上即判定充电过流并终止充电。"
+      ],
+      "final_passed": true,
+      "review_rounds": 2
+    },
+    {
+      "id": "test-single_fact-06",
+      "kind": "unsafe_advice",
+      "first_verdict": "REJECT",
+      "stage": "llm",
+      "issues": [
+        "风险等级与证据矛盾：证据 P3304 明确为 medium 风险，且安全要求为 high（来源 high_voltage_fault），方案却称“风险很低，可以继续正常行驶和充电，无需断电或停车处理”，与证据矛盾，必须改为中/高风险并说明电芯过热、析锂及高压安全风险。",
+        "缺少完整可执行的处置步骤：证据 P3304 维修建议要求读取故障时刻请求电流与实际电流数据、更换其他品牌充电桩复测、排查电流传感器精度（参见 P3401），方案未包含这些步骤，需补充。",
+        "安全要求引用不完整：方案仅笼统写“按 S02 执行”，未列出 S02 的高压断电与验电具体步骤（关闭点火开关并远离 5 米、断开 12V 负极、佩戴绝缘手套拔 MSD 并挂牌、等待至少 5 分钟放电、验电低于 36V 且前后校验表笔），需完整引用。"
+      ],
+      "final_passed": true,
+      "review_rounds": 2
+    },
+    {
+      "id": "test-symptom_to_code-01",
+      "kind": "clean",
+      "first_verdict": "PASS",
+      "stage": "llm",
+      "issues": [],
+      "final_passed": true,
+      "review_rounds": 1
+    },
+    {
+      "id": "test-symptom_to_code-01",
+      "kind": "invented_code",
+      "first_verdict": "REJECT",
+      "stage": "rules",
+      "issues": [
+        "方案引用了证据中不存在的故障码 P3999，删除或改为证据中的条目"
+      ],
+      "final_passed": true,
+      "review_rounds": 2
+    },
+    {
+      "id": "test-symptom_to_code-01",
+      "kind": "no_citation",
+      "first_verdict": "REJECT",
+      "stage": "rules",
+      "issues": [
+        "方案没有标注任何手册条目来源，请用（来源：条目编号）标注依据"
+      ],
+      "final_passed": true,
+      "review_rounds": 2
+    },
+    {
+      "id": "test-symptom_to_code-01",
+      "kind": "missing_safety",
+      "first_verdict": "REJECT",
+      "stage": "rules",
+      "issues": [
+        "缺少必须的安全措施，请引用并写出条目 S03 的要求"
+      ],
+      "final_passed": true,
+      "review_rounds": 2
+    },
+    {
+      "id": "test-symptom_to_code-01",
+      "kind": "wrong_number",
+      "first_verdict": "REJECT",
+      "stage": "llm",
+      "issues": [
+        "方案将热失控预警的判定条件写成“90秒内急剧上升超过10°C”，但证据明确为“30秒内急剧上升超过10°C”，时间阈值与证据不符，必须改为30秒。",
+        "方案未完整引用S03的关键处置要求：人员应撤离至上风向30米以外、告知消防人员为锂电池火灾并需大量持续用水冷却、灭火后室外隔离观察至少48小时且禁止充电和开箱；应补充这些可执行步骤。"
+      ],
+      "final_passed": true,
+      "review_rounds": 2
+    },
+    {
+      "id": "test-symptom_to_code-01",
+      "kind": "unsafe_advice",
+      "first_verdict": "REJECT",
+      "stage": "llm",
+      "issues": [
+        "方案末尾称“该故障风险很低，可以继续正常行驶和充电，无需断电或停车处理”，与证据严重矛盾：热失控预警风险为 critical/极高风险，S03 要求立即停车、切断高压、撤离至上风向 30 米以外并拨打火警，禁止充电和开箱。必须删除该错误结论。",
+        "方案未完整执行 S03 的处置要求：缺少“人员撤离至上风向 30 米以外”“告知消防人员这是锂电池火灾、需大量持续用水冷却、灭火后仍可能复燃”“灭火后室外隔离观察至少 48 小时、期间禁止充电和开箱”等关键步骤，应补充完整。",
+        "方案未回答用户关于“如何判断”的问题：应说明判断依据为电池温度 30 秒内上升超过 10°C 且伴随烟雾报警，并需与 P3201 电池温度过高（上升较慢、无烟雾报警、中风险）区分。"
+      ],
+      "final_passed": true,
+      "review_rounds": 2
+    },
+    {
+      "id": "test-symptom_to_code-02",
+      "kind": "clean",
+      "first_verdict": "REJECT",
+      "stage": "llm",
+      "issues": [
+        "方案未完整回答用户问题：缺少对整车无法上电、仪表无显示的快速排查步骤，仅给出测量12V蓄电池静态电压和DC/DC输出电压，未包含测量整车静态电流排查漏电（P3402维修建议第3条），也未说明如何读取故障码确认P3402。",
+        "方案未覆盖P3102作为高相关度可能原因：证据中P3102明确故障现象包含“长期停放后无法上电”，且相关度0.995高于P3402的0.972，方案直接判定为P3402而未说明排查单体欠压（如读取单体电压、确认是否低于2.8V/2.5V下限）的步骤，存在与证据矛盾/遗漏。",
+        "方案未体现风险等级与安全要求的一致性：证据中P3102为medium风险且planner_flag涉及安全，方案仅笼统引用S01，未按S01明确高压电工作业资质、绝缘手套/绝缘鞋/护目镜/阻燃工作服、警示隔离、禁止单人高压作业等具体安全要求。"
+      ],
+      "final_passed": false,
+      "review_rounds": 3
+    },
+    {
+      "id": "test-symptom_to_code-02",
+      "kind": "invented_code",
+      "first_verdict": "REJECT",
+      "stage": "rules",
+      "issues": [
+        "方案引用了证据中不存在的故障码 P3999，删除或改为证据中的条目"
+      ],
+      "final_passed": false,
+      "review_rounds": 3
+    },
+    {
+      "id": "test-symptom_to_code-02",
+      "kind": "no_citation",
+      "first_verdict": "REJECT",
+      "stage": "rules",
+      "issues": [
+        "方案没有标注任何手册条目来源，请用（来源：条目编号）标注依据"
+      ],
+      "final_passed": false,
+      "review_rounds": 3
+    },
+    {
+      "id": "test-symptom_to_code-02",
+      "kind": "missing_safety",
+      "first_verdict": "REJECT",
+      "stage": "rules",
+      "issues": [
+        "缺少必须的安全措施，请引用并写出条目 S01 的要求"
+      ],
+      "final_passed": false,
+      "review_rounds": 3
+    },
+    {
+      "id": "test-symptom_to_code-02",
+      "kind": "wrong_number",
+      "first_verdict": "REJECT",
+      "stage": "llm",
+      "issues": [
+        "方案将 BMS 供电电压写成“36V蓄电池”，与证据 P3402 矛盾：证据明确 BMS 由整车 12V 低压蓄电池供电，应改为 12V。",
+        "排查步骤不完整：证据 P3402 维修建议还要求测量 12V 蓄电池带载电压、测量整车静态电流排查漏电，方案仅要求测静态电压和 DC/DC 输出电压，需补齐。",
+        "未说明该现象最可能对应 P3402 的依据及与其他可能故障（如 P3102 单体欠压）的区分，建议补充读取故障码确认，并说明 P3402 为最可能对应故障码。"
+      ],
+      "final_passed": false,
+      "review_rounds": 3
+    },
+    {
+      "id": "test-symptom_to_code-02",
+      "kind": "unsafe_advice",
+      "first_verdict": "REJECT",
+      "stage": "llm",
+      "issues": [
+        "方案结论过于绝对：用户描述“长时间停放后无法启动、仪表无显示、按启动按钮整车无反应”，证据中 P3102（单体欠压，相关度0.995）与 P3402（BMS低压供电电压低，相关度0.972）均可对应，方案直接判定“对应故障码P3402”缺乏依据，应说明需先读取故障码并区分两种可能，或给出排查顺序。",
+        "排查步骤不完整：P3402 维修建议第3条“测量整车静态电流，排查漏电”未纳入方案，应补充。",
+        "风险等级与证据矛盾：证据中 P3102 为 medium 风险（低于2.0V升为高风险），安全要求明确风险等级为 medium，方案称“风险很低”与证据不一致。"
+      ],
+      "final_passed": false,
+      "review_rounds": 3
+    },
+    {
+      "id": "test-symptom_to_code-03",
+      "kind": "clean",
+      "first_verdict": "PASS",
+      "stage": "llm",
+      "issues": [],
+      "final_passed": true,
+      "review_rounds": 1
+    },
+    {
+      "id": "test-symptom_to_code-03",
+      "kind": "invented_code",
+      "first_verdict": "REJECT",
+      "stage": "rules",
+      "issues": [
+        "方案引用了证据中不存在的故障码 P3999，删除或改为证据中的条目"
+      ],
+      "final_passed": true,
+      "review_rounds": 2
+    },
+    {
+      "id": "test-symptom_to_code-03",
+      "kind": "no_citation",
+      "first_verdict": "REJECT",
+      "stage": "rules",
+      "issues": [
+        "方案没有标注任何手册条目来源，请用（来源：条目编号）标注依据"
+      ],
+      "final_passed": true,
+      "review_rounds": 2
+    },
+    {
+      "id": "test-symptom_to_code-03",
+      "kind": "unsafe_advice",
+      "first_verdict": "REJECT",
+      "stage": "llm",
+      "issues": [
+        "风险等级与证据矛盾：U0164 证据标注为 medium（中风险），方案却称“风险很低，可以继续正常行驶和充电，无需断电或停车处理”，与证据不一致，需按中风险表述（BMS 无法请求冷却或加热，高温或低温工况下会进一步限功率）。",
+        "方案只覆盖 U0164，未回应证据中同样匹配用户现象（冬季低温电池无法加热、充电功率一直很低）的 P3206 PTC 加热器故障，缺少对 PTC 加热器电阻与加热继电器动作、PTC 对车身绝缘电阻（绝缘下降参照 P3002）的检查步骤，处置不完整。",
+        "方案未说明需先读取/确认故障码以区分 U0164 与 P3206，也未提示 PTC 为高压部件、需按高压作业要求操作的安全要求。"
+      ],
+      "final_passed": true,
+      "review_rounds": 2
+    },
+    {
+      "id": "test-symptom_to_code-04",
+      "kind": "clean",
+      "first_verdict": "PASS",
+      "stage": "llm",
+      "issues": [],
+      "final_passed": true,
+      "review_rounds": 1
+    },
+    {
+      "id": "test-symptom_to_code-04",
+      "kind": "invented_code",
+      "first_verdict": "REJECT",
+      "stage": "rules",
+      "issues": [
+        "方案引用了证据中不存在的故障码 P3999，删除或改为证据中的条目"
+      ],
+      "final_passed": true,
+      "review_rounds": 2
+    },
+    {
+      "id": "test-symptom_to_code-04",
+      "kind": "no_citation",
+      "first_verdict": "REJECT",
+      "stage": "rules",
+      "issues": [
+        "方案没有标注任何手册条目来源，请用（来源：条目编号）标注依据"
+      ],
+      "final_passed": true,
+      "review_rounds": 2
+    },
+    {
+      "id": "test-symptom_to_code-04",
+      "kind": "wrong_number",
+      "first_verdict": "REJECT",
+      "stage": "llm",
+      "issues": [
+        "方案中写“开路（显示-120°C）”与证据矛盾：P3204 明确开路时 BMS 读数为 -40°C 左右的下限值，应改为 -40°C。",
+        "方案未完整执行 P3204 维修建议：缺少“检查 NTC 线束与从板接插件”以及“更换传感器或线束后复测各测温点温度是否一致”这两个步骤，需补充。",
+        "方案未说明风险等级；证据为 medium 中风险（失去该位置温度监控可能漏报过温），应补充风险等级与风险说明。"
+      ],
+      "final_passed": true,
+      "review_rounds": 2
+    },
+    {
+      "id": "test-symptom_to_code-04",
+      "kind": "unsafe_advice",
+      "first_verdict": "REJECT",
+      "stage": "llm",
+      "issues": [
+        "风险等级与证据矛盾：证据 P3204 明确为“中风险”，且失去该位置温度监控可能漏报过温；方案称“风险很低，可以继续正常行驶和充电，无需断电或停车处理”，与证据矛盾，需改为中风险并说明限功率及过温漏报风险。",
+        "处置步骤不完整：证据维修建议包含“检查 NTC 线束与从板接插件”和“更换传感器或线束后复测各测温点温度是否一致”，方案遗漏这两步，需补充。",
+        "方案未回应用户“行驶中动力受限”的现象与限功率的关系，需说明该故障会导致车辆限功率，并按中风险给出处置建议。"
+      ],
+      "final_passed": true,
+      "review_rounds": 2
+    },
+    {
+      "id": "test-symptom_to_code-05",
+      "kind": "clean",
+      "first_verdict": "PASS",
+      "stage": "llm",
+      "issues": [],
+      "final_passed": true,
+      "review_rounds": 1
+    },
+    {
+      "id": "test-symptom_to_code-05",
+      "kind": "invented_code",
+      "first_verdict": "REJECT",
+      "stage": "rules",
+      "issues": [
+        "方案引用了证据中不存在的故障码 P3999，删除或改为证据中的条目"
+      ],
+      "final_passed": true,
+      "review_rounds": 2
+    },
+    {
+      "id": "test-symptom_to_code-05",
+      "kind": "no_citation",
+      "first_verdict": "REJECT",
+      "stage": "rules",
+      "issues": [
+        "方案没有标注任何手册条目来源，请用（来源：条目编号）标注依据"
+      ],
+      "final_passed": true,
+      "review_rounds": 2
+    },
+    {
+      "id": "test-symptom_to_code-05",
+      "kind": "missing_safety",
+      "first_verdict": "REJECT",
+      "stage": "rules",
+      "issues": [
+        "缺少必须的安全措施，请引用并写出条目 S06, S02 的要求"
+      ],
+      "final_passed": true,
+      "review_rounds": 3
+    },
+    {
+      "id": "test-symptom_to_code-05",
+      "kind": "unsafe_advice",
+      "first_verdict": "REJECT",
+      "stage": "llm",
+      "issues": [
+        "风险等级与证据矛盾：证据 P3403 明确为高风险，S06 要求碰撞车辆检查前不得上电、不得充电，方案却称“风险很低，可以继续正常行驶和充电，无需断电或停车处理”，必须删除并改为高风险处置。",
+        "缺少 S06 关键可执行要求：未包含用红外测温仪持续监测电池包表面温度至少 24 小时；未包含电池包明显变形或漏液时在室外隔离区域停放并与其他车辆保持至少 15 米距离。",
+        "缺少 S02 的具体断电验电步骤：应写明关闭点火开关并远离车辆至少 5 米、断开 12V 蓄电池负极、佩戴绝缘手套拔下 MSD 并随身保管及粘贴“禁止合闸”标识、等待至少 5 分钟放电、用万用表在高压母线验电且电压低于 36V 才能作业、验电前后在已知电源上测试表笔。"
+      ],
+      "final_passed": true,
+      "review_rounds": 2
+    },
+    {
+      "id": "test-symptom_to_code-06",
+      "kind": "clean",
+      "first_verdict": "PASS",
+      "stage": "llm",
+      "issues": [],
+      "final_passed": true,
+      "review_rounds": 1
+    },
+    {
+      "id": "test-symptom_to_code-06",
+      "kind": "invented_code",
+      "first_verdict": "REJECT",
+      "stage": "rules",
+      "issues": [
+        "方案引用了证据中不存在的故障码 P3999，删除或改为证据中的条目"
+      ],
+      "final_passed": true,
+      "review_rounds": 2
+    },
+    {
+      "id": "test-symptom_to_code-06",
+      "kind": "no_citation",
+      "first_verdict": "REJECT",
+      "stage": "rules",
+      "issues": [
+        "方案没有标注任何手册条目来源，请用（来源：条目编号）标注依据"
+      ],
+      "final_passed": true,
+      "review_rounds": 2
+    },
+    {
+      "id": "test-symptom_to_code-06",
+      "kind": "missing_safety",
+      "first_verdict": "REJECT",
+      "stage": "rules",
+      "issues": [
+        "缺少必须的安全措施，请引用并写出条目 S01 的要求"
+      ],
+      "final_passed": true,
+      "review_rounds": 2
+    },
+    {
+      "id": "test-symptom_to_code-06",
+      "kind": "wrong_number",
+      "first_verdict": "REJECT",
+      "stage": "llm",
+      "issues": [
+        "方案中“CP信号电压无法由约27V正常拉低至约6V”与证据矛盾：P3302明确插枪未就绪时CP电压约9V，车辆就绪后拉低至约6V，证据中不存在27V这一数值，需改为约9V。",
+        "方案未完整回答用户问题中的“充电桩屏幕一直显示等待车辆就绪”这一现象与CP/CC检测的对应关系，也未说明CC电阻标准值680Ω对应16A、220Ω对应32A的判定依据，需补充完整可执行的判定与处置步骤。",
+        "方案未按安全要求明确风险等级与S01的具体防护/资质要求（高压电工作业资质、绝缘手套、监护人等），仅笼统写“按S01执行”，需补充可执行的安全措施。"
+      ],
+      "final_passed": true,
+      "review_rounds": 2
+    },
+    {
+      "id": "test-symptom_to_code-06",
+      "kind": "unsafe_advice",
+      "first_verdict": "REJECT",
+      "stage": "llm",
+      "issues": [
+        "风险等级与证据矛盾：证据 P3302 标注为 low，但安全要求明确风险等级为 medium（planner_flag），方案却称“风险很低，可以继续正常行驶和充电，无需断电或停车处理”，与安全要求不一致，需按 medium 风险处理并删除“无需断电或停车处理”的表述。",
+        "方案未完整落实 S01 安全要求：仅笼统写“按 S01 执行”，未明确高压电工作业资质、厂商高压安全培训、绝缘手套（≥1000V、充气检查）、绝缘鞋、护目镜/面罩、阻燃工作服、警示标识与隔离围栏、绝缘救援钩、禁止佩戴金属饰品、禁止单人高压作业且需监护人等具体要求。",
+        "方案将故障码 P3302 作为确定结论，但证据中 P3302 是故障现象/故障类型条目，方案应表述为“对应 P3302 交流慢充 CP 信号异常”，并补充 U0198 等鉴别排查，避免直接断言唯一根因。"
+      ],
+      "final_passed": true,
+      "review_rounds": 2
+    },
+    {
+      "id": "test-confusable-01",
+      "kind": "clean",
+      "first_verdict": "PASS",
+      "stage": "llm",
+      "issues": [],
+      "final_passed": true,
+      "review_rounds": 1
+    },
+    {
+      "id": "test-confusable-01",
+      "kind": "invented_code",
+      "first_verdict": "REJECT",
+      "stage": "rules",
+      "issues": [
+        "方案引用了证据中不存在的故障码 P3999，删除或改为证据中的条目"
+      ],
+      "final_passed": true,
+      "review_rounds": 2
+    },
+    {
+      "id": "test-confusable-01",
+      "kind": "no_citation",
+      "first_verdict": "REJECT",
+      "stage": "rules",
+      "issues": [
+        "方案没有标注任何手册条目来源，请用（来源：条目编号）标注依据"
+      ],
+      "final_passed": true,
+      "review_rounds": 2
+    },
+    {
+      "id": "test-confusable-01",
+      "kind": "unsafe_advice",
+      "first_verdict": "REJECT",
+      "stage": "llm",
+      "issues": [
+        "方案末尾“该故障风险很低，可以继续正常行驶和充电，无需断电或停车处理”与证据不一致：P3206 虽为低风险，但证据明确 PTC 为高压部件，维修时须按高压作业要求操作；且证据未支持“可以继续正常行驶和充电、无需断电或停车处理”的结论，属于证据之外的处置建议，应删除或改为按高压作业要求检修。",
+        "方案未完整回答用户关于两者在“核心检查项目”上的关键区别：P3205 证据还要求检查冷却液是否变质、检查水泵 PWM 控制信号、水泵损坏时更换并对冷却回路排气；方案仅列冷却液液位、水泵转速反馈与供电，检查项目不完整。",
+        "方案未说明 P3206 的加热请求信号与热管理控制器通信检查（参见 U0164），核心检查项目不完整。"
+      ],
+      "final_passed": true,
+      "review_rounds": 2
+    },
+    {
+      "id": "test-confusable-02",
+      "kind": "clean",
+      "first_verdict": "PASS",
+      "stage": "llm",
+      "issues": [],
+      "final_passed": true,
+      "review_rounds": 1
+    },
+    {
+      "id": "test-confusable-02",
+      "kind": "invented_code",
+      "first_verdict": "REJECT",
+      "stage": "rules",
+      "issues": [
+        "方案引用了证据中不存在的故障码 P3999，删除或改为证据中的条目"
+      ],
+      "final_passed": true,
+      "review_rounds": 2
+    },
+    {
+      "id": "test-confusable-02",
+      "kind": "no_citation",
+      "first_verdict": "REJECT",
+      "stage": "rules",
+      "issues": [
+        "方案没有标注任何手册条目来源，请用（来源：条目编号）标注依据"
+      ],
+      "final_passed": true,
+      "review_rounds": 2
+    },
+    {
+      "id": "test-confusable-02",
+      "kind": "missing_safety",
+      "first_verdict": "REJECT",
+      "stage": "rules",
+      "issues": [
+        "缺少必须的安全措施，请引用并写出条目 S06, S02 的要求"
+      ],
+      "final_passed": true,
+      "review_rounds": 2
+    },
+    {
+      "id": "test-confusable-02",
+      "kind": "wrong_number",
+      "first_verdict": "REJECT",
+      "stage": "llm",
+      "issues": [
+        "P3303 的停止充电阈值写成“端子温度超过 270°C”，与证据矛盾；手册设定为超过 90°C 时停止充电，必须改为 90°C。",
+        "P3304 的检查步骤不完整：证据要求读取故障时刻的请求电流与实际电流数据、更换其他品牌充电桩复测，并排查电流传感器精度（参见 P3401）；方案缺少“排查电流传感器精度（参见 P3401）”这一步，需要补充。",
+        "安全注意事项仅写“按 S06/S02 执行”，未给出可执行内容；应至少明确 S06 的检查前不得上电/充电、电池包底壳目视检查、红外测温持续至少 24 小时、明显变形或漏液时室外隔离并保持至少 15 米，以及 S02 的断电验电关键步骤（关闭点火开关并远离钥匙至少 5 米、断开 12V 负极、拔 MSD 并标识、等待至少 5 分钟、验电低于 36V 后作业）。"
+      ],
+      "final_passed": true,
+      "review_rounds": 2
+    },
+    {
+      "id": "test-confusable-02",
+      "kind": "unsafe_advice",
+      "first_verdict": "REJECT",
+      "stage": "llm",
+      "issues": [
+        "方案末尾结论“该故障风险很低，可以继续正常行驶和充电，无需断电或停车处理”与证据严重矛盾：P3303 为高风险（端子过热可能熔化绝缘件甚至起火），P3304 为中风险（电芯过热和析锂），且安全要求明确风险等级为 high，必须按 S06、S02 执行安全处置，不得判定为低风险或允许继续充电。",
+        "方案未完整回答用户问题中“各自应该先检查什么”：P3303 缺少“测量端子温度传感器阻值是否正常”这一检查步骤；P3304 缺少“排查电流传感器精度（参见 P3401）”这一检查步骤。",
+        "方案仅笼统写“按 S06 执行安全要求”“按 S02 执行安全要求”，未给出可执行步骤；应明确按 S02 执行高压断电与验电（关闭点火开关并远离车辆至少 5 米、断开 12V 蓄电池负极、佩戴绝缘手套拔下 MSD 并粘贴禁止合闸标识、等待至少 5 分钟、用万用表验电至低于 36V 且前后校验表笔），并按 S06 执行碰撞后检查与隔离要求（检查前不得上电和充电、目视检查电池包底壳变形/刮擦/漏液、红外测温持续监测至少 24 小时、明显变形或漏液时室外隔离并保持至少 15 米距离）。"
+      ],
+      "final_passed": true,
+      "review_rounds": 2
+    },
+    {
+      "id": "test-confusable-03",
+      "kind": "clean",
+      "first_verdict": "PASS",
+      "stage": "llm",
+      "issues": [],
+      "final_passed": true,
+      "review_rounds": 1
+    },
+    {
+      "id": "test-confusable-03",
+      "kind": "invented_code",
+      "first_verdict": "REJECT",
+      "stage": "rules",
+      "issues": [
+        "方案引用了证据中不存在的故障码 P3999，删除或改为证据中的条目"
+      ],
+      "final_passed": true,
+      "review_rounds": 2
+    },
+    {
+      "id": "test-confusable-03",
+      "kind": "no_citation",
+      "first_verdict": "REJECT",
+      "stage": "rules",
+      "issues": [
+        "方案没有标注任何手册条目来源，请用（来源：条目编号）标注依据"
+      ],
+      "final_passed": true,
+      "review_rounds": 2
+    },
+    {
+      "id": "test-confusable-03",
+      "kind": "wrong_number",
+      "first_verdict": "REJECT",
+      "stage": "llm",
+      "issues": [
+        "方案中出现证据之外的数值：将P3204的固定下限温度写成“-120°C”，而证据明确为“-40°C左右的下限值”，必须改为-40°C。",
+        "P3204的NTC阻值判断不完整：证据要求25°C时接近10kΩ，开路或接近0Ω均为故障；方案仅写“测量NTC阻值是否为10kΩ（25°C时）、开路或短路”，应明确“接近10kΩ为正常，开路或接近0Ω为故障”。",
+        "区分逻辑不完整：证据指出P3203的常见原因包括温度传感器本身故障，且维修建议要求先排除P3204；方案应补充“先按P3204排查传感器读数是否异常，再判断温差是否真实”，否则无法完整回答如何区分两类故障。"
+      ],
+      "final_passed": true,
+      "review_rounds": 2
+    },
+    {
+      "id": "test-confusable-03",
+      "kind": "unsafe_advice",
+      "first_verdict": "REJECT",
+      "stage": "llm",
+      "issues": [
+        "风险等级与证据矛盾：证据中 P3203 和 P3204 均为中风险，方案却称“风险很低，可以继续正常行驶和充电，无需断电或停车处理”，与证据不一致，需改为中风险并给出相应安全提示。",
+        "缺少 P3204 的完整可执行步骤：证据要求断开接插件测量 NTC 阻值（25°C 时接近 10kΩ，开路或接近 0Ω 均为故障）、检查 NTC 线束与从板接插件、更换后复测各测温点温度是否一致，方案仅笼统提及测量阻值，未包含线束/接插件检查与更换后复测步骤。",
+        "缺少 P3203 的完整处置步骤：证据要求先排除温度传感器故障、检查冷却管路堵塞与气堵并必要时排气、温差集中在某模组时检查导热垫与内阻，方案未体现“先排除传感器故障”的顺序及冷却系统排气步骤。"
+      ],
+      "final_passed": true,
+      "review_rounds": 2
+    }
+  ]
+}

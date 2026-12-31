@@ -175,3 +175,6 @@ chroma.sqlite3
 # 4. 屏蔽临时上传的测试文件
 *.csv
 *.pdf
+evals/results/*.scoring.json
+logs/
+*.jsonl.[0-9]*

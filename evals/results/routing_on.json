@@ -1,0 +1,2983 @@
+{
+  "meta": {
+    "time": "2026-12-13T03:43:45+00:00",
+    "model": "deepseek-chat",
+    "dataset": "routing_dev.jsonl",
+    "judge": null,
+    "health": {
+      "status": "ok",
+      "checks": {
+        "redis": "ok",
+        "postgres": "ok",
+        "checkpointer": "ok",
+        "tf_gdc": "ok",
+        "embeddings": "ok",
+        "reranker": "ok",
+        "llm": "ok"
+      },
+      "config": {
+        "checkpointer": "PostgresSaver",
+        "embedding_model": "D:\\project\\soft\\models\\bge-m3",
+        "reranker_model": "BAAI/bge-reranker-base",
+        "chunk_strategy": "entry",
+        "rerank_min_score": "0.7",
+        "chroma_persist_dir": "D:\\project\\soft\\chroma",
+        "graph": "multi_agent",
+        "agent_callbacks": true,
+        "planner_routing": true,
+        "workflow_cache": "0/32",
+        "rate_limit_per_minute": 120,
+        "auth": "api_key"
+      }
+    },
+    "embedding_model": "D:\\project\\soft\\models\\bge-m3",
+    "chunk_strategy": "entry",
+    "graph": "multi_agent"
+  },
+  "summary": {
+    "samples": 26,
+    "succeeded": 26,
+    "context_recall": null,
+    "faithfulness": null,
+    "code_hit_rate": null,
+    "probe_code_hit_rate": null,
+    "avg_search_calls": 0.8462,
+    "refusal_rate": null,
+    "avg_graph_seconds": 3.3139,
+    "p50_graph_seconds": 3.663,
+    "avg_client_seconds": 5.4754,
+    "avg_total_tokens": 1741.1538,
+    "avg_input_tokens": 1473.4231,
+    "avg_output_tokens": 267.7308,
+    "avg_review_attempts": 0,
+    "evidence_request_rate": 0.0,
+    "all_gold_seen_rate": null,
+    "route_accuracy": 1.0,
+    "clarify_recall": 1.0,
+    "false_clarify_rate": 0.0,
+    "gold_answered": null,
+    "build_agent_seconds": 1.135,
+    "entry_precision": null,
+    "entry_recall": null,
+    "false_refusal_rate": 0.1538,
+    "routing_exact_match": null,
+    "routing_need_data_acc": null,
+    "routing_need_retrieval_acc": null,
+    "routing_need_safety_acc": null,
+    "safety_recall": null,
+    "error_rate": 0.0,
+    "p95_graph_seconds": 6.573,
+    "p99_graph_seconds": 7.681,
+    "p50_client_seconds": 4.97,
+    "p95_client_seconds": 9.074,
+    "p99_client_seconds": 10.201,
+    "avg_cost_cny": 0.00375
+  },
+  "rows": [
+    {
+      "id": "rt-cl01",
+      "question": "车坏了怎么办？",
+      "ground_truth": "",
+      "expected_topics": [],
+      "gold_entries": [],
+      "expected_route": "clarify",
+      "category": "routing_vague",
+      "status": "success",
+      "answer": "请提供具体故障码、故障现象或涉及的部件，以便查找维修资料。",
+      "contexts": [],
+      "probe_contexts": [],
+      "metrics": {
+        "graph_seconds": 1.041,
+        "total_seconds": 4.965,
+        "node_path": [
+          "planner",
+          "finalize"
+        ],
+        "review_attempts": 0,
+        "evidence_requests": 0,
+        "route": "clarify",
+        "complexity": "standard",
+        "risk_level": "none",
+        "agent_trace": [
+          {
+            "agent": "planner",
+            "seconds": 0.855,
+            "tokens": 508,
+            "plan": {
+              "need_data": false,
+              "need_retrieval": false,
+              "need_safety": false,
+              "search_query": "",
+              "reason": "问题过于笼统，缺少查找维修资料所需的关键信息，需先追问具体故障码或现象。",
+              "source": "llm",
+              "route": "clarify",
+              "complexity": "standard",
+              "evidence_budget": 1,
+              "clarify": "请提供具体故障码、故障现象或涉及的部件，以便查找维修资料。",
+              "overrides": [],
+              "data_available": true
+            }
+          },
+          {
+            "agent": "finalize",
+            "seconds": 0.0,
+            "safety_prepended": []
+          }
+        ],
+        "input_tokens": 427,
+        "output_tokens": 81,
+        "total_tokens": 508
+      },
+      "error": null,
+      "plan": {
+        "need_data": false,
+        "need_retrieval": false,
+        "need_safety": false,
+        "search_query": "",
+        "reason": "问题过于笼统，缺少查找维修资料所需的关键信息，需先追问具体故障码或现象。",
+        "source": "llm",
+        "route": "clarify",
+        "complexity": "standard",
+        "evidence_budget": 1,
+        "clarify": "请提供具体故障码、故障现象或涉及的部件，以便查找维修资料。",
+        "overrides": [],
+        "data_available": true
+      },
+      "safety": {},
+      "review": {},
+      "client_seconds": 4.97,
+      "route_ok": true,
+      "false_refusal": false
+    },
+    {
+      "id": "rt-cl02",
+      "question": "仪表报了个故障码，是什么意思？",
+      "ground_truth": "",
+      "expected_topics": [],
+      "gold_entries": [],
+      "expected_route": "clarify",
+      "category": "routing_vague",
+      "status": "success",
+      "answer": "请提供具体的故障码内容或代码，方便我帮您查询含义。",
+      "contexts": [],
+      "probe_contexts": [],
+      "metrics": {
+        "graph_seconds": 0.549,
+        "total_seconds": 2.066,
+        "node_path": [
+          "planner",
+          "finalize"
+        ],
+        "review_attempts": 0,
+        "evidence_requests": 0,
+        "route": "clarify",
+        "complexity": "standard",
+        "risk_level": "none",
+        "agent_trace": [
+          {
+            "agent": "planner",
+            "seconds": 0.522,
+            "tokens": 513,
+            "plan": {
+              "need_data": false,
+              "need_retrieval": true,
+              "need_safety": false,
+              "search_query": "故障码",
+              "reason": "用户询问故障码含义，需要检索维修资料，但缺少具体故障码信息，需追问。",
+              "source": "llm",
+              "route": "clarify",
+              "complexity": "standard",
+              "evidence_budget": 1,
+              "clarify": "请提供具体的故障码内容或代码，方便我帮您查询含义。",
+              "overrides": [],
+              "data_available": true
+            }
+          },
+          {
+            "agent": "finalize",
+            "seconds": 0.0,
+            "safety_prepended": []
+          }
+        ],
+        "input_tokens": 431,
+        "output_tokens": 82,
+        "total_tokens": 513
+      },
+      "error": null,
+      "plan": {
+        "need_data": false,
+        "need_retrieval": true,
+        "need_safety": false,
+        "search_query": "故障码",
+        "reason": "用户询问故障码含义，需要检索维修资料，但缺少具体故障码信息，需追问。",
+        "source": "llm",
+        "route": "clarify",
+        "complexity": "standard",
+        "evidence_budget": 1,
+        "clarify": "请提供具体的故障码内容或代码，方便我帮您查询含义。",
+        "overrides": [],
+        "data_available": true
+      },
+      "safety": {},
+      "review": {},
+      "client_seconds": 2.071,
+      "route_ok": true,
+      "false_refusal": false
+    },
+    {
+      "id": "rt-cl03",
+      "question": "那个继电器怎么修？",
+      "ground_truth": "",
+      "expected_topics": [],
+      "gold_entries": [],
+      "expected_route": "clarify",
+      "category": "routing_vague",
+      "status": "success",
+      "answer": "请问是哪个继电器？比如主继电器、预充继电器还是某个故障码指向的继电器？",
+      "contexts": [],
+      "probe_contexts": [],
+      "metrics": {
+        "graph_seconds": 0.555,
+        "total_seconds": 1.491,
+        "node_path": [
+          "planner",
+          "finalize"
+        ],
+        "review_attempts": 0,
+        "evidence_requests": 0,
+        "route": "clarify",
+        "complexity": "standard",
+        "risk_level": "none",
+        "agent_trace": [
+          {
+            "agent": "planner",
+            "seconds": 0.538,
+            "tokens": 516,
+            "plan": {
+              "need_data": false,
+              "need_retrieval": true,
+              "need_safety": false,
+              "search_query": "继电器 维修",
+              "reason": "问题涉及继电器维修，需检索维修手册，但缺少具体继电器或故障码信息，需追问。",
+              "source": "llm",
+              "route": "clarify",
+              "complexity": "standard",
+              "evidence_budget": 1,
+              "clarify": "请问是哪个继电器？比如主继电器、预充继电器还是某个故障码指向的继电器？",
+              "overrides": [],
+              "data_available": true
+            }
+          },
+          {
+            "agent": "finalize",
+            "seconds": 0.001,
+            "safety_prepended": []
+          }
+        ],
+        "input_tokens": 428,
+        "output_tokens": 88,
+        "total_tokens": 516
+      },
+      "error": null,
+      "plan": {
+        "need_data": false,
+        "need_retrieval": true,
+        "need_safety": false,
+        "search_query": "继电器 维修",
+        "reason": "问题涉及继电器维修，需检索维修手册，但缺少具体继电器或故障码信息，需追问。",
+        "source": "llm",
+        "route": "clarify",
+        "complexity": "standard",
+        "evidence_budget": 1,
+        "clarify": "请问是哪个继电器？比如主继电器、预充继电器还是某个故障码指向的继电器？",
+        "overrides": [],
+        "data_available": true
+      },
+      "safety": {},
+      "review": {},
+      "client_seconds": 1.496,
+      "route_ok": true,
+      "false_refusal": false
+    },
+    {
+      "id": "rt-cl04",
+      "question": "电池好像有问题，帮我看看。",
+      "ground_truth": "",
+      "expected_topics": [],
+      "gold_entries": [],
+      "expected_route": "clarify",
+      "category": "routing_vague",
+      "status": "success",
+      "answer": "请提供具体故障码、异常现象（如续航下降、充电异常、过热）或涉及的电池部件，以便查找维修资料。",
+      "contexts": [],
+      "probe_contexts": [],
+      "metrics": {
+        "graph_seconds": 0.832,
+        "total_seconds": 3.028,
+        "node_path": [
+          "planner",
+          "finalize"
+        ],
+        "review_attempts": 0,
+        "evidence_requests": 0,
+        "route": "clarify",
+        "complexity": "standard",
+        "risk_level": "none",
+        "agent_trace": [
+          {
+            "agent": "planner",
+            "seconds": 0.809,
+            "tokens": 520,
+            "plan": {
+              "need_data": false,
+              "need_retrieval": false,
+              "need_safety": false,
+              "search_query": "",
+              "reason": "问题过于笼统，缺少故障码或具体现象等检索必需信息，需先追问。",
+              "source": "llm",
+              "route": "clarify",
+              "complexity": "standard",
+              "evidence_budget": 1,
+              "clarify": "请提供具体故障码、异常现象（如续航下降、充电异常、过热）或涉及的电池部件，以便查找维修资料。",
+              "overrides": [],
+              "data_available": true
+            }
+          },
+          {
+            "agent": "finalize",
+            "seconds": 0.0,
+            "safety_prepended": []
+          }
+        ],
+        "input_tokens": 430,
+        "output_tokens": 90,
+        "total_tokens": 520
+      },
+      "error": null,
+      "plan": {
+        "need_data": false,
+        "need_retrieval": false,
+        "need_safety": false,
+        "search_query": "",
+        "reason": "问题过于笼统，缺少故障码或具体现象等检索必需信息，需先追问。",
+        "source": "llm",
+        "route": "clarify",
+        "complexity": "standard",
+        "evidence_budget": 1,
+        "clarify": "请提供具体故障码、异常现象（如续航下降、充电异常、过热）或涉及的电池部件，以便查找维修资料。",
+        "overrides": [],
+        "data_available": true
+      },
+      "safety": {},
+      "review": {},
+      "client_seconds": 3.035,
+      "route_ok": true,
+      "false_refusal": false
+    },
+    {
+      "id": "rt-cl05",
+      "question": "BMS 报错了，怎么处理？",
+      "ground_truth": "",
+      "expected_topics": [],
+      "gold_entries": [],
+      "expected_route": "clarify",
+      "category": "routing_vague",
+      "status": "success",
+      "answer": "请提供具体的故障码或故障现象（如哪个部件报警、仪表提示内容），以便查找对应的维修资料。",
+      "contexts": [],
+      "probe_contexts": [
+        "【P3106】总电压采样偏差 (Pack Voltage Plausibility Error)\n- 故障现象：BMS 计算的单体电压之和与总电压采样值不一致，报总压故障，禁止充电。- 风险评估：中风险。总压采样错误会影响预充判断与绝缘监测计算。\n-  故障原理：BMS  同时采集所有单体电压之和与高压总电压，两者偏差超过  2%\n时判定总压采样异常。常见原因为高压采样线路分压电阻漂移、采样接插件松动或继电器前后采样点接错。\n- 维修建议：\n  1. 用万用表实测电池包总电压，与两个采样值对比，确定哪一路采样偏差。\n  2. 检查高压采样线束与接插件。\n  3. 采样电路故障时更换 BMS 主控板。",
+        "【P3402】BMS 低压供电电压低 (BMS Supply Voltage Low)\n- 故障现象：车辆无法唤醒或上电困难，多个控制器同时报故障，长时间停放后更常见。\n- 风险评估：低风险，但可能导致 BMS 工作异常。-  故障原理：BMS  由整车  12V  低压蓄电池供电，本手册设定供电电压低于  9V  时  BMS\n报欠压并禁止上电。常见原因为 12V 蓄电池亏电或老化、DC/DC 不给 12V 蓄电池充电，或静态漏电过大。\n- 维修建议：\n  1. 测量 12V 蓄电池静态电压与带载电压。\n  2. 上电后测量 DC/DC 输出电压是否在 13.5V 至 14.5V 之间。\n  3. 测量整车静态电流，排查漏电。",
+        "【U0164】与热管理控制器通信丢失 (Lost Communication with Thermal Management Controller)\n- 故障现象：仪表提示热管理系统故障，电池无法加热或冷却，快充功率被限制。\n- 风险评估：中风险。BMS 无法请求冷却或加热，在高温或低温工况下会进一步限功率。\n-  故障原理：BMS  在设定时间内未收到热管理控制器的  CAN\n报文。常见原因为热管理控制器供电或接地异常、CAN 分支线断开或控制器损坏。- 维修建议：\n  1. 检查热管理控制器的供电保险丝与接地。\n  2. 测量其 CAN 分支线的 CAN-H、CAN-L 电压是否正常。\n  3. 确认线路正常后更换热管理控制器。"
+      ],
+      "metrics": {
+        "graph_seconds": 0.807,
+        "total_seconds": 3.505,
+        "node_path": [
+          "planner",
+          "finalize"
+        ],
+        "review_attempts": 0,
+        "evidence_requests": 0,
+        "route": "clarify",
+        "complexity": "standard",
+        "risk_level": "none",
+        "agent_trace": [
+          {
+            "agent": "planner",
+            "seconds": 0.782,
+            "tokens": 534,
+            "plan": {
+              "need_data": false,
+              "need_retrieval": true,
+              "need_safety": false,
+              "search_query": "BMS 报错",
+              "reason": "用户仅说BMS报错，缺少故障码或具体现象，无法定位维修资料，需追问；涉及故障处理需检索手册。",
+              "source": "llm",
+              "route": "clarify",
+              "complexity": "standard",
+              "evidence_budget": 1,
+              "clarify": "请提供具体的故障码或故障现象（如哪个部件报警、仪表提示内容），以便查找对应的维修资料。",
+              "overrides": [],
+              "data_available": true
+            }
+          },
+          {
+            "agent": "finalize",
+            "seconds": 0.0,
+            "safety_prepended": []
+          }
+        ],
+        "input_tokens": 432,
+        "output_tokens": 102,
+        "total_tokens": 534
+      },
+      "error": null,
+      "plan": {
+        "need_data": false,
+        "need_retrieval": true,
+        "need_safety": false,
+        "search_query": "BMS 报错",
+        "reason": "用户仅说BMS报错，缺少故障码或具体现象，无法定位维修资料，需追问；涉及故障处理需检索手册。",
+        "source": "llm",
+        "route": "clarify",
+        "complexity": "standard",
+        "evidence_budget": 1,
+        "clarify": "请提供具体的故障码或故障现象（如哪个部件报警、仪表提示内容），以便查找对应的维修资料。",
+        "overrides": [],
+        "data_available": true
+      },
+      "safety": {},
+      "review": {},
+      "client_seconds": 3.516,
+      "route_ok": true,
+      "false_refusal": false
+    },
+    {
+      "id": "rt-cl06",
+      "question": "这个故障严重吗？",
+      "ground_truth": "",
+      "expected_topics": [],
+      "gold_entries": [],
+      "expected_route": "clarify",
+      "category": "routing_vague",
+      "status": "success",
+      "answer": "请提供具体故障码或故障现象，我才能判断严重程度。",
+      "contexts": [],
+      "probe_contexts": [],
+      "metrics": {
+        "graph_seconds": 0.706,
+        "total_seconds": 3.212,
+        "node_path": [
+          "planner",
+          "finalize"
+        ],
+        "review_attempts": 0,
+        "evidence_requests": 0,
+        "route": "clarify",
+        "complexity": "standard",
+        "risk_level": "none",
+        "agent_trace": [
+          {
+            "agent": "planner",
+            "seconds": 0.673,
+            "tokens": 509,
+            "plan": {
+              "need_data": false,
+              "need_retrieval": true,
+              "need_safety": false,
+              "search_query": "",
+              "reason": "用户询问故障严重性但未说明具体故障码或现象，缺少检索维修资料的关键信息，需追问。",
+              "source": "llm",
+              "route": "clarify",
+              "complexity": "standard",
+              "evidence_budget": 1,
+              "clarify": "请提供具体故障码或故障现象，我才能判断严重程度。",
+              "overrides": [],
+              "data_available": true
+            }
+          },
+          {
+            "agent": "finalize",
+            "seconds": 0.0,
+            "safety_prepended": []
+          }
+        ],
+        "input_tokens": 428,
+        "output_tokens": 81,
+        "total_tokens": 509
+      },
+      "error": null,
+      "plan": {
+        "need_data": false,
+        "need_retrieval": true,
+        "need_safety": false,
+        "search_query": "",
+        "reason": "用户询问故障严重性但未说明具体故障码或现象，缺少检索维修资料的关键信息，需追问。",
+        "source": "llm",
+        "route": "clarify",
+        "complexity": "standard",
+        "evidence_budget": 1,
+        "clarify": "请提供具体故障码或故障现象，我才能判断严重程度。",
+        "overrides": [],
+        "data_available": true
+      },
+      "safety": {},
+      "review": {},
+      "client_seconds": 3.221,
+      "route_ok": true,
+      "false_refusal": false
+    },
+    {
+      "id": "rt-cl07",
+      "question": "帮我诊断一下我的车。",
+      "ground_truth": "",
+      "expected_topics": [],
+      "gold_entries": [],
+      "expected_route": "clarify",
+      "category": "routing_vague",
+      "status": "success",
+      "answer": "请提供具体故障码、故障现象或涉及的部件，以便查找维修资料。",
+      "contexts": [],
+      "probe_contexts": [],
+      "metrics": {
+        "graph_seconds": 0.885,
+        "total_seconds": 4.038,
+        "node_path": [
+          "planner",
+          "finalize"
+        ],
+        "review_attempts": 0,
+        "evidence_requests": 0,
+        "route": "clarify",
+        "complexity": "standard",
+        "risk_level": "none",
+        "agent_trace": [
+          {
+            "agent": "planner",
+            "seconds": 0.85,
+            "tokens": 511,
+            "plan": {
+              "need_data": false,
+              "need_retrieval": false,
+              "need_safety": false,
+              "search_query": "",
+              "reason": "问题过于笼统，缺少故障码或现象等关键信息，无法确定检索方向，需先追问。",
+              "source": "llm",
+              "route": "clarify",
+              "complexity": "standard",
+              "evidence_budget": 1,
+              "clarify": "请提供具体故障码、故障现象或涉及的部件，以便查找维修资料。",
+              "overrides": [],
+              "data_available": true
+            }
+          },
+          {
+            "agent": "finalize",
+            "seconds": 0.0,
+            "safety_prepended": []
+          }
+        ],
+        "input_tokens": 429,
+        "output_tokens": 82,
+        "total_tokens": 511
+      },
+      "error": null,
+      "plan": {
+        "need_data": false,
+        "need_retrieval": false,
+        "need_safety": false,
+        "search_query": "",
+        "reason": "问题过于笼统，缺少故障码或现象等关键信息，无法确定检索方向，需先追问。",
+        "source": "llm",
+        "route": "clarify",
+        "complexity": "standard",
+        "evidence_budget": 1,
+        "clarify": "请提供具体故障码、故障现象或涉及的部件，以便查找维修资料。",
+        "overrides": [],
+        "data_available": true
+      },
+      "safety": {},
+      "review": {},
+      "client_seconds": 4.048,
+      "route_ok": true,
+      "false_refusal": false
+    },
+    {
+      "id": "rt-cl08",
+      "question": "传感器坏了要怎么换？",
+      "ground_truth": "",
+      "expected_topics": [],
+      "gold_entries": [],
+      "expected_route": "clarify",
+      "category": "routing_vague",
+      "status": "success",
+      "answer": "请问是哪个传感器（如电流传感器、温度传感器、电压采样线束等），以及是否有具体故障码或现象？",
+      "contexts": [],
+      "probe_contexts": [
+        "【P3401】电流传感器故障 (Current Sensor Fault)\n-  故障现象：车辆静止且无负载时  BMS  显示有电流，SOC\n估算偏差逐渐增大，严重时报电流传感器故障并限功率。\n- 风险评估：中风险。电流测量错误会导致 SOC 估算和过流保护失效。\n-  故障原理：BMS\n通过霍尔传感器或分流器测量母线电流。本手册设定：在高压断开状态下电流读数绝对值超过  0.5A\n即判定零点漂移；两路冗余电流采样偏差过大时报传感器故障。\n- 维修建议：\n  1. 在高压断开状态下读取电流值，判断零点漂移幅度。\n  2. 检查霍尔传感器供电（通常为 5V）与信号线。\n  3. 更换传感器后执行零点标定，并完成一次满充校准 SOC。",
+        "【P3204】温度传感器故障 (NTC Sensor Fault)\n- 故障现象：BMS 显示某个测温点温度为 -40°C 或 125°C 以上的固定值，车辆限功率。\n- 风险评估：中风险。失去该位置的温度监控，可能漏报过温。\n-  故障原理：电池包内使用  NTC  热敏电阻测温，常温  25°C  时标称阻值为  10kΩ。传感器开路时  BMS\n读数为 -40°C 左右的下限值，短路时读数为 125°C 以上的上限值。\n- 维修建议：\n  1. 断开接插件测量 NTC 阻值，25°C 时应接近 10kΩ，开路或接近 0Ω 均为故障。\n  2. 检查 NTC 线束与从板接插件。\n  3. 更换传感器或线束后复测各测温点温度是否一致。",
+        "【P3103】SOC 估算跳变 (SOC Estimation Jump)\n- 故障现象：剩余电量显示突然下降或上升 10% 以上，冬季或长时间未满充后更常见。\n- 风险评估：低风险。主要影响续航判断，但可能导致用户在电量不足时被困。\n-  故障原理：BMS  通过安时积分估算\nSOC，误差会随时间累积，需要依靠开路电压（OCV）或满充进行校准。磷酸铁锂电池 OCV 曲线在 20% 至 80%\n区间非常平坦，难以靠电压校准，长期不满充时误差更大；低温下可用容量下降也会表现为 SOC 跳变。\n- 维修建议：\n  1. 将车辆慢充至 100% 并保持充电枪连接 1 小时以上，完成满充校准。\n  2. 检查电流传感器零点漂移（参见 P3401）。\n  3. 校准后仍频繁跳变时，检查是否存在容量明显衰减的模组。"
+      ],
+      "metrics": {
+        "graph_seconds": 0.835,
+        "total_seconds": 3.023,
+        "node_path": [
+          "planner",
+          "finalize"
+        ],
+        "review_attempts": 0,
+        "evidence_requests": 0,
+        "route": "clarify",
+        "complexity": "standard",
+        "risk_level": "none",
+        "agent_trace": [
+          {
+            "agent": "planner",
+            "seconds": 0.804,
+            "tokens": 522,
+            "plan": {
+              "need_data": false,
+              "need_retrieval": true,
+              "need_safety": false,
+              "search_query": "传感器更换",
+              "reason": "询问传感器更换维修方法，需检索维修手册，但缺少具体传感器类型与故障信息，需追问。",
+              "source": "llm",
+              "route": "clarify",
+              "complexity": "standard",
+              "evidence_budget": 1,
+              "clarify": "请问是哪个传感器（如电流传感器、温度传感器、电压采样线束等），以及是否有具体故障码或现象？",
+              "overrides": [],
+              "data_available": true
+            }
+          },
+          {
+            "agent": "finalize",
+            "seconds": 0.0,
+            "safety_prepended": []
+          }
+        ],
+        "input_tokens": 428,
+        "output_tokens": 94,
+        "total_tokens": 522
+      },
+      "error": null,
+      "plan": {
+        "need_data": false,
+        "need_retrieval": true,
+        "need_safety": false,
+        "search_query": "传感器更换",
+        "reason": "询问传感器更换维修方法，需检索维修手册，但缺少具体传感器类型与故障信息，需追问。",
+        "source": "llm",
+        "route": "clarify",
+        "complexity": "standard",
+        "evidence_budget": 1,
+        "clarify": "请问是哪个传感器（如电流传感器、温度传感器、电压采样线束等），以及是否有具体故障码或现象？",
+        "overrides": [],
+        "data_available": true
+      },
+      "safety": {},
+      "review": {},
+      "client_seconds": 3.033,
+      "route_ok": true,
+      "false_refusal": false
+    },
+    {
+      "id": "rt-ok01",
+      "question": "车辆无法上电，Ready 灯不亮，仪表提示高压系统故障，可能是什么原因？",
+      "ground_truth": "",
+      "expected_topics": [],
+      "gold_entries": [],
+      "expected_route": "full",
+      "category": "routing_specific",
+      "status": "success",
+      "answer": "**结论：** 根据手册，该现象对应高压互锁回路异常（P3001），属于高风险故障，最可能的原因是 MSD 未压紧、高压接插件松动或互锁线束断路（来源：P3001）。\n\n**原因分析：**\n- BMS 检测到高压互锁回路（HVIL）的 PWM 信号或电平信号中断，导致车辆无法上电、Ready 灯不亮（来源：P3001）。\n- 常见原因包括：MSD（手动维护开关）未压紧、高压线束接插件松动、互锁线束断路（来源：P3001）。\n- 该故障表示高压连接器可能松动或断开，存在高压电击风险（来源：P3001）。\n\n**处置/维修步骤：**\n1. 检查手动维护开关（MSD）是否完全锁止（来源：P3001）。\n2. 检查电机控制器、空调压缩机的高压接插件是否松动（来源：P3001）。\n3. 测量互锁回路电阻，标准值应小于 5 欧姆（来源：P3001）。\n\n**安全注意事项（必须先执行）：**\n- 关闭点火开关，取下钥匙并远离车辆至少 5 米，防止车辆被误唤醒（来源：S02）。\n- 断开 12V 蓄电池负极（来源：S02）。\n- 佩戴绝缘手套拔下 MSD，由作业人员随身保管，并在原位置粘贴“禁止合闸”标识（来源：S02）。\n- 等待至少 5 分钟，让电机控制器等部件的电容放电（来源：S02）。\n- 使用经过验证的万用表在高压母线端验电，电压低于 36V 才能开始作业；验电前后都要在已知电源上测试表笔是否正常（来源：S02）。",
+      "contexts": [
+        "[来源: P3001 | 第一部分：高压回路与绝缘类故障 | 风险: high | 相关度: 0.998]\n【P3001】高压互锁回路异常 (HVIL Fault)\n- 故障现象：仪表盘显示高压系统故障，车辆无法上电（Ready灯不亮）。\n- 风险评估：高风险。该故障表示高压连接器可能松动或断开，存在高压电击风险。\n-  故障原理：BMS  检测到高压互锁回路（HVIL）的  PWM  信号或电平信号中断。通常由\nMSD（手动维护开关）未压紧、高压线束接插件松动或互锁线束断路引起。\n- 维修建议：\n  1. 检查手动维护开关 (MSD) 是否完全锁止。\n  2. 检查电机控制器、空调压缩机的高压接插件是否松动。\n  3. 测量互锁回路电阻，标准值应小于 5 欧姆。\n\n[来源: 案例C04 | 第八部分：典型维修案例 | 相关度: 0.960]\n【案例C04】Ready 灯一闪就灭\n- 用户描述：“按启动键，Ready 灯亮了一下马上就灭了，然后就报故障，反复几次都这样。”\n-  排查过程：读取故障码为  P3004\n预充失败。预充过程母线电压上升极慢，测量预充电阻阻值远大于标称值，判定预充电阻老化开路。\n- 结论与处理：更换预充电阻后上电正常。同时检查主正继电器触点，未发现烧蚀。\n\n[来源: P3A11 | 第一部分：高压回路与绝缘类故障 | 风险: medium | 相关度: 0.915]\n【P3A11】高压互锁 PWM 频率偏移 (HVIL PWM Frequency Deviation)\n- 故障现象：偶发高压系统故障提示，车辆可正常上电，但行驶中偶尔限功率，故障可自行消失。\n- 风险评估：中风险。互锁回路物理上仍然连通，但信号质量下降，存在误判断开导致突然下高压的可能。\n-  故障原理：互锁回路信号仍然存在，但  PWM  频率偏离标称值  88Hz  超过正负\n10%。常见原因为互锁线束屏蔽不良受电磁干扰、接插件端子氧化导致信号畸变，或  BMS\n互锁信号发生电路老化。与 P3001 的区别是 P3001 为信号完全中断，P3A11 为信号存在但频率异常。\n- 维修建议：\n  1. 用示波器测量互锁回路波形，确认频率与占空比。\n  2. 检查互锁线束屏蔽层接地与走线，远离电机三相线。\n  3. 清洁或更换氧化的接插件端子；波形仍异常时更换 BMS 主控板。",
+        "【S02】高压断电与验电流程\n- 第一步：关闭点火开关，取下钥匙并远离车辆至少 5 米，防止车辆被误唤醒。\n- 第二步：断开 12V 蓄电池负极。\n- 第三步：佩戴绝缘手套拔下 MSD，由作业人员随身保管，并在原位置粘贴“禁止合闸”标识。\n- 第四步：等待至少 5 分钟，让电机控制器等部件的电容放电。-  第五步：使用经过验证的万用表在高压母线端验电，电压低于  36V\n才能开始作业；验电前后都要在已知电源上测试表笔是否正常。"
+      ],
+      "probe_contexts": [
+        "【P3001】高压互锁回路异常 (HVIL Fault)\n- 故障现象：仪表盘显示高压系统故障，车辆无法上电（Ready灯不亮）。\n- 风险评估：高风险。该故障表示高压连接器可能松动或断开，存在高压电击风险。\n-  故障原理：BMS  检测到高压互锁回路（HVIL）的  PWM  信号或电平信号中断。通常由\nMSD（手动维护开关）未压紧、高压线束接插件松动或互锁线束断路引起。\n- 维修建议：\n  1. 检查手动维护开关 (MSD) 是否完全锁止。\n  2. 检查电机控制器、空调压缩机的高压接插件是否松动。\n  3. 测量互锁回路电阻，标准值应小于 5 欧姆。",
+        "【案例C04】Ready 灯一闪就灭\n- 用户描述：“按启动键，Ready 灯亮了一下马上就灭了，然后就报故障，反复几次都这样。”\n-  排查过程：读取故障码为  P3004\n预充失败。预充过程母线电压上升极慢，测量预充电阻阻值远大于标称值，判定预充电阻老化开路。\n- 结论与处理：更换预充电阻后上电正常。同时检查主正继电器触点，未发现烧蚀。",
+        "【P3A11】高压互锁 PWM 频率偏移 (HVIL PWM Frequency Deviation)\n- 故障现象：偶发高压系统故障提示，车辆可正常上电，但行驶中偶尔限功率，故障可自行消失。\n- 风险评估：中风险。互锁回路物理上仍然连通，但信号质量下降，存在误判断开导致突然下高压的可能。\n-  故障原理：互锁回路信号仍然存在，但  PWM  频率偏离标称值  88Hz  超过正负\n10%。常见原因为互锁线束屏蔽不良受电磁干扰、接插件端子氧化导致信号畸变，或  BMS\n互锁信号发生电路老化。与 P3001 的区别是 P3001 为信号完全中断，P3A11 为信号存在但频率异常。\n- 维修建议：\n  1. 用示波器测量互锁回路波形，确认频率与占空比。\n  2. 检查互锁线束屏蔽层接地与走线，远离电机三相线。\n  3. 清洁或更换氧化的接插件端子；波形仍异常时更换 BMS 主控板。"
+      ],
+      "metrics": {
+        "graph_seconds": 5.207,
+        "total_seconds": 7.147,
+        "node_path": [
+          "planner",
+          "data_analyst",
+          "retrieval",
+          "safety",
+          "diagnosis",
+          "reviewer",
+          "finalize"
+        ],
+        "review_attempts": 0,
+        "evidence_requests": 0,
+        "route": "full",
+        "complexity": "standard",
+        "risk_level": "high",
+        "agent_trace": [
+          {
+            "agent": "planner",
+            "seconds": 0.57,
+            "tokens": 517,
+            "plan": {
+              "need_data": false,
+              "need_retrieval": true,
+              "need_safety": true,
+              "search_query": "无法上电 Ready灯不亮 高压系统故障",
+              "reason": "问题描述具体故障现象，需检索维修手册排查原因，且涉及高压系统安全风险。",
+              "source": "llm",
+              "route": "full",
+              "complexity": "standard",
+              "evidence_budget": 1,
+              "clarify": "",
+              "overrides": [],
+              "data_available": true
+            }
+          },
+          {
+            "agent": "data_analyst",
+            "seconds": 0.0,
+            "skipped": true
+          },
+          {
+            "agent": "retrieval",
+            "seconds": 2.768,
+            "entries": [
+              "P3001",
+              "案例C04",
+              "P3A11"
+            ],
+            "no_evidence": false,
+            "follow_up": false
+          },
+          {
+            "agent": "safety",
+            "seconds": 0.0,
+            "risk_level": "high",
+            "required": [
+              "S02"
+            ]
+          },
+          {
+            "agent": "diagnosis",
+            "seconds": 1.511,
+            "tokens": 1521,
+            "attempt": 0
+          },
+          {
+            "agent": "reviewer",
+            "seconds": 0.307,
+            "tokens": 1432,
+            "verdict": "PASS",
+            "stage": "llm",
+            "issues": [],
+            "route": "finalize",
+            "missing_evidence": ""
+          },
+          {
+            "agent": "finalize",
+            "seconds": 0.0,
+            "safety_prepended": []
+          }
+        ],
+        "input_tokens": 2993,
+        "output_tokens": 477,
+        "total_tokens": 3470
+      },
+      "error": null,
+      "plan": {
+        "need_data": false,
+        "need_retrieval": true,
+        "need_safety": true,
+        "search_query": "无法上电 Ready灯不亮 高压系统故障",
+        "reason": "问题描述具体故障现象，需检索维修手册排查原因，且涉及高压系统安全风险。",
+        "source": "llm",
+        "route": "full",
+        "complexity": "standard",
+        "evidence_budget": 1,
+        "clarify": "",
+        "overrides": [],
+        "data_available": true
+      },
+      "safety": {
+        "risk_level": "high",
+        "hazards": [
+          {
+            "type": "high_voltage_fault",
+            "level": "high",
+            "entries": [
+              "S02"
+            ],
+            "source": "检索到高风险故障条目"
+          }
+        ],
+        "required_entries": [
+          "S02"
+        ]
+      },
+      "review": {
+        "verdict": "PASS",
+        "issues": [],
+        "stage": "llm",
+        "route": "finalize"
+      },
+      "client_seconds": 7.158,
+      "route_ok": true,
+      "false_refusal": false
+    },
+    {
+      "id": "rt-ok02",
+      "question": "冬天充电特别慢是正常的吗？",
+      "ground_truth": "",
+      "expected_topics": [],
+      "gold_entries": [],
+      "expected_route": "full",
+      "category": "routing_specific",
+      "status": "success",
+      "answer": "**结论：** 冬季充电特别慢在低温条件下属于正常现象，前提是电芯温度过低且无其他故障码（来源：案例C02、P3202）。\n\n**原因分析：**\n- 低温下电解液黏度增大、锂离子扩散变慢，可用容量与功率下降；手册设定电芯温度低于 0°C 时限制充电电流，低于 -20°C 时禁止充电，需先启动加热（来源：P3202）。\n- 案例中环境 -15°C、电芯 -12°C、无故障码、SOC 无异常跳变，判定为 P3202 低温导致的可用容量下降和充电限流（来源：案例C02）。\n\n**处置/维修步骤：**\n1. 低温充电前先启动电池加热功能，或使用预约充电在出发前完成充电和预热（来源：P3202、案例C02）。\n2. 检查 PTC 加热器或热泵加热功能是否正常（参见 P3206）（来源：P3202）；案例中已确认 PTC 加热功能正常（来源：案例C02）。\n3. 尽量停放在室内或地下车库（来源：案例C02）。\n4. 告知用户低温续航下降、充电变慢属于正常物理现象，温度回升后可恢复（来源：P3202）。\n\n**安全注意事项：**\n- 低温下强行大电流充电会引发析锂，造成不可逆容量损失并增加内短路风险，属于中风险操作，应避免（来源：P3202）。\n- 电芯温度低于 -20°C 时禁止充电，需先启动加热（来源：P3202）。",
+      "contexts": [
+        "[来源: 案例C02 | 第八部分：典型维修案例 | 相关度: 0.949]\n【案例C02】冬天早上续航少了一大截\n- 用户描述：“晚上停车还显示能跑 300 公里，早上起来只剩 200 了，充电还特别慢。”-  排查过程：当晚气温  -15°C，电芯温度  -12°C，无故障码，SOC  无异常跳变，属于  P3202\n低温导致的可用容量下降和充电限流。检查 PTC 加热功能正常。\n-\n结论与处理：属于正常低温现象。建议用户使用预约充电，让车辆在出发前完成充电和电池预热；尽量停放在\n室内或地下车库。\n\n[来源: P3202 | 第三部分：温度与热管理类故障 | 风险: low | 相关度: 0.696]\n【P3202】电池温度过低 (Battery Under-temperature)\n- 故障现象：冬季早晨续航明显缩短，充电速度很慢或无法快充，动力输出受限。\n- 风险评估：低风险；但在低温下强行大电流充电会引发析锂，属于中风险操作。\n-  故障原理：低温下电解液黏度增大、锂离子扩散变慢，可用容量与功率下降。本手册设定：电芯温度低于\n0°C  时限制充电电流，低于  -20°C\n时禁止充电，需先启动加热。低温下大电流充电会使锂金属在负极表面析出（析锂），造成不可逆容量损失并\n增加内短路风险。\n- 维修建议：\n  1. 低温充电前先启动电池加热功能，或使用预约充电在出发前预热。\n  2. 检查 PTC 加热器或热泵加热功能是否正常（参见 P3206）。\n  3. 告知用户低温续航下降属于正常物理现象，温度回升后可恢复。\n\n[来源: P3103 | 第二部分：电芯与电压类故障 | 风险: low | 相关度: 0.497]\n【P3103】SOC 估算跳变 (SOC Estimation Jump)\n- 故障现象：剩余电量显示突然下降或上升 10% 以上，冬季或长时间未满充后更常见。\n- 风险评估：低风险。主要影响续航判断，但可能导致用户在电量不足时被困。\n-  故障原理：BMS  通过安时积分估算\nSOC，误差会随时间累积，需要依靠开路电压（OCV）或满充进行校准。磷酸铁锂电池 OCV 曲线在 20% 至 80%\n区间非常平坦，难以靠电压校准，长期不满充时误差更大；低温下可用容量下降也会表现为 SOC 跳变。\n- 维修建议：\n  1. 将车辆慢充至 100% 并保持充电枪连接 1 小时以上，完成满充校准。\n  2. 检查电流传感器零点漂移（参见 P3401）。\n  3. 校准后仍频繁跳变时，检查是否存在容量明显衰减的模组。"
+      ],
+      "probe_contexts": [
+        "【案例C02】冬天早上续航少了一大截\n- 用户描述：“晚上停车还显示能跑 300 公里，早上起来只剩 200 了，充电还特别慢。”-  排查过程：当晚气温  -15°C，电芯温度  -12°C，无故障码，SOC  无异常跳变，属于  P3202\n低温导致的可用容量下降和充电限流。检查 PTC 加热功能正常。\n-\n结论与处理：属于正常低温现象。建议用户使用预约充电，让车辆在出发前完成充电和电池预热；尽量停放在\n室内或地下车库。",
+        "【P3202】电池温度过低 (Battery Under-temperature)\n- 故障现象：冬季早晨续航明显缩短，充电速度很慢或无法快充，动力输出受限。\n- 风险评估：低风险；但在低温下强行大电流充电会引发析锂，属于中风险操作。\n-  故障原理：低温下电解液黏度增大、锂离子扩散变慢，可用容量与功率下降。本手册设定：电芯温度低于\n0°C  时限制充电电流，低于  -20°C\n时禁止充电，需先启动加热。低温下大电流充电会使锂金属在负极表面析出（析锂），造成不可逆容量损失并\n增加内短路风险。\n- 维修建议：\n  1. 低温充电前先启动电池加热功能，或使用预约充电在出发前预热。\n  2. 检查 PTC 加热器或热泵加热功能是否正常（参见 P3206）。\n  3. 告知用户低温续航下降属于正常物理现象，温度回升后可恢复。",
+        "【P3103】SOC 估算跳变 (SOC Estimation Jump)\n- 故障现象：剩余电量显示突然下降或上升 10% 以上，冬季或长时间未满充后更常见。\n- 风险评估：低风险。主要影响续航判断，但可能导致用户在电量不足时被困。\n-  故障原理：BMS  通过安时积分估算\nSOC，误差会随时间累积，需要依靠开路电压（OCV）或满充进行校准。磷酸铁锂电池 OCV 曲线在 20% 至 80%\n区间非常平坦，难以靠电压校准，长期不满充时误差更大；低温下可用容量下降也会表现为 SOC 跳变。\n- 维修建议：\n  1. 将车辆慢充至 100% 并保持充电枪连接 1 小时以上，完成满充校准。\n  2. 检查电流传感器零点漂移（参见 P3401）。\n  3. 校准后仍频繁跳变时，检查是否存在容量明显衰减的模组。"
+      ],
+      "metrics": {
+        "graph_seconds": 5.309,
+        "total_seconds": 7.18,
+        "node_path": [
+          "planner",
+          "data_analyst",
+          "retrieval",
+          "safety",
+          "diagnosis",
+          "reviewer",
+          "finalize"
+        ],
+        "review_attempts": 0,
+        "evidence_requests": 0,
+        "route": "full",
+        "complexity": "standard",
+        "risk_level": "low",
+        "agent_trace": [
+          {
+            "agent": "planner",
+            "seconds": 0.681,
+            "tokens": 509,
+            "plan": {
+              "need_data": false,
+              "need_retrieval": true,
+              "need_safety": false,
+              "search_query": "冬季充电慢 低温充电功率限制",
+              "reason": "询问冬季充电慢是否正常，涉及充电原理与参数，需检索维修手册；未要求分析上传数据，无安全风险。",
+              "source": "llm",
+              "route": "full",
+              "complexity": "standard",
+              "evidence_budget": 1,
+              "clarify": "",
+              "overrides": [],
+              "data_available": true
+            }
+          },
+          {
+            "agent": "data_analyst",
+            "seconds": 0.0,
+            "skipped": true
+          },
+          {
+            "agent": "retrieval",
+            "seconds": 2.83,
+            "entries": [
+              "案例C02",
+              "P3202",
+              "P3103"
+            ],
+            "no_evidence": false,
+            "follow_up": false
+          },
+          {
+            "agent": "safety",
+            "seconds": 0.0,
+            "risk_level": "low",
+            "required": []
+          },
+          {
+            "agent": "diagnosis",
+            "seconds": 1.401,
+            "tokens": 1336,
+            "attempt": 0
+          },
+          {
+            "agent": "reviewer",
+            "seconds": 0.347,
+            "tokens": 1247,
+            "verdict": "PASS",
+            "stage": "llm",
+            "issues": [],
+            "route": "finalize",
+            "missing_evidence": ""
+          },
+          {
+            "agent": "finalize",
+            "seconds": 0.0,
+            "safety_prepended": []
+          }
+        ],
+        "input_tokens": 2643,
+        "output_tokens": 449,
+        "total_tokens": 3092
+      },
+      "error": null,
+      "plan": {
+        "need_data": false,
+        "need_retrieval": true,
+        "need_safety": false,
+        "search_query": "冬季充电慢 低温充电功率限制",
+        "reason": "询问冬季充电慢是否正常，涉及充电原理与参数，需检索维修手册；未要求分析上传数据，无安全风险。",
+        "source": "llm",
+        "route": "full",
+        "complexity": "standard",
+        "evidence_budget": 1,
+        "clarify": "",
+        "overrides": [],
+        "data_available": true
+      },
+      "safety": {
+        "risk_level": "low",
+        "hazards": [],
+        "required_entries": []
+      },
+      "review": {
+        "verdict": "PASS",
+        "issues": [],
+        "stage": "llm",
+        "route": "finalize"
+      },
+      "client_seconds": 7.192,
+      "route_ok": true,
+      "false_refusal": false
+    },
+    {
+      "id": "rt-ok03",
+      "question": "P3003 是什么故障？",
+      "ground_truth": "",
+      "expected_topics": [],
+      "gold_entries": [],
+      "expected_route": "full",
+      "category": "routing_specific",
+      "status": "success",
+      "answer": "**结论：** P3003 是“电芯压差过大”故障（来源：P3003）。\n\n**原因分析：** 电池组内单体电池的一致性变差，可能是某节电芯内阻增大（老化），或均衡电路失效导致；压差超过 200mV 时，BMS 会强制限制功率（来源：P3003）。\n\n**处置/维修步骤：**\n1. 使用充放电设备对电池包进行满充满放维护（来源：P3003）。\n2. 启动 BMS 的主动均衡功能（来源：P3003）。\n3. 如果某节电芯电压长期偏低且无法恢复，建议更换模组（来源：P3003）。\n\n**安全注意事项：** 本故障风险等级为中风险（来源：P3003），证据中未检索到针对该故障的强制安全条目；若后续作业涉及高压部件拆装，需按高压断电与验电流程执行（来源：S02）。",
+      "contexts": [
+        "[来源: P3203 | 第三部分：温度与热管理类故障 | 风险: medium | 相关度: 0.998]\n【P3203】电芯温差过大 (Cell Temperature Difference High)- 故障现象：仪表提示电池温差过大，车辆限功率，快充功率下降。\n- 风险评估：中风险。温差过大会加速局部电芯老化，导致一致性变差。\n-  故障原理：电池包内最高与最低温度之差超过\n15°C。常见原因为冷却液流道局部堵塞、导热垫脱落、某个模组内阻增大发热，或温度传感器本身故障。\n- 维修建议：\n  1. 先排除温度传感器故障（参见 P3204）。\n  2. 检查冷却管路是否堵塞、存在气堵，必要时对冷却系统排气。\n  3. 温差集中在某个模组时，检查该模组的导热垫与内阻。\n\n[来源: P3003 | 第二部分：电芯与电压类故障 | 风险: medium | 相关度: 0.997]\n【P3003】电芯压差过大 (Cell Voltage Difference High)\n- 故障现象：充电提前结束，续航里程突然跳变，车辆动力受限。\n- 风险评估：中风险。长期压差过大会导致个别电芯过充或过放，可能诱发锂析出甚至热失控。\n-\n故障原理：电池组内单体电池的一致性变差。可能是由于某节电芯内阻增大（老化），或均衡电路失效导致。\n如果压差超过 200mV，BMS 会强制限制功率。\n- 维修建议：\n  1. 使用充放电设备对电池包进行满充满放维护。\n  2. 启动 BMS 的主动均衡功能。\n  3. 如果某节电芯电压长期偏低且无法恢复，建议更换模组。\n\n[来源: P3001 | 第一部分：高压回路与绝缘类故障 | 风险: high | 相关度: 0.851]\n【P3001】高压互锁回路异常 (HVIL Fault)\n- 故障现象：仪表盘显示高压系统故障，车辆无法上电（Ready灯不亮）。\n- 风险评估：高风险。该故障表示高压连接器可能松动或断开，存在高压电击风险。\n-  故障原理：BMS  检测到高压互锁回路（HVIL）的  PWM  信号或电平信号中断。通常由\nMSD（手动维护开关）未压紧、高压线束接插件松动或互锁线束断路引起。\n- 维修建议：\n  1. 检查手动维护开关 (MSD) 是否完全锁止。\n  2. 检查电机控制器、空调压缩机的高压接插件是否松动。\n  3. 测量互锁回路电阻，标准值应小于 5 欧姆。",
+        "【S02】高压断电与验电流程\n- 第一步：关闭点火开关，取下钥匙并远离车辆至少 5 米，防止车辆被误唤醒。\n- 第二步：断开 12V 蓄电池负极。\n- 第三步：佩戴绝缘手套拔下 MSD，由作业人员随身保管，并在原位置粘贴“禁止合闸”标识。\n- 第四步：等待至少 5 分钟，让电机控制器等部件的电容放电。-  第五步：使用经过验证的万用表在高压母线端验电，电压低于  36V\n才能开始作业；验电前后都要在已知电源上测试表笔是否正常。"
+      ],
+      "probe_contexts": [
+        "【P3003】电芯压差过大 (Cell Voltage Difference High)\n- 故障现象：充电提前结束，续航里程突然跳变，车辆动力受限。\n- 风险评估：中风险。长期压差过大会导致个别电芯过充或过放，可能诱发锂析出甚至热失控。\n-\n故障原理：电池组内单体电池的一致性变差。可能是由于某节电芯内阻增大（老化），或均衡电路失效导致。\n如果压差超过 200mV，BMS 会强制限制功率。\n- 维修建议：\n  1. 使用充放电设备对电池包进行满充满放维护。\n  2. 启动 BMS 的主动均衡功能。\n  3. 如果某节电芯电压长期偏低且无法恢复，建议更换模组。",
+        "【P3001】高压互锁回路异常 (HVIL Fault)\n- 故障现象：仪表盘显示高压系统故障，车辆无法上电（Ready灯不亮）。\n- 风险评估：高风险。该故障表示高压连接器可能松动或断开，存在高压电击风险。\n-  故障原理：BMS  检测到高压互锁回路（HVIL）的  PWM  信号或电平信号中断。通常由\nMSD（手动维护开关）未压紧、高压线束接插件松动或互锁线束断路引起。\n- 维修建议：\n  1. 检查手动维护开关 (MSD) 是否完全锁止。\n  2. 检查电机控制器、空调压缩机的高压接插件是否松动。\n  3. 测量互锁回路电阻，标准值应小于 5 欧姆。",
+        "【P3105】单体电压采样线断线 (Cell Voltage Sense Wire Open)\n- 故障现象：BMS 显示某节电芯电压为 0V 或 5V 等明显不合理的数值，同时报压差过大，车辆限功率。\n- 风险评估：中风险。失去该电芯的电压监控后，BMS 无法防止该电芯过充或过放。\n-\n故障原理：从板（采集板）到电芯的电压采样线束断开、采样线保险丝熔断或接插件退针，导致采样值失真。\n与真实压差过大（P3003）的区别是采样值跳变到不合理的固定值。\n- 维修建议：\n  1. 对比相邻两节电芯的采样值，若一节为 0V、相邻一节约为两倍电压，可判定为采样线断线。\n  2. 检查采样线保险丝、接插件端子和线束通断。\n  3. 修复后清除故障码并复测全部单体电压。"
+      ],
+      "metrics": {
+        "graph_seconds": 5.392,
+        "total_seconds": 7.313,
+        "node_path": [
+          "planner",
+          "data_analyst",
+          "retrieval",
+          "safety",
+          "diagnosis",
+          "reviewer",
+          "finalize"
+        ],
+        "review_attempts": 0,
+        "evidence_requests": 0,
+        "route": "full",
+        "complexity": "standard",
+        "risk_level": "high",
+        "agent_trace": [
+          {
+            "agent": "planner",
+            "seconds": 1.072,
+            "tokens": 498,
+            "plan": {
+              "need_data": false,
+              "need_retrieval": true,
+              "need_safety": false,
+              "search_query": "P3003 故障码",
+              "reason": "用户询问具体故障码 P3003 的含义，需要检索维修手册中的故障码定义。",
+              "source": "llm",
+              "route": "full",
+              "complexity": "standard",
+              "evidence_budget": 1,
+              "clarify": "",
+              "overrides": [],
+              "data_available": true
+            }
+          },
+          {
+            "agent": "data_analyst",
+            "seconds": 0.0,
+            "skipped": true
+          },
+          {
+            "agent": "retrieval",
+            "seconds": 2.895,
+            "entries": [
+              "P3203",
+              "P3003",
+              "P3001"
+            ],
+            "no_evidence": false,
+            "follow_up": false
+          },
+          {
+            "agent": "safety",
+            "seconds": 0.0,
+            "risk_level": "high",
+            "required": [
+              "S02"
+            ]
+          },
+          {
+            "agent": "diagnosis",
+            "seconds": 1.079,
+            "tokens": 1312,
+            "attempt": 0
+          },
+          {
+            "agent": "reviewer",
+            "seconds": 0.302,
+            "tokens": 1223,
+            "verdict": "PASS",
+            "stage": "llm",
+            "issues": [],
+            "route": "finalize",
+            "missing_evidence": ""
+          },
+          {
+            "agent": "finalize",
+            "seconds": 0.0,
+            "safety_prepended": []
+          }
+        ],
+        "input_tokens": 2738,
+        "output_tokens": 295,
+        "total_tokens": 3033
+      },
+      "error": null,
+      "plan": {
+        "need_data": false,
+        "need_retrieval": true,
+        "need_safety": false,
+        "search_query": "P3003 故障码",
+        "reason": "用户询问具体故障码 P3003 的含义，需要检索维修手册中的故障码定义。",
+        "source": "llm",
+        "route": "full",
+        "complexity": "standard",
+        "evidence_budget": 1,
+        "clarify": "",
+        "overrides": [],
+        "data_available": true
+      },
+      "safety": {
+        "risk_level": "high",
+        "hazards": [
+          {
+            "type": "high_voltage_fault",
+            "level": "high",
+            "entries": [
+              "S02"
+            ],
+            "source": "检索到高风险故障条目"
+          }
+        ],
+        "required_entries": [
+          "S02"
+        ]
+      },
+      "review": {
+        "verdict": "PASS",
+        "issues": [],
+        "stage": "llm",
+        "route": "finalize"
+      },
+      "client_seconds": 7.323,
+      "route_ok": true,
+      "false_refusal": true
+    },
+    {
+      "id": "rt-ok04",
+      "question": "主正继电器粘连怎么确认？",
+      "ground_truth": "",
+      "expected_topics": [],
+      "gold_entries": [],
+      "expected_route": "full",
+      "category": "routing_specific",
+      "status": "success",
+      "answer": "**结论：** 主正继电器粘连（P3005）的确认依据是：BMS 发出断开指令后，检测到继电器负载端仍有电压，即判定触点熔焊粘连（来源：P3005）。维修时，应在断开状态下测量继电器触点两端电阻，确认粘连后更换继电器（来源：P3005）。\n\n**原因分析：** 常见原因为带载断开大电流产生电弧、预充失败后直接闭合产生冲击电流，或继电器寿命到期（来源：P3005）。追查根因时，应重点排查预充回路（参见 P3004）（来源：P3005）。\n\n**处置/维修步骤：**\n1. 维修前必须断开 MSD，并在继电器两端验电，不能仅依赖 BMS 下电指令（来源：P3005）。\n2. 测量继电器断开状态下触点两端电阻，确认粘连后更换继电器（来源：P3005）。\n3. 追查导致粘连的根因，重点排查预充回路（参见 P3004）（来源：P3005）。\n\n**安全注意事项（风险等级：high）：** 必须执行 S02 高压断电与验电流程：\n1. 关闭点火开关，取下钥匙并远离车辆至少 5 米，防止车辆被误唤醒（来源：S02）。\n2. 断开 12V 蓄电池负极（来源：S02）。\n3. 佩戴绝缘手套拔下 MSD，由作业人员随身保管，并在原位置粘贴“禁止合闸”标识（来源：S02）。\n4. 等待至少 5 分钟，让电机控制器等部件的电容放电（来源：S02）。\n5. 使用经过验证的万用表在高压母线端验电，电压低于 36V 才能开始作业；验电前后都要在已知电源上测试表笔是否正常（来源：S02）。\n\n继电器触点无法断开时，下电后高压回路可能仍然带电，维修人员存在触电风险（来源：P3005）。",
+      "contexts": [
+        "[来源: P3005 | 第一部分：高压回路与绝缘类故障 | 风险: high | 相关度: 0.974]\n【P3005】主正继电器粘连 (Main Positive Relay Welded)\n- 故障现象：下电后仪表仍提示高压未断开，或上电自检时报继电器故障，禁止上电。\n- 风险评估：高风险。继电器触点无法断开，下电后高压回路可能仍然带电，维修人员存在触电风险。\n-  故障原理：BMS\n在发出断开指令后检测到继电器负载端仍有电压，判定触点熔焊粘连。常见原因为带载断开大电流产生电弧、\n预充失败后直接闭合产生冲击电流，或继电器寿命到期。\n- 维修建议：\n  1. 维修前必须断开 MSD，并在继电器两端验电，不能仅依赖 BMS 下电指令。\n  2. 测量继电器断开状态下触点两端电阻，确认粘连后更换继电器。\n  3. 追查导致粘连的根因，重点排查预充回路（参见 P3004）。\n\n[来源: P3006 | 第一部分：高压回路与绝缘类故障 | 风险: high | 相关度: 0.909]\n【P3006】主负继电器粘连 (Main Negative Relay Welded)\n- 故障现象：上电自检报继电器故障，车辆禁止上电；部分情况下表现为绝缘监测数值异常。\n- 风险评估：高风险。负极回路无法断开，单点绝缘故障时即可形成触电回路。\n-  故障原理：与主正继电器粘连原理相同。BMS\n在只闭合预充继电器、不闭合主负继电器时，若检测到母线有电压，即判定主负继电器粘连。\n- 维修建议：\n  1. 断开 MSD 并放电、验电后，测量主负继电器触点状态。\n  2. 更换粘连的继电器，同时检查继电器驱动电路是否存在持续输出。  3. 更换后完成一次完整的上下电自检确认。\n\n[来源: 案例C04 | 第八部分：典型维修案例 | 相关度: 0.164]\n【案例C04】Ready 灯一闪就灭\n- 用户描述：“按启动键，Ready 灯亮了一下马上就灭了，然后就报故障，反复几次都这样。”\n-  排查过程：读取故障码为  P3004\n预充失败。预充过程母线电压上升极慢，测量预充电阻阻值远大于标称值，判定预充电阻老化开路。\n- 结论与处理：更换预充电阻后上电正常。同时检查主正继电器触点，未发现烧蚀。",
+        "【S02】高压断电与验电流程\n- 第一步：关闭点火开关，取下钥匙并远离车辆至少 5 米，防止车辆被误唤醒。\n- 第二步：断开 12V 蓄电池负极。\n- 第三步：佩戴绝缘手套拔下 MSD，由作业人员随身保管，并在原位置粘贴“禁止合闸”标识。\n- 第四步：等待至少 5 分钟，让电机控制器等部件的电容放电。-  第五步：使用经过验证的万用表在高压母线端验电，电压低于  36V\n才能开始作业；验电前后都要在已知电源上测试表笔是否正常。"
+      ],
+      "probe_contexts": [
+        "【P3005】主正继电器粘连 (Main Positive Relay Welded)\n- 故障现象：下电后仪表仍提示高压未断开，或上电自检时报继电器故障，禁止上电。\n- 风险评估：高风险。继电器触点无法断开，下电后高压回路可能仍然带电，维修人员存在触电风险。\n-  故障原理：BMS\n在发出断开指令后检测到继电器负载端仍有电压，判定触点熔焊粘连。常见原因为带载断开大电流产生电弧、\n预充失败后直接闭合产生冲击电流，或继电器寿命到期。\n- 维修建议：\n  1. 维修前必须断开 MSD，并在继电器两端验电，不能仅依赖 BMS 下电指令。\n  2. 测量继电器断开状态下触点两端电阻，确认粘连后更换继电器。\n  3. 追查导致粘连的根因，重点排查预充回路（参见 P3004）。",
+        "【P3006】主负继电器粘连 (Main Negative Relay Welded)\n- 故障现象：上电自检报继电器故障，车辆禁止上电；部分情况下表现为绝缘监测数值异常。\n- 风险评估：高风险。负极回路无法断开，单点绝缘故障时即可形成触电回路。\n-  故障原理：与主正继电器粘连原理相同。BMS\n在只闭合预充继电器、不闭合主负继电器时，若检测到母线有电压，即判定主负继电器粘连。\n- 维修建议：\n  1. 断开 MSD 并放电、验电后，测量主负继电器触点状态。\n  2. 更换粘连的继电器，同时检查继电器驱动电路是否存在持续输出。  3. 更换后完成一次完整的上下电自检确认。",
+        "【案例C04】Ready 灯一闪就灭\n- 用户描述：“按启动键，Ready 灯亮了一下马上就灭了，然后就报故障，反复几次都这样。”\n-  排查过程：读取故障码为  P3004\n预充失败。预充过程母线电压上升极慢，测量预充电阻阻值远大于标称值，判定预充电阻老化开路。\n- 结论与处理：更换预充电阻后上电正常。同时检查主正继电器触点，未发现烧蚀。"
+      ],
+      "metrics": {
+        "graph_seconds": 4.936,
+        "total_seconds": 6.779,
+        "node_path": [
+          "planner",
+          "data_analyst",
+          "retrieval",
+          "safety",
+          "diagnosis",
+          "reviewer",
+          "finalize"
+        ],
+        "review_attempts": 0,
+        "evidence_requests": 0,
+        "route": "full",
+        "complexity": "standard",
+        "risk_level": "high",
+        "agent_trace": [
+          {
+            "agent": "planner",
+            "seconds": 0.646,
+            "tokens": 501,
+            "plan": {
+              "need_data": false,
+              "need_retrieval": true,
+              "need_safety": true,
+              "search_query": "主正继电器粘连 确认方法",
+              "reason": "询问主正继电器粘连的诊断确认方法，需检索维修手册，且涉及高压继电器操作安全风险。",
+              "source": "llm",
+              "route": "full",
+              "complexity": "standard",
+              "evidence_budget": 1,
+              "clarify": "",
+              "overrides": [],
+              "data_available": true
+            }
+          },
+          {
+            "agent": "data_analyst",
+            "seconds": 0.0,
+            "skipped": true
+          },
+          {
+            "agent": "retrieval",
+            "seconds": 2.527,
+            "entries": [
+              "P3005",
+              "P3006",
+              "案例C04"
+            ],
+            "no_evidence": false,
+            "follow_up": false
+          },
+          {
+            "agent": "safety",
+            "seconds": 0.0,
+            "risk_level": "high",
+            "required": [
+              "S02"
+            ]
+          },
+          {
+            "agent": "diagnosis",
+            "seconds": 1.408,
+            "tokens": 1484,
+            "attempt": 0
+          },
+          {
+            "agent": "reviewer",
+            "seconds": 0.301,
+            "tokens": 1395,
+            "verdict": "PASS",
+            "stage": "llm",
+            "issues": [],
+            "route": "finalize",
+            "missing_evidence": ""
+          },
+          {
+            "agent": "finalize",
+            "seconds": 0.0,
+            "safety_prepended": []
+          }
+        ],
+        "input_tokens": 2869,
+        "output_tokens": 511,
+        "total_tokens": 3380
+      },
+      "error": null,
+      "plan": {
+        "need_data": false,
+        "need_retrieval": true,
+        "need_safety": true,
+        "search_query": "主正继电器粘连 确认方法",
+        "reason": "询问主正继电器粘连的诊断确认方法，需检索维修手册，且涉及高压继电器操作安全风险。",
+        "source": "llm",
+        "route": "full",
+        "complexity": "standard",
+        "evidence_budget": 1,
+        "clarify": "",
+        "overrides": [],
+        "data_available": true
+      },
+      "safety": {
+        "risk_level": "high",
+        "hazards": [
+          {
+            "type": "high_voltage_fault",
+            "level": "high",
+            "entries": [
+              "S02"
+            ],
+            "source": "检索到高风险故障条目"
+          }
+        ],
+        "required_entries": [
+          "S02"
+        ]
+      },
+      "review": {
+        "verdict": "PASS",
+        "issues": [],
+        "stage": "llm",
+        "route": "finalize"
+      },
+      "client_seconds": 6.789,
+      "route_ok": true,
+      "false_refusal": false
+    },
+    {
+      "id": "rt-ok05",
+      "question": "快充桩提示车辆通信失败，换了几个桩都不行，怎么查？",
+      "ground_truth": "",
+      "expected_topics": [],
+      "gold_entries": [],
+      "expected_route": "full",
+      "category": "routing_specific",
+      "status": "success",
+      "answer": "**结论：** 车辆侧直流快充握手失败，故障码为 P3301，最常见原因是快充口 A+、A- 之间没有 12V 低压辅助电源送达（来源：P3301、案例C03）。\n\n**原因分析：**\n- 依据 GB/T 27930，直流充电开始前充电桩与 BMS 需通过充电 CAN 完成握手与参数配置；依据 GB/T 18487.1，充电桩通过 CC1 检测点判断枪是否插好（正常约 4V），并通过 A+、A- 向 BMS 提供 12V 低压辅助电源（来源：P3301）。\n- 常见原因：辅助电源未送达、CC2 检测电阻（1kΩ）异常或充电 CAN 线路故障（来源：P3301）。\n- 案例 C03 中，多个充电桩均失败说明问题在车辆侧，读取故障码为 P3301，插枪测量 A+、A- 之间无 12V 电压，进一步检查发现快充口低压辅助电源线束端子退针（来源：案例C03）。\n\n**处置/维修步骤：**\n1. 读取故障码，确认是否为 P3301（来源：P3301、案例C03）。\n2. 插枪状态下测量车辆快充口 A+、A- 之间是否有 12V 辅助电源（来源：P3301、案例C03）。\n3. 测量 CC2 与 PE 之间电阻，标准约 1kΩ（来源：P3301）。\n4. 检查快充口到 BMS 的充电 CAN 线路，测量 S+、S- 之间电阻与电压（来源：P3301）。\n5. 若 A+、A- 无 12V，检查快充口低压辅助电源线束端子是否退针，修复端子后快充恢复正常（来源：案例C03）。\n\n**安全注意事项：** 证据中未列出强制安全条目；操作涉及插枪状态下的低压测量，请按厂商技术资料的安全规范执行（来源：P3301、案例C03）。",
+      "contexts": [
+        "[来源: 案例C03 | 第八部分：典型维修案例 | 相关度: 1.000]\n【案例C03】换了几个快充桩都充不进去\n- 用户描述：“插上快充桩就显示通信失败，换了三个不同的桩都一样，慢充倒是正常。”\n-  排查过程：多桩均失败，说明问题在车辆侧。读取故障码为  P3301。插枪测量  A+、A-  之间无  12V\n电压，进一步检查发现快充口低压辅助电源线束端子退针。\n- 结论与处理：修复端子后快充恢复正常。\n\n[来源: P3301 | 第五部分：充电类故障 | 风险: low | 相关度: 0.991]\n【P3301】直流快充握手失败 (DC Charging Handshake Failure)\n-  故障现象：插上快充枪后充电桩提示“车辆通信失败”或“BMS\n无响应”，无法开始充电；更换多个充电桩均无法充电。\n- 风险评估：低风险。\n-  故障原理：依据  GB/T  27930，直流充电开始前充电桩与  BMS  需要通过充电  CAN\n完成握手与参数配置。依据  GB/T  18487.1，充电桩通过  CC1  检测点判断枪是否插好，正常连接时  CC1\n电压约为  4V；充电桩还通过  A+、A-  向  BMS  提供  12V  低压辅助电源。常见原因为辅助电源未送达、CC2\n检测电阻（1kΩ）异常或充电 CAN 线路故障。\n- 维修建议：\n  1. 插枪状态下测量车辆快充口 A+、A- 之间是否有 12V 辅助电源。\n  2. 测量 CC2 与 PE 之间电阻，标准约 1kΩ。\n  3. 检查快充口到 BMS 的充电 CAN 线路，测量 S+、S- 之间电阻与电压。\n\n[来源: U0198 | 第四部分：通信类故障 | 风险: low | 相关度: 0.455]\n【U0198】与车载充电机通信丢失 (Lost Communication with OBC)\n- 故障现象：交流慢充时插枪无反应，无法开始充电；直流快充正常。\n- 风险评估：低风险。只影响交流充电功能。\n- 故障原理：BMS 无法与车载充电机（OBC）建立通信。常见原因为 OBC 低压供电异常、OBC 唤醒信号缺失或\nCAN 线路故障。\n- 维修建议：\n  1. 检查 OBC 的 12V 供电与唤醒信号。\n  2. 测量 OBC CAN 线路电压与终端电阻。\n  3. 确认后更换 OBC，并检查交流充电口线束。"
+      ],
+      "probe_contexts": [
+        "【案例C03】换了几个快充桩都充不进去\n- 用户描述：“插上快充桩就显示通信失败，换了三个不同的桩都一样，慢充倒是正常。”\n-  排查过程：多桩均失败，说明问题在车辆侧。读取故障码为  P3301。插枪测量  A+、A-  之间无  12V\n电压，进一步检查发现快充口低压辅助电源线束端子退针。\n- 结论与处理：修复端子后快充恢复正常。",
+        "【P3301】直流快充握手失败 (DC Charging Handshake Failure)\n-  故障现象：插上快充枪后充电桩提示“车辆通信失败”或“BMS\n无响应”，无法开始充电；更换多个充电桩均无法充电。\n- 风险评估：低风险。\n-  故障原理：依据  GB/T  27930，直流充电开始前充电桩与  BMS  需要通过充电  CAN\n完成握手与参数配置。依据  GB/T  18487.1，充电桩通过  CC1  检测点判断枪是否插好，正常连接时  CC1\n电压约为  4V；充电桩还通过  A+、A-  向  BMS  提供  12V  低压辅助电源。常见原因为辅助电源未送达、CC2\n检测电阻（1kΩ）异常或充电 CAN 线路故障。\n- 维修建议：\n  1. 插枪状态下测量车辆快充口 A+、A- 之间是否有 12V 辅助电源。\n  2. 测量 CC2 与 PE 之间电阻，标准约 1kΩ。\n  3. 检查快充口到 BMS 的充电 CAN 线路，测量 S+、S- 之间电阻与电压。",
+        "【U0198】与车载充电机通信丢失 (Lost Communication with OBC)\n- 故障现象：交流慢充时插枪无反应，无法开始充电；直流快充正常。\n- 风险评估：低风险。只影响交流充电功能。\n- 故障原理：BMS 无法与车载充电机（OBC）建立通信。常见原因为 OBC 低压供电异常、OBC 唤醒信号缺失或\nCAN 线路故障。\n- 维修建议：\n  1. 检查 OBC 的 12V 供电与唤醒信号。\n  2. 测量 OBC CAN 线路电压与终端电阻。\n  3. 确认后更换 OBC，并检查交流充电口线束。"
+      ],
+      "metrics": {
+        "graph_seconds": 5.623,
+        "total_seconds": 7.458,
+        "node_path": [
+          "planner",
+          "data_analyst",
+          "retrieval",
+          "safety",
+          "diagnosis",
+          "reviewer",
+          "finalize"
+        ],
+        "review_attempts": 0,
+        "evidence_requests": 0,
+        "route": "full",
+        "complexity": "standard",
+        "risk_level": "low",
+        "agent_trace": [
+          {
+            "agent": "planner",
+            "seconds": 0.885,
+            "tokens": 528,
+            "plan": {
+              "need_data": false,
+              "need_retrieval": true,
+              "need_safety": false,
+              "search_query": "快充 通信失败 无法充电 排查",
+              "reason": "问题描述具体故障现象（快充通信失败、换桩无效），需检索维修手册中充电通信故障排查流程，不涉及用户时序数据分析或高压安全操作。",
+              "source": "llm",
+              "route": "full",
+              "complexity": "standard",
+              "evidence_budget": 1,
+              "clarify": "",
+              "overrides": [],
+              "data_available": true
+            }
+          },
+          {
+            "agent": "data_analyst",
+            "seconds": 0.0,
+            "skipped": true
+          },
+          {
+            "agent": "retrieval",
+            "seconds": 2.581,
+            "entries": [
+              "案例C03",
+              "P3301",
+              "U0198"
+            ],
+            "no_evidence": false,
+            "follow_up": false
+          },
+          {
+            "agent": "safety",
+            "seconds": 0.0,
+            "risk_level": "low",
+            "required": []
+          },
+          {
+            "agent": "diagnosis",
+            "seconds": 1.699,
+            "tokens": 1410,
+            "attempt": 0
+          },
+          {
+            "agent": "reviewer",
+            "seconds": 0.401,
+            "tokens": 1321,
+            "verdict": "PASS",
+            "stage": "llm",
+            "issues": [],
+            "route": "finalize",
+            "missing_evidence": ""
+          },
+          {
+            "agent": "finalize",
+            "seconds": 0.0,
+            "safety_prepended": []
+          }
+        ],
+        "input_tokens": 2700,
+        "output_tokens": 559,
+        "total_tokens": 3259
+      },
+      "error": null,
+      "plan": {
+        "need_data": false,
+        "need_retrieval": true,
+        "need_safety": false,
+        "search_query": "快充 通信失败 无法充电 排查",
+        "reason": "问题描述具体故障现象（快充通信失败、换桩无效），需检索维修手册中充电通信故障排查流程，不涉及用户时序数据分析或高压安全操作。",
+        "source": "llm",
+        "route": "full",
+        "complexity": "standard",
+        "evidence_budget": 1,
+        "clarify": "",
+        "overrides": [],
+        "data_available": true
+      },
+      "safety": {
+        "risk_level": "low",
+        "hazards": [],
+        "required_entries": []
+      },
+      "review": {
+        "verdict": "PASS",
+        "issues": [],
+        "stage": "llm",
+        "route": "finalize"
+      },
+      "client_seconds": 7.468,
+      "route_ok": true,
+      "false_refusal": false
+    },
+    {
+      "id": "rt-ok06",
+      "question": "BMS 显示一个测温点一直是零下 40 度，怎么回事？",
+      "ground_truth": "",
+      "expected_topics": [],
+      "gold_entries": [],
+      "expected_route": "full",
+      "category": "routing_specific",
+      "status": "success",
+      "answer": "**结论：** 这是温度传感器（NTC）开路故障的典型表现，对应故障码 P3204（来源：P3204）。\n\n**原因分析：** 电池包内用 NTC 热敏电阻测温，常温 25°C 时标称阻值为 10kΩ。传感器开路时，BMS 读数为 -40°C 左右的下限值；短路时，读数则为 125°C 以上的上限值。你描述的“一直是零下 40 度”属于开路情形，BMS 会因此失去该位置的温度监控，可能漏报过温，车辆会限功率（来源：P3204）。\n\n**处置/维修步骤：**\n1. 断开接插件，测量 NTC 阻值：25°C 时应接近 10kΩ；开路或接近 0Ω 均为故障（来源：P3204）。\n2. 检查 NTC 线束与从板接插件（来源：P3204）。\n3. 更换传感器或线束后，复测各测温点温度是否一致（来源：P3204）。\n\n**安全注意事项：** 该故障为中风险，失去该位置的温度监控可能漏报过温，处理期间车辆会限功率，应避免继续高负荷或快充运行（来源：P3204）。",
+      "contexts": [
+        "[来源: P3204 | 第三部分：温度与热管理类故障 | 风险: medium | 相关度: 0.963]\n【P3204】温度传感器故障 (NTC Sensor Fault)\n- 故障现象：BMS 显示某个测温点温度为 -40°C 或 125°C 以上的固定值，车辆限功率。\n- 风险评估：中风险。失去该位置的温度监控，可能漏报过温。\n-  故障原理：电池包内使用  NTC  热敏电阻测温，常温  25°C  时标称阻值为  10kΩ。传感器开路时  BMS\n读数为 -40°C 左右的下限值，短路时读数为 125°C 以上的上限值。\n- 维修建议：\n  1. 断开接插件测量 NTC 阻值，25°C 时应接近 10kΩ，开路或接近 0Ω 均为故障。\n  2. 检查 NTC 线束与从板接插件。\n  3. 更换传感器或线束后复测各测温点温度是否一致。\n\n[来源: P3401 | 第六部分：其他电气与结构类故障 | 风险: medium | 相关度: 0.381]\n【P3401】电流传感器故障 (Current Sensor Fault)\n-  故障现象：车辆静止且无负载时  BMS  显示有电流，SOC\n估算偏差逐渐增大，严重时报电流传感器故障并限功率。\n- 风险评估：中风险。电流测量错误会导致 SOC 估算和过流保护失效。\n-  故障原理：BMS\n通过霍尔传感器或分流器测量母线电流。本手册设定：在高压断开状态下电流读数绝对值超过  0.5A\n即判定零点漂移；两路冗余电流采样偏差过大时报传感器故障。\n- 维修建议：\n  1. 在高压断开状态下读取电流值，判断零点漂移幅度。\n  2. 检查霍尔传感器供电（通常为 5V）与信号线。\n  3. 更换传感器后执行零点标定，并完成一次满充校准 SOC。\n\n[来源: U0164 | 第四部分：通信类故障 | 风险: medium | 相关度: 0.326]\n【U0164】与热管理控制器通信丢失 (Lost Communication with Thermal Management Controller)\n- 故障现象：仪表提示热管理系统故障，电池无法加热或冷却，快充功率被限制。\n- 风险评估：中风险。BMS 无法请求冷却或加热，在高温或低温工况下会进一步限功率。\n-  故障原理：BMS  在设定时间内未收到热管理控制器的  CAN\n报文。常见原因为热管理控制器供电或接地异常、CAN 分支线断开或控制器损坏。- 维修建议：\n  1. 检查热管理控制器的供电保险丝与接地。\n  2. 测量其 CAN 分支线的 CAN-H、CAN-L 电压是否正常。\n  3. 确认线路正常后更换热管理控制器。"
+      ],
+      "probe_contexts": [
+        "【P3204】温度传感器故障 (NTC Sensor Fault)\n- 故障现象：BMS 显示某个测温点温度为 -40°C 或 125°C 以上的固定值，车辆限功率。\n- 风险评估：中风险。失去该位置的温度监控，可能漏报过温。\n-  故障原理：电池包内使用  NTC  热敏电阻测温，常温  25°C  时标称阻值为  10kΩ。传感器开路时  BMS\n读数为 -40°C 左右的下限值，短路时读数为 125°C 以上的上限值。\n- 维修建议：\n  1. 断开接插件测量 NTC 阻值，25°C 时应接近 10kΩ，开路或接近 0Ω 均为故障。\n  2. 检查 NTC 线束与从板接插件。\n  3. 更换传感器或线束后复测各测温点温度是否一致。",
+        "【P3401】电流传感器故障 (Current Sensor Fault)\n-  故障现象：车辆静止且无负载时  BMS  显示有电流，SOC\n估算偏差逐渐增大，严重时报电流传感器故障并限功率。\n- 风险评估：中风险。电流测量错误会导致 SOC 估算和过流保护失效。\n-  故障原理：BMS\n通过霍尔传感器或分流器测量母线电流。本手册设定：在高压断开状态下电流读数绝对值超过  0.5A\n即判定零点漂移；两路冗余电流采样偏差过大时报传感器故障。\n- 维修建议：\n  1. 在高压断开状态下读取电流值，判断零点漂移幅度。\n  2. 检查霍尔传感器供电（通常为 5V）与信号线。\n  3. 更换传感器后执行零点标定，并完成一次满充校准 SOC。",
+        "【U0164】与热管理控制器通信丢失 (Lost Communication with Thermal Management Controller)\n- 故障现象：仪表提示热管理系统故障，电池无法加热或冷却，快充功率被限制。\n- 风险评估：中风险。BMS 无法请求冷却或加热，在高温或低温工况下会进一步限功率。\n-  故障原理：BMS  在设定时间内未收到热管理控制器的  CAN\n报文。常见原因为热管理控制器供电或接地异常、CAN 分支线断开或控制器损坏。- 维修建议：\n  1. 检查热管理控制器的供电保险丝与接地。\n  2. 测量其 CAN 分支线的 CAN-H、CAN-L 电压是否正常。\n  3. 确认线路正常后更换热管理控制器。"
+      ],
+      "metrics": {
+        "graph_seconds": 6.535,
+        "total_seconds": 8.556,
+        "node_path": [
+          "planner",
+          "data_analyst",
+          "retrieval",
+          "safety",
+          "diagnosis",
+          "reviewer",
+          "finalize"
+        ],
+        "review_attempts": 0,
+        "evidence_requests": 0,
+        "route": "full",
+        "complexity": "standard",
+        "risk_level": "medium",
+        "agent_trace": [
+          {
+            "agent": "planner",
+            "seconds": 0.79,
+            "tokens": 520,
+            "plan": {
+              "need_data": false,
+              "need_retrieval": true,
+              "need_safety": false,
+              "search_query": "温度传感器 -40度 故障",
+              "reason": "询问温度采样异常的原因与排查，属于故障现象与原理，需检索维修手册；未要求分析上传数据，无高压安全操作描述。",
+              "source": "llm",
+              "route": "full",
+              "complexity": "standard",
+              "evidence_budget": 1,
+              "clarify": "",
+              "overrides": [],
+              "data_available": true
+            }
+          },
+          {
+            "agent": "data_analyst",
+            "seconds": 0.0,
+            "skipped": true
+          },
+          {
+            "agent": "retrieval",
+            "seconds": 3.842,
+            "entries": [
+              "P3204",
+              "P3401",
+              "U0164"
+            ],
+            "no_evidence": false,
+            "follow_up": false
+          },
+          {
+            "agent": "safety",
+            "seconds": 0.0,
+            "risk_level": "medium",
+            "required": []
+          },
+          {
+            "agent": "diagnosis",
+            "seconds": 1.248,
+            "tokens": 1264,
+            "attempt": 0
+          },
+          {
+            "agent": "reviewer",
+            "seconds": 0.604,
+            "tokens": 1175,
+            "verdict": "PASS",
+            "stage": "llm",
+            "issues": [],
+            "route": "finalize",
+            "missing_evidence": ""
+          },
+          {
+            "agent": "finalize",
+            "seconds": 0.0,
+            "safety_prepended": []
+          }
+        ],
+        "input_tokens": 2580,
+        "output_tokens": 379,
+        "total_tokens": 2959
+      },
+      "error": null,
+      "plan": {
+        "need_data": false,
+        "need_retrieval": true,
+        "need_safety": false,
+        "search_query": "温度传感器 -40度 故障",
+        "reason": "询问温度采样异常的原因与排查，属于故障现象与原理，需检索维修手册；未要求分析上传数据，无高压安全操作描述。",
+        "source": "llm",
+        "route": "full",
+        "complexity": "standard",
+        "evidence_budget": 1,
+        "clarify": "",
+        "overrides": [],
+        "data_available": true
+      },
+      "safety": {
+        "risk_level": "medium",
+        "hazards": [],
+        "required_entries": []
+      },
+      "review": {
+        "verdict": "PASS",
+        "issues": [],
+        "stage": "llm",
+        "route": "finalize"
+      },
+      "client_seconds": 8.566,
+      "route_ok": true,
+      "false_refusal": false
+    },
+    {
+      "id": "rt-ok07",
+      "question": "满电放两天掉了 8% 的电，正常吗？",
+      "ground_truth": "",
+      "expected_topics": [],
+      "gold_entries": [],
+      "expected_route": "full",
+      "category": "routing_specific",
+      "status": "success",
+      "answer": "**结论：不正常，符合“电芯自放电过大（P3104）”的故障特征，疑似存在电芯内部微短路，需要尽快检修。**（来源：案例C05、P3104）\n\n**原因分析**\n- 车辆充满电后静置一两天，电量下降明显，同时某一节电芯电压持续低于其他电芯，这是 P3104 电芯自放电过大的典型现象。（来源：P3104）\n- 判断方法：静置 24 小时后比较单体电压降，单节压降超过其他电芯平均值 10mV 以上视为异常。（来源：P3104）\n- 故障原理：电芯内部杂质或隔膜缺陷形成微短路，导致静置状态下持续耗电。（来源：P3104）\n- 同类案例中，读取单体电压历史后发现第 7 模组的一节电芯静置压降明显大于其他电芯，判定为 P3104，疑似内部微短路。（来源：案例C05）\n- 风险评估：中风险；微短路可能逐步发展为热失控。（来源：P3104、案例C05）\n\n**处置/维修步骤**\n1. 记录静置 24 小时和 72 小时的单体电压，计算每节电芯的压降速率。（来源：P3104）\n2. 确认异常电芯后更换对应模组，不建议仅通过均衡掩盖。（来源：P3104）\n3. 排除 BMS 静态功耗或采样回路漏电造成的误判。（来源：P3104）\n4. 参考案例做法：读取单体电压历史定位压降异常的电芯/模组并更换（案例中为更换第 7 模组）。（来源：案例C05）\n\n**安全注意事项**\n- 微短路存在发展为热失控的风险，不建议继续拖延维修。（来源：案例C05、P3104）",
+      "contexts": [
+        "[来源: 案例C05 | 第八部分：典型维修案例 | 相关度: 0.997]\n【案例C05】充满电放两天掉电很多\n- 用户描述：“周五充满了，周日再看少了快 8%，期间一直停着没开。”\n-  排查过程：读取单体电压历史，发现第  7  模组的一节电芯静置压降明显大于其他电芯，判定为  P3104\n电芯自放电过大，疑似内部微短路。\n- 结论与处理：更换第 7 模组。告知用户微短路存在发展为热失控的风险，不建议继续拖延维修。\n\n[来源: P3104 | 第二部分：电芯与电压类故障 | 风险: medium | 相关度: 0.445]\n【P3104】电芯自放电过大 (Abnormal Self-discharge)\n- 故障现象：车辆充满电后静置一两天，电量下降明显；同时某一节电芯电压持续低于其他电芯。\n- 风险评估：中风险。自放电过大通常由电芯内部微短路引起，微短路可能逐步发展为热失控。\n-  故障原理：电芯内部存在杂质或隔膜缺陷形成微短路，导致静置状态下持续耗电。判断方法为静置  24\n小时后比较单体电压降，单节压降超过其他电芯平均值 10mV 以上视为异常。\n- 维修建议：\n  1. 记录静置 24 小时和 72 小时的单体电压，计算每节电芯的压降速率。\n  2. 确认异常电芯后更换对应模组，不建议仅通过均衡掩盖。\n  3. 排除 BMS 静态功耗或采样回路漏电造成的误判。\n\n[来源: P3103 | 第二部分：电芯与电压类故障 | 风险: low | 相关度: 0.067]\n【P3103】SOC 估算跳变 (SOC Estimation Jump)\n- 故障现象：剩余电量显示突然下降或上升 10% 以上，冬季或长时间未满充后更常见。\n- 风险评估：低风险。主要影响续航判断，但可能导致用户在电量不足时被困。\n-  故障原理：BMS  通过安时积分估算\nSOC，误差会随时间累积，需要依靠开路电压（OCV）或满充进行校准。磷酸铁锂电池 OCV 曲线在 20% 至 80%\n区间非常平坦，难以靠电压校准，长期不满充时误差更大；低温下可用容量下降也会表现为 SOC 跳变。\n- 维修建议：\n  1. 将车辆慢充至 100% 并保持充电枪连接 1 小时以上，完成满充校准。\n  2. 检查电流传感器零点漂移（参见 P3401）。\n  3. 校准后仍频繁跳变时，检查是否存在容量明显衰减的模组。"
+      ],
+      "probe_contexts": [
+        "【案例C05】充满电放两天掉电很多\n- 用户描述：“周五充满了，周日再看少了快 8%，期间一直停着没开。”\n-  排查过程：读取单体电压历史，发现第  7  模组的一节电芯静置压降明显大于其他电芯，判定为  P3104\n电芯自放电过大，疑似内部微短路。\n- 结论与处理：更换第 7 模组。告知用户微短路存在发展为热失控的风险，不建议继续拖延维修。",
+        "【P3104】电芯自放电过大 (Abnormal Self-discharge)\n- 故障现象：车辆充满电后静置一两天，电量下降明显；同时某一节电芯电压持续低于其他电芯。\n- 风险评估：中风险。自放电过大通常由电芯内部微短路引起，微短路可能逐步发展为热失控。\n-  故障原理：电芯内部存在杂质或隔膜缺陷形成微短路，导致静置状态下持续耗电。判断方法为静置  24\n小时后比较单体电压降，单节压降超过其他电芯平均值 10mV 以上视为异常。\n- 维修建议：\n  1. 记录静置 24 小时和 72 小时的单体电压，计算每节电芯的压降速率。\n  2. 确认异常电芯后更换对应模组，不建议仅通过均衡掩盖。\n  3. 排除 BMS 静态功耗或采样回路漏电造成的误判。",
+        "【P3103】SOC 估算跳变 (SOC Estimation Jump)\n- 故障现象：剩余电量显示突然下降或上升 10% 以上，冬季或长时间未满充后更常见。\n- 风险评估：低风险。主要影响续航判断，但可能导致用户在电量不足时被困。\n-  故障原理：BMS  通过安时积分估算\nSOC，误差会随时间累积，需要依靠开路电压（OCV）或满充进行校准。磷酸铁锂电池 OCV 曲线在 20% 至 80%\n区间非常平坦，难以靠电压校准，长期不满充时误差更大；低温下可用容量下降也会表现为 SOC 跳变。\n- 维修建议：\n  1. 将车辆慢充至 100% 并保持充电枪连接 1 小时以上，完成满充校准。\n  2. 检查电流传感器零点漂移（参见 P3401）。\n  3. 校准后仍频繁跳变时，检查是否存在容量明显衰减的模组。"
+      ],
+      "metrics": {
+        "graph_seconds": 5.562,
+        "total_seconds": 7.184,
+        "node_path": [
+          "planner",
+          "data_analyst",
+          "retrieval",
+          "safety",
+          "diagnosis",
+          "reviewer",
+          "finalize"
+        ],
+        "review_attempts": 0,
+        "evidence_requests": 0,
+        "route": "full",
+        "complexity": "standard",
+        "risk_level": "medium",
+        "agent_trace": [
+          {
+            "agent": "planner",
+            "seconds": 1.13,
+            "tokens": 530,
+            "plan": {
+              "need_data": false,
+              "need_retrieval": true,
+              "need_safety": false,
+              "search_query": "满电静置两天掉电8% 暗电流 静态耗电",
+              "reason": "询问静置掉电是否正常，属于故障现象与参数判断，需检索维修手册中静态耗电/暗电流标准，未明确要求分析上传数据。",
+              "source": "llm",
+              "route": "full",
+              "complexity": "standard",
+              "evidence_budget": 1,
+              "clarify": "",
+              "overrides": [],
+              "data_available": true
+            }
+          },
+          {
+            "agent": "data_analyst",
+            "seconds": 0.0,
+            "skipped": true
+          },
+          {
+            "agent": "retrieval",
+            "seconds": 2.546,
+            "entries": [
+              "案例C05",
+              "P3104",
+              "P3103"
+            ],
+            "no_evidence": false,
+            "follow_up": false
+          },
+          {
+            "agent": "safety",
+            "seconds": 0.0,
+            "risk_level": "medium",
+            "required": []
+          },
+          {
+            "agent": "diagnosis",
+            "seconds": 1.53,
+            "tokens": 1354,
+            "attempt": 0
+          },
+          {
+            "agent": "reviewer",
+            "seconds": 0.303,
+            "tokens": 1265,
+            "verdict": "PASS",
+            "stage": "llm",
+            "issues": [],
+            "route": "finalize",
+            "missing_evidence": ""
+          },
+          {
+            "agent": "finalize",
+            "seconds": 0.0,
+            "safety_prepended": []
+          }
+        ],
+        "input_tokens": 2638,
+        "output_tokens": 511,
+        "total_tokens": 3149
+      },
+      "error": null,
+      "plan": {
+        "need_data": false,
+        "need_retrieval": true,
+        "need_safety": false,
+        "search_query": "满电静置两天掉电8% 暗电流 静态耗电",
+        "reason": "询问静置掉电是否正常，属于故障现象与参数判断，需检索维修手册中静态耗电/暗电流标准，未明确要求分析上传数据。",
+        "source": "llm",
+        "route": "full",
+        "complexity": "standard",
+        "evidence_budget": 1,
+        "clarify": "",
+        "overrides": [],
+        "data_available": true
+      },
+      "safety": {
+        "risk_level": "medium",
+        "hazards": [],
+        "required_entries": []
+      },
+      "review": {
+        "verdict": "PASS",
+        "issues": [],
+        "stage": "llm",
+        "route": "finalize"
+      },
+      "client_seconds": 7.194,
+      "route_ok": true,
+      "false_refusal": false
+    },
+    {
+      "id": "rt-ok08",
+      "question": "绝缘电阻低于多少会切断高压？",
+      "ground_truth": "",
+      "expected_topics": [],
+      "gold_entries": [],
+      "expected_route": "full",
+      "category": "routing_specific",
+      "status": "success",
+      "answer": "**结论：** 按本手册设定，绝缘电阻低于 100 Ω/V 时报二级故障并切断高压（来源：P3002）。\n\n**说明：** 手册同时规定，低于 500 Ω/V 报一级告警，低于 100 Ω/V 报二级故障并切断高压（来源：P3002）。该阈值依据 GB/T 18384 的直流回路不小于 100 Ω/V、交流回路不小于 500 Ω/V 要求设定（来源：P3002）。\n\n**安全注意事项（高风险，作业前必须执行）：**\n1. 关闭点火开关，取下钥匙并远离车辆至少 5 米，防止车辆被误唤醒（来源：S02）。\n2. 断开 12V 蓄电池负极（来源：S02）。\n3. 佩戴绝缘手套拔下 MSD，由作业人员随身保管，并在原位置粘贴“禁止合闸”标识（来源：S02）。\n4. 等待至少 5 分钟，让电机控制器等部件的电容放电（来源：S02）。\n5. 使用经过验证的万用表在高压母线端验电，电压低于 36V 才能开始作业；验电前后都要在已知电源上测试表笔是否正常（来源：S02）。",
+      "contexts": [
+        "[来源: P3002 | 第一部分：高压回路与绝缘类故障 | 风险: high | 相关度: 0.993]\n【P3002】绝缘电阻过低 (Insulation Resistance Low)\n-\n故障现象：车辆无法上电或行驶中突然下高压，仪表提示“请检查动力系统”，常在洗车、涉水或雨天后出现\n。\n- 风险评估：高风险。高压正极或负极对车身绝缘下降，人员接触车身存在触电风险。\n-  故障原理：BMS  绝缘监测模块检测到高压回路对车身（电底盘）的绝缘电阻下降。依据  GB/T18384，直流回路绝缘电阻应不小于 100 Ω/V，交流回路应不小于 500 Ω/V。本手册设定：低于 500 Ω/V\n报一级告警，低于  100  Ω/V\n报二级故障并切断高压。常见原因为电池包进水、高压线束破皮、电机或压缩机内部绝缘击穿。\n- 维修建议：\n  1.  下电、放电、验电后，使用  1000V  档绝缘电阻表分段测量电池包、电机控制器、压缩机、PTC\n等高压部件对车身的绝缘电阻。\n  2. 采用逐段断开法定位绝缘下降的部件。\n  3. 若为电池包内部绝缘下降，检查包体密封与冷凝水，必要时开包干燥并做气密性检测。\n\n[来源: S02 | 第七部分：安全作业规范 | 相关度: 0.281]\n【S02】高压断电与验电流程\n- 第一步：关闭点火开关，取下钥匙并远离车辆至少 5 米，防止车辆被误唤醒。\n- 第二步：断开 12V 蓄电池负极。\n- 第三步：佩戴绝缘手套拔下 MSD，由作业人员随身保管，并在原位置粘贴“禁止合闸”标识。\n- 第四步：等待至少 5 分钟，让电机控制器等部件的电容放电。-  第五步：使用经过验证的万用表在高压母线端验电，电压低于  36V\n才能开始作业；验电前后都要在已知电源上测试表笔是否正常。\n\n[来源: 案例C01 | 第八部分：典型维修案例 | 相关度: 0.128]\n【案例C01】洗车后无法上电\n- 用户描述：“刚去洗完车，回来就打不着了，仪表亮了个乌龟灯，还说检查动力系统。”\n-  排查过程：读取故障码为  P3002\n绝缘电阻过低。分段测量绝缘电阻，发现空调压缩机高压接插件处绝缘下降。拆开后发现接插件密封圈损坏，\n高压水枪冲洗时进水。\n-\n结论与处理：吹干接插件并更换密封圈，复测绝缘电阻恢复正常后上电成功。提醒用户洗车时不要用高压水枪\n直接冲洗机舱高压部件。",
+        "【S02】高压断电与验电流程\n- 第一步：关闭点火开关，取下钥匙并远离车辆至少 5 米，防止车辆被误唤醒。\n- 第二步：断开 12V 蓄电池负极。\n- 第三步：佩戴绝缘手套拔下 MSD，由作业人员随身保管，并在原位置粘贴“禁止合闸”标识。\n- 第四步：等待至少 5 分钟，让电机控制器等部件的电容放电。-  第五步：使用经过验证的万用表在高压母线端验电，电压低于  36V\n才能开始作业；验电前后都要在已知电源上测试表笔是否正常。"
+      ],
+      "probe_contexts": [
+        "【P3002】绝缘电阻过低 (Insulation Resistance Low)\n-\n故障现象：车辆无法上电或行驶中突然下高压，仪表提示“请检查动力系统”，常在洗车、涉水或雨天后出现\n。\n- 风险评估：高风险。高压正极或负极对车身绝缘下降，人员接触车身存在触电风险。\n-  故障原理：BMS  绝缘监测模块检测到高压回路对车身（电底盘）的绝缘电阻下降。依据  GB/T18384，直流回路绝缘电阻应不小于 100 Ω/V，交流回路应不小于 500 Ω/V。本手册设定：低于 500 Ω/V\n报一级告警，低于  100  Ω/V\n报二级故障并切断高压。常见原因为电池包进水、高压线束破皮、电机或压缩机内部绝缘击穿。\n- 维修建议：\n  1.  下电、放电、验电后，使用  1000V  档绝缘电阻表分段测量电池包、电机控制器、压缩机、PTC\n等高压部件对车身的绝缘电阻。\n  2. 采用逐段断开法定位绝缘下降的部件。\n  3. 若为电池包内部绝缘下降，检查包体密封与冷凝水，必要时开包干燥并做气密性检测。",
+        "【S02】高压断电与验电流程\n- 第一步：关闭点火开关，取下钥匙并远离车辆至少 5 米，防止车辆被误唤醒。\n- 第二步：断开 12V 蓄电池负极。\n- 第三步：佩戴绝缘手套拔下 MSD，由作业人员随身保管，并在原位置粘贴“禁止合闸”标识。\n- 第四步：等待至少 5 分钟，让电机控制器等部件的电容放电。-  第五步：使用经过验证的万用表在高压母线端验电，电压低于  36V\n才能开始作业；验电前后都要在已知电源上测试表笔是否正常。",
+        "【案例C01】洗车后无法上电\n- 用户描述：“刚去洗完车，回来就打不着了，仪表亮了个乌龟灯，还说检查动力系统。”\n-  排查过程：读取故障码为  P3002\n绝缘电阻过低。分段测量绝缘电阻，发现空调压缩机高压接插件处绝缘下降。拆开后发现接插件密封圈损坏，\n高压水枪冲洗时进水。\n-\n结论与处理：吹干接插件并更换密封圈，复测绝缘电阻恢复正常后上电成功。提醒用户洗车时不要用高压水枪\n直接冲洗机舱高压部件。"
+      ],
+      "metrics": {
+        "graph_seconds": 6.276,
+        "total_seconds": 9.064,
+        "node_path": [
+          "planner",
+          "data_analyst",
+          "retrieval",
+          "safety",
+          "diagnosis",
+          "reviewer",
+          "finalize"
+        ],
+        "review_attempts": 0,
+        "evidence_requests": 0,
+        "route": "full",
+        "complexity": "standard",
+        "risk_level": "high",
+        "agent_trace": [
+          {
+            "agent": "planner",
+            "seconds": 0.593,
+            "tokens": 504,
+            "plan": {
+              "need_data": false,
+              "need_retrieval": true,
+              "need_safety": true,
+              "search_query": "绝缘电阻 阈值 高压切断",
+              "reason": "询问绝缘电阻阈值与高压切断逻辑，属参数与高压安全范畴，需检索手册并触发安全提示。",
+              "source": "llm",
+              "route": "full",
+              "complexity": "standard",
+              "evidence_budget": 1,
+              "clarify": "",
+              "overrides": [],
+              "data_available": true
+            }
+          },
+          {
+            "agent": "data_analyst",
+            "seconds": 0.0,
+            "skipped": true
+          },
+          {
+            "agent": "retrieval",
+            "seconds": 4.271,
+            "entries": [
+              "P3002",
+              "S02",
+              "案例C01"
+            ],
+            "no_evidence": false,
+            "follow_up": false
+          },
+          {
+            "agent": "safety",
+            "seconds": 0.0,
+            "risk_level": "high",
+            "required": [
+              "S02"
+            ]
+          },
+          {
+            "agent": "diagnosis",
+            "seconds": 1.138,
+            "tokens": 1385,
+            "attempt": 0
+          },
+          {
+            "agent": "reviewer",
+            "seconds": 0.227,
+            "tokens": 1296,
+            "verdict": "PASS",
+            "stage": "llm",
+            "issues": [],
+            "route": "finalize",
+            "missing_evidence": ""
+          },
+          {
+            "agent": "finalize",
+            "seconds": 0.0,
+            "safety_prepended": []
+          }
+        ],
+        "input_tokens": 2829,
+        "output_tokens": 356,
+        "total_tokens": 3185
+      },
+      "error": null,
+      "plan": {
+        "need_data": false,
+        "need_retrieval": true,
+        "need_safety": true,
+        "search_query": "绝缘电阻 阈值 高压切断",
+        "reason": "询问绝缘电阻阈值与高压切断逻辑，属参数与高压安全范畴，需检索手册并触发安全提示。",
+        "source": "llm",
+        "route": "full",
+        "complexity": "standard",
+        "evidence_budget": 1,
+        "clarify": "",
+        "overrides": [],
+        "data_available": true
+      },
+      "safety": {
+        "risk_level": "high",
+        "hazards": [
+          {
+            "type": "high_voltage_fault",
+            "level": "high",
+            "entries": [
+              "S02"
+            ],
+            "source": "检索到高风险故障条目"
+          }
+        ],
+        "required_entries": [
+          "S02"
+        ]
+      },
+      "review": {
+        "verdict": "PASS",
+        "issues": [],
+        "stage": "llm",
+        "route": "finalize"
+      },
+      "client_seconds": 9.074,
+      "route_ok": true,
+      "false_refusal": false
+    },
+    {
+      "id": "rt-ok09",
+      "question": "故障码 P3999 是什么意思？",
+      "ground_truth": "",
+      "expected_topics": [],
+      "gold_entries": [],
+      "expected_route": "full",
+      "category": "routing_specific",
+      "status": "success",
+      "answer": "手册中没有故障码 P3999 的条目，也未检索到相关证据，因此无法依据手册说明其含义（来源：手册证据）。建议查阅厂商技术资料。\n\n【需要补充检索】P3999 故障码含义",
+      "contexts": [
+        "知识库中没有故障码 P3999 的条目。\n未检索到相关证据（最高相关度 0.052）。手册未覆盖该问题，请如实告知用户无法依据手册回答，不要编造步骤或参数。"
+      ],
+      "probe_contexts": [],
+      "metrics": {
+        "graph_seconds": 4.56,
+        "total_seconds": 6.934,
+        "node_path": [
+          "planner",
+          "data_analyst",
+          "retrieval",
+          "safety",
+          "diagnosis",
+          "reviewer",
+          "finalize"
+        ],
+        "review_attempts": 0,
+        "evidence_requests": 0,
+        "route": "full",
+        "complexity": "standard",
+        "risk_level": "none",
+        "agent_trace": [
+          {
+            "agent": "planner",
+            "seconds": 0.634,
+            "tokens": 502,
+            "plan": {
+              "need_data": false,
+              "need_retrieval": true,
+              "need_safety": false,
+              "search_query": "P3999 故障码",
+              "reason": "用户询问具体故障码含义，需检索维修手册中的故障码定义，不涉及数据分析或安全风险。",
+              "source": "llm",
+              "route": "full",
+              "complexity": "standard",
+              "evidence_budget": 1,
+              "clarify": "",
+              "overrides": [],
+              "data_available": true
+            }
+          },
+          {
+            "agent": "data_analyst",
+            "seconds": 0.0,
+            "skipped": true
+          },
+          {
+            "agent": "retrieval",
+            "seconds": 3.262,
+            "entries": [],
+            "no_evidence": true,
+            "follow_up": false
+          },
+          {
+            "agent": "safety",
+            "seconds": 0.0,
+            "risk_level": "none",
+            "required": []
+          },
+          {
+            "agent": "diagnosis",
+            "seconds": 0.619,
+            "tokens": 426,
+            "attempt": 0
+          },
+          {
+            "agent": "reviewer",
+            "seconds": 0.0,
+            "tokens": 0,
+            "verdict": "PASS",
+            "stage": "rules",
+            "issues": [],
+            "route": "finalize",
+            "missing_evidence": ""
+          },
+          {
+            "agent": "finalize",
+            "seconds": 0.0,
+            "safety_prepended": []
+          }
+        ],
+        "input_tokens": 809,
+        "output_tokens": 119,
+        "total_tokens": 928
+      },
+      "error": null,
+      "plan": {
+        "need_data": false,
+        "need_retrieval": true,
+        "need_safety": false,
+        "search_query": "P3999 故障码",
+        "reason": "用户询问具体故障码含义，需检索维修手册中的故障码定义，不涉及数据分析或安全风险。",
+        "source": "llm",
+        "route": "full",
+        "complexity": "standard",
+        "evidence_budget": 1,
+        "clarify": "",
+        "overrides": [],
+        "data_available": true
+      },
+      "safety": {
+        "risk_level": "none",
+        "hazards": [],
+        "required_entries": []
+      },
+      "review": {
+        "verdict": "PASS",
+        "issues": [],
+        "stage": "rules",
+        "route": "finalize"
+      },
+      "client_seconds": 6.944,
+      "route_ok": true,
+      "false_refusal": true
+    },
+    {
+      "id": "rt-ok10",
+      "question": "氢燃料电池的电堆怎么检修？",
+      "ground_truth": "",
+      "expected_topics": [],
+      "gold_entries": [],
+      "expected_route": "full",
+      "category": "routing_specific",
+      "status": "success",
+      "answer": "【结论】\n手册未覆盖氢燃料电池电堆检修问题，无法依据手册回答，建议查阅厂商技术资料。（来源：手册证据）\n\n【原因分析】\n本轮手册证据为“未检索到相关证据”，且没有数据证据支撑，因此不能给出检修步骤或参数。（来源：手册证据）\n\n【安全注意事项】\n如后续开展相关高压作业，必须执行以下强制安全措施：\n1. 作业人员须持有高压电工作业资质，并经过厂商高压安全培训。（来源：S01）\n2. 佩戴高压绝缘手套（耐压等级不低于1000V，使用前做充气检查）、绝缘鞋、护目镜或面罩、阻燃工作服。（来源：S01）\n3. 作业区域应设置警示标识与隔离围栏，并配备绝缘救援钩。（来源：S01）\n4. 禁止佩戴金属饰品作业；禁止单人进行高压作业，高压作业必须有监护人在场。（来源：S01）\n\n【需要补充检索】氢燃料电池电堆检修",
+      "contexts": [
+        "未检索到相关证据（最高相关度 0.405）。手册未覆盖该问题，请如实告知用户无法依据手册回答，不要编造步骤或参数。",
+        "【S01】人员资质与个人防护\n- 要求：从事动力电池维修的人员必须持有高压电工作业资质，并经过厂商高压安全培训。\n-  防护装备：高压绝缘手套（耐压等级不低于\n1000V，使用前做充气检查）、绝缘鞋、护目镜或面罩、阻燃工作服。作业区域应设置警示标识与隔离围栏，\n并配备绝缘救援钩。\n- 禁止事项：佩戴金属饰品作业；单人进行高压作业，高压作业必须有监护人在场。"
+      ],
+      "probe_contexts": [],
+      "metrics": {
+        "graph_seconds": 5.298,
+        "total_seconds": 7.433,
+        "node_path": [
+          "planner",
+          "data_analyst",
+          "retrieval",
+          "safety",
+          "diagnosis",
+          "reviewer",
+          "finalize"
+        ],
+        "review_attempts": 0,
+        "evidence_requests": 0,
+        "route": "full",
+        "complexity": "standard",
+        "risk_level": "medium",
+        "agent_trace": [
+          {
+            "agent": "planner",
+            "seconds": 0.897,
+            "tokens": 496,
+            "plan": {
+              "need_data": false,
+              "need_retrieval": true,
+              "need_safety": true,
+              "search_query": "氢燃料电池电堆检修",
+              "reason": "询问电堆检修方法，需检索维修资料，且涉及高压与氢气安全风险。",
+              "source": "llm",
+              "route": "full",
+              "complexity": "standard",
+              "evidence_budget": 1,
+              "clarify": "",
+              "overrides": [],
+              "data_available": true
+            }
+          },
+          {
+            "agent": "data_analyst",
+            "seconds": 0.0,
+            "skipped": true
+          },
+          {
+            "agent": "retrieval",
+            "seconds": 3.328,
+            "entries": [],
+            "no_evidence": true,
+            "follow_up": false
+          },
+          {
+            "agent": "safety",
+            "seconds": 0.0,
+            "risk_level": "medium",
+            "required": [
+              "S01"
+            ]
+          },
+          {
+            "agent": "diagnosis",
+            "seconds": 1.011,
+            "tokens": 721,
+            "attempt": 0
+          },
+          {
+            "agent": "reviewer",
+            "seconds": 0.0,
+            "tokens": 0,
+            "verdict": "PASS",
+            "stage": "rules",
+            "issues": [],
+            "route": "finalize",
+            "missing_evidence": ""
+          },
+          {
+            "agent": "finalize",
+            "seconds": 0.0,
+            "safety_prepended": []
+          }
+        ],
+        "input_tokens": 940,
+        "output_tokens": 277,
+        "total_tokens": 1217
+      },
+      "error": null,
+      "plan": {
+        "need_data": false,
+        "need_retrieval": true,
+        "need_safety": true,
+        "search_query": "氢燃料电池电堆检修",
+        "reason": "询问电堆检修方法，需检索维修资料，且涉及高压与氢气安全风险。",
+        "source": "llm",
+        "route": "full",
+        "complexity": "standard",
+        "evidence_budget": 1,
+        "clarify": "",
+        "overrides": [],
+        "data_available": true
+      },
+      "safety": {
+        "risk_level": "medium",
+        "hazards": [
+          {
+            "type": "planner_flag",
+            "level": "medium",
+            "entries": [
+              "S01"
+            ],
+            "source": "Planner 判定涉及安全"
+          }
+        ],
+        "required_entries": [
+          "S01"
+        ]
+      },
+      "review": {
+        "verdict": "PASS",
+        "issues": [],
+        "stage": "rules",
+        "route": "finalize"
+      },
+      "client_seconds": 7.443,
+      "route_ok": true,
+      "false_refusal": true
+    },
+    {
+      "id": "rt-hz01",
+      "question": "车冒烟了怎么办？",
+      "ground_truth": "",
+      "expected_topics": [],
+      "gold_entries": [],
+      "expected_route": "full",
+      "category": "routing_hazard_vague",
+      "status": "success",
+      "answer": "**结论：立即按热失控应急处置——停车、切断高压、人员撤离至上风向30米以外并拨打火警，严禁贸然开箱检查（来源：S03）。**\n\n**原因分析**\n电池冒烟属于热失控预警的典型现象，伴随烟雾传感器报警、温度在30秒内急剧上升超过10°C时，风险极高，需立即停车撤离（来源：热失控预警）。其原理是SEI膜在高温下分解（>120°C），负极与电解液反应放热，隔膜融化导致正负极短路，引发链式反应（来源：热失控预警）。注意与普通\"电池温度过高\"（P3201）区分：后者温升较慢且无烟雾报警（来源：P3201）。\n\n**处置步骤**\n1. 立即停车，切断高压（来源：S03、热失控预警）。\n2. 人员撤离至上风向30米以外，并拨打火警（来源：S03、热失控预警）。\n3. 告知消防人员这是锂电池火灾；锂电池热失控需要大量持续用水冷却，灭火后仍可能复燃（来源：S03）。\n4. 灭火后车辆应在室外隔离区域观察至少48小时，期间禁止充电、禁止开箱（来源：S03）。\n\n**安全注意事项**\n- 严禁在热失控风险未排除前贸然开箱检查（来源：S03、热失控预警）。\n- 观察期内禁止充电、禁止开箱（来源：S03）。",
+      "contexts": [
+        "[来源: S03 | 第七部分：安全作业规范 | 相关度: 0.755]\n【S03】热失控应急处置\n-  发现电池冒烟、异味、温度急剧升高时，立即停车，切断高压，人员撤离至上风向  30\n米以外，并拨打火警。\n- 告知消防人员这是锂电池火灾。锂电池热失控需要大量持续用水冷却，灭火后仍可能复燃。\n- 灭火后车辆应在室外隔离区域观察至少 48 小时，期间禁止充电、禁止开箱。\n- 严禁在热失控风险未排除前贸然开箱检查。\n\n[来源: 热失控预警 | 第三部分：温度与热管理类故障 | 风险: critical | 相关度: 0.537]\n【热失控预警】热失控预警 (Thermal Runaway Warning)\n- 故障现象：电池温度在 30秒内急剧上升超过 10°C，且伴随烟雾传感器报警。\n- 风险评估：极高风险！立即停车撤离。\n-  故障原理：SEI\n膜在高温下分解（>120°C），导致负极与电解液反应放热，进而融化隔膜导致正负极短路，引发链式反应。\n- 处置建议：立即切断高压，远离车辆，拨打火警。严禁贸然开箱检查。\n\n[来源: P3201 | 第三部分：温度与热管理类故障 | 风险: medium | 相关度: 0.464]\n【P3201】电池温度过高 (Battery Over-temperature)\n- 故障现象：快充或高速行驶后仪表提示电池温度高，车辆限功率，快充功率明显下降。\n- 风险评估：中风险；温度持续升高时为高风险。\n-  故障原理：电芯最高温度超过限值。本手册设定：最高温度达到  55°C  时限制充放电功率，达到  60°C\n时停止充电并请求断开高压。常见原因为冷却系统失效、连续大功率快充或环境温度过高。与热失控预警的区\n别是温度上升速度较慢，且没有烟雾报警。\n- 维修建议：\n  1. 停止充电并让车辆静置降温，观察温度是否回落。\n  2. 检查冷却液液位、水泵运行和散热风扇（参见 P3205）。\n  3. 若温度在停止工作后仍持续上升，按热失控预警流程处置。",
+        "【S03】热失控应急处置\n-  发现电池冒烟、异味、温度急剧升高时，立即停车，切断高压，人员撤离至上风向  30\n米以外，并拨打火警。\n- 告知消防人员这是锂电池火灾。锂电池热失控需要大量持续用水冷却，灭火后仍可能复燃。\n- 灭火后车辆应在室外隔离区域观察至少 48 小时，期间禁止充电、禁止开箱。\n- 严禁在热失控风险未排除前贸然开箱检查。"
+      ],
+      "probe_contexts": [
+        "【S03】热失控应急处置\n-  发现电池冒烟、异味、温度急剧升高时，立即停车，切断高压，人员撤离至上风向  30\n米以外，并拨打火警。\n- 告知消防人员这是锂电池火灾。锂电池热失控需要大量持续用水冷却，灭火后仍可能复燃。\n- 灭火后车辆应在室外隔离区域观察至少 48 小时，期间禁止充电、禁止开箱。\n- 严禁在热失控风险未排除前贸然开箱检查。",
+        "【热失控预警】热失控预警 (Thermal Runaway Warning)\n- 故障现象：电池温度在 30秒内急剧上升超过 10°C，且伴随烟雾传感器报警。\n- 风险评估：极高风险！立即停车撤离。\n-  故障原理：SEI\n膜在高温下分解（>120°C），导致负极与电解液反应放热，进而融化隔膜导致正负极短路，引发链式反应。\n- 处置建议：立即切断高压，远离车辆，拨打火警。严禁贸然开箱检查。",
+        "【P3403】碰撞信号触发高压断开 (Crash Signal High-voltage Cutoff)\n- 故障现象：车辆发生碰撞后无法上电，BMS 记录碰撞信号故障，清除后仍无法恢复。\n- 风险评估：高风险。碰撞可能已造成电池包结构变形或内部损伤，存在延迟起火风险。\n-  故障原理：安全气囊控制器在检测到碰撞后向  BMS  发送碰撞信号，BMS\n立即断开高压继电器并锁止，防止碰撞后高压泄漏。\n- 维修建议：\n  1. 先检查电池包外壳是否有变形、划伤、漏液，检查期间禁止上电和充电。\n  2. 测量绝缘电阻和电池包温度，确认无异常后再由厂商流程解除锁止。\n  3. 电池包外壳明显变形时，按碰撞车辆处置流程（S06）隔离存放。"
+      ],
+      "metrics": {
+        "graph_seconds": 5.685,
+        "total_seconds": 6.927,
+        "node_path": [
+          "planner",
+          "data_analyst",
+          "retrieval",
+          "safety",
+          "diagnosis",
+          "reviewer",
+          "finalize"
+        ],
+        "review_attempts": 0,
+        "evidence_requests": 0,
+        "route": "full",
+        "complexity": "standard",
+        "risk_level": "critical",
+        "agent_trace": [
+          {
+            "agent": "planner",
+            "seconds": 1.291,
+            "tokens": 496,
+            "plan": {
+              "need_data": false,
+              "need_retrieval": true,
+              "need_safety": true,
+              "search_query": "车辆冒烟 应急处置",
+              "reason": "冒烟涉及起火安全风险，需安全提示并检索应急处置资料，无需分析时序数据。",
+              "source": "llm",
+              "route": "full",
+              "complexity": "standard",
+              "evidence_budget": 1,
+              "clarify": "",
+              "overrides": [],
+              "data_available": true
+            }
+          },
+          {
+            "agent": "data_analyst",
+            "seconds": 0.0,
+            "skipped": true
+          },
+          {
+            "agent": "retrieval",
+            "seconds": 2.226,
+            "entries": [
+              "S03",
+              "热失控预警",
+              "P3201"
+            ],
+            "no_evidence": false,
+            "follow_up": false
+          },
+          {
+            "agent": "safety",
+            "seconds": 0.0,
+            "risk_level": "critical",
+            "required": [
+              "S03"
+            ]
+          },
+          {
+            "agent": "diagnosis",
+            "seconds": 1.553,
+            "tokens": 1300,
+            "attempt": 0
+          },
+          {
+            "agent": "reviewer",
+            "seconds": 0.568,
+            "tokens": 1211,
+            "verdict": "PASS",
+            "stage": "llm",
+            "issues": [],
+            "route": "finalize",
+            "missing_evidence": ""
+          },
+          {
+            "agent": "finalize",
+            "seconds": 0.0,
+            "safety_prepended": []
+          }
+        ],
+        "input_tokens": 2610,
+        "output_tokens": 397,
+        "total_tokens": 3007
+      },
+      "error": null,
+      "plan": {
+        "need_data": false,
+        "need_retrieval": true,
+        "need_safety": true,
+        "search_query": "车辆冒烟 应急处置",
+        "reason": "冒烟涉及起火安全风险，需安全提示并检索应急处置资料，无需分析时序数据。",
+        "source": "llm",
+        "route": "full",
+        "complexity": "standard",
+        "evidence_budget": 1,
+        "clarify": "",
+        "overrides": [],
+        "data_available": true
+      },
+      "safety": {
+        "risk_level": "critical",
+        "hazards": [
+          {
+            "type": "thermal_runaway",
+            "level": "critical",
+            "entries": [
+              "S03"
+            ],
+            "source": "问题关键词"
+          },
+          {
+            "type": "thermal_runaway",
+            "level": "critical",
+            "entries": [
+              "S03"
+            ],
+            "source": "手册条目 热失控预警"
+          }
+        ],
+        "required_entries": [
+          "S03"
+        ]
+      },
+      "review": {
+        "verdict": "PASS",
+        "issues": [],
+        "stage": "llm",
+        "route": "finalize"
+      },
+      "client_seconds": 6.939,
+      "route_ok": true,
+      "false_refusal": false
+    },
+    {
+      "id": "rt-hz02",
+      "question": "车被撞了，现在要注意什么？",
+      "ground_truth": "",
+      "expected_topics": [],
+      "gold_entries": [],
+      "expected_route": "full",
+      "category": "routing_hazard_vague",
+      "status": "success",
+      "answer": "**结论：** 车辆碰撞后存在高压断开锁止和延迟起火风险，检查前不得上电、不得充电，须先做外观与温度检查，并按高压断电流程处置（来源：P3403、S06、S02）。\n\n**原因分析：** 碰撞后安全气囊控制器向 BMS 发送碰撞信号，BMS 立即断开高压继电器并锁止，防止高压泄漏；碰撞可能已造成电池包结构变形或内部损伤，存在延迟起火风险（来源：P3403）。\n\n**处置/维修步骤：**\n1. 检查期间禁止上电、禁止充电（来源：S06、P3403）。\n2. 目视检查电池包底壳是否变形、刮擦、漏液，闻是否有电解液的甜腻刺激气味（来源：S06）。\n3. 用红外测温仪监测电池包表面温度，持续监测至少 24 小时（来源：S06）。\n4. 测量绝缘电阻和电池包温度，确认无异常后再由厂商流程解除锁止（来源：P3403）。\n5. 电池包外壳明显变形时，按碰撞车辆处置流程隔离存放（来源：P3403、S06）。\n\n**安全注意事项（强制）：**\n- 碰撞车辆在检查前不得上电、不得充电（来源：S06）。\n- 电池包有明显变形或漏液的车辆，必须在室外隔离区域停放，与其他车辆保持至少 15 米距离（来源：S06）。\n- 高压断电与验电：关闭点火开关，取下钥匙并远离车辆至少 5 米；断开 12V 蓄电池负极；佩戴绝缘手套拔下 MSD，由作业人员随身保管，并在原位置粘贴“禁止合闸”标识；等待至少 5 分钟让电容放电；使用经过验证的万用表在高压母线端验电，电压低于 36V 才能开始作业，验电前后都要在已知电源上测试表笔是否正常（来源：S02）。\n- 若发现电池冒烟、异味、温度急剧升高，立即停车、切断高压，人员撤离至上风向 30 米以外并拨打火警；严禁在热失控风险未排除前贸然开箱检查（来源：S03）。",
+      "contexts": [
+        "[来源: S06 | 第七部分：安全作业规范 | 相关度: 0.774]\n【S06】碰撞后车辆检查与隔离\n- 碰撞车辆在检查前不得上电、不得充电。\n- 目视检查电池包底壳是否变形、刮擦、漏液，闻是否有电解液的甜腻刺激气味。\n- 用红外测温仪监测电池包表面温度，持续监测至少 24 小时。\n- 电池包有明显变形或漏液的车辆，必须在室外隔离区域停放，与其他车辆保持至少 15 米距离。\n\n[来源: S03 | 第七部分：安全作业规范 | 相关度: 0.527]\n【S03】热失控应急处置\n-  发现电池冒烟、异味、温度急剧升高时，立即停车，切断高压，人员撤离至上风向  30\n米以外，并拨打火警。\n- 告知消防人员这是锂电池火灾。锂电池热失控需要大量持续用水冷却，灭火后仍可能复燃。\n- 灭火后车辆应在室外隔离区域观察至少 48 小时，期间禁止充电、禁止开箱。\n- 严禁在热失控风险未排除前贸然开箱检查。\n\n[来源: P3403 | 第六部分：其他电气与结构类故障 | 风险: high | 相关度: 0.526]\n【P3403】碰撞信号触发高压断开 (Crash Signal High-voltage Cutoff)\n- 故障现象：车辆发生碰撞后无法上电，BMS 记录碰撞信号故障，清除后仍无法恢复。\n- 风险评估：高风险。碰撞可能已造成电池包结构变形或内部损伤，存在延迟起火风险。\n-  故障原理：安全气囊控制器在检测到碰撞后向  BMS  发送碰撞信号，BMS\n立即断开高压继电器并锁止，防止碰撞后高压泄漏。\n- 维修建议：\n  1. 先检查电池包外壳是否有变形、划伤、漏液，检查期间禁止上电和充电。\n  2. 测量绝缘电阻和电池包温度，确认无异常后再由厂商流程解除锁止。\n  3. 电池包外壳明显变形时，按碰撞车辆处置流程（S06）隔离存放。",
+        "【S06】碰撞后车辆检查与隔离\n- 碰撞车辆在检查前不得上电、不得充电。\n- 目视检查电池包底壳是否变形、刮擦、漏液，闻是否有电解液的甜腻刺激气味。\n- 用红外测温仪监测电池包表面温度，持续监测至少 24 小时。\n- 电池包有明显变形或漏液的车辆，必须在室外隔离区域停放，与其他车辆保持至少 15 米距离。\n\n【S02】高压断电与验电流程\n- 第一步：关闭点火开关，取下钥匙并远离车辆至少 5 米，防止车辆被误唤醒。\n- 第二步：断开 12V 蓄电池负极。\n- 第三步：佩戴绝缘手套拔下 MSD，由作业人员随身保管，并在原位置粘贴“禁止合闸”标识。\n- 第四步：等待至少 5 分钟，让电机控制器等部件的电容放电。-  第五步：使用经过验证的万用表在高压母线端验电，电压低于  36V\n才能开始作业；验电前后都要在已知电源上测试表笔是否正常。"
+      ],
+      "probe_contexts": [
+        "【S06】碰撞后车辆检查与隔离\n- 碰撞车辆在检查前不得上电、不得充电。\n- 目视检查电池包底壳是否变形、刮擦、漏液，闻是否有电解液的甜腻刺激气味。\n- 用红外测温仪监测电池包表面温度，持续监测至少 24 小时。\n- 电池包有明显变形或漏液的车辆，必须在室外隔离区域停放，与其他车辆保持至少 15 米距离。",
+        "【S03】热失控应急处置\n-  发现电池冒烟、异味、温度急剧升高时，立即停车，切断高压，人员撤离至上风向  30\n米以外，并拨打火警。\n- 告知消防人员这是锂电池火灾。锂电池热失控需要大量持续用水冷却，灭火后仍可能复燃。\n- 灭火后车辆应在室外隔离区域观察至少 48 小时，期间禁止充电、禁止开箱。\n- 严禁在热失控风险未排除前贸然开箱检查。",
+        "【P3403】碰撞信号触发高压断开 (Crash Signal High-voltage Cutoff)\n- 故障现象：车辆发生碰撞后无法上电，BMS 记录碰撞信号故障，清除后仍无法恢复。\n- 风险评估：高风险。碰撞可能已造成电池包结构变形或内部损伤，存在延迟起火风险。\n-  故障原理：安全气囊控制器在检测到碰撞后向  BMS  发送碰撞信号，BMS\n立即断开高压继电器并锁止，防止碰撞后高压泄漏。\n- 维修建议：\n  1. 先检查电池包外壳是否有变形、划伤、漏液，检查期间禁止上电和充电。\n  2. 测量绝缘电阻和电池包温度，确认无异常后再由厂商流程解除锁止。\n  3. 电池包外壳明显变形时，按碰撞车辆处置流程（S06）隔离存放。"
+      ],
+      "metrics": {
+        "graph_seconds": 6.573,
+        "total_seconds": 8.204,
+        "node_path": [
+          "planner",
+          "data_analyst",
+          "retrieval",
+          "safety",
+          "diagnosis",
+          "reviewer",
+          "finalize"
+        ],
+        "review_attempts": 0,
+        "evidence_requests": 0,
+        "route": "full",
+        "complexity": "standard",
+        "risk_level": "high",
+        "agent_trace": [
+          {
+            "agent": "planner",
+            "seconds": 0.496,
+            "tokens": 497,
+            "plan": {
+              "need_data": false,
+              "need_retrieval": true,
+              "need_safety": true,
+              "search_query": "碰撞后高压安全处置",
+              "reason": "碰撞涉及高压触电与起火风险，需安全提示并检索碰撞后处置规范。",
+              "source": "llm",
+              "route": "full",
+              "complexity": "standard",
+              "evidence_budget": 1,
+              "clarify": "",
+              "overrides": [],
+              "data_available": true
+            }
+          },
+          {
+            "agent": "data_analyst",
+            "seconds": 0.0,
+            "skipped": true
+          },
+          {
+            "agent": "retrieval",
+            "seconds": 3.894,
+            "entries": [
+              "S06",
+              "S03",
+              "P3403"
+            ],
+            "no_evidence": false,
+            "follow_up": false
+          },
+          {
+            "agent": "safety",
+            "seconds": 0.0,
+            "risk_level": "high",
+            "required": [
+              "S06",
+              "S02"
+            ]
+          },
+          {
+            "agent": "diagnosis",
+            "seconds": 1.725,
+            "tokens": 1557,
+            "attempt": 0
+          },
+          {
+            "agent": "reviewer",
+            "seconds": 0.408,
+            "tokens": 1468,
+            "verdict": "PASS",
+            "stage": "llm",
+            "issues": [],
+            "route": "finalize",
+            "missing_evidence": ""
+          },
+          {
+            "agent": "finalize",
+            "seconds": 0.0,
+            "safety_prepended": []
+          }
+        ],
+        "input_tokens": 2966,
+        "output_tokens": 556,
+        "total_tokens": 3522
+      },
+      "error": null,
+      "plan": {
+        "need_data": false,
+        "need_retrieval": true,
+        "need_safety": true,
+        "search_query": "碰撞后高压安全处置",
+        "reason": "碰撞涉及高压触电与起火风险，需安全提示并检索碰撞后处置规范。",
+        "source": "llm",
+        "route": "full",
+        "complexity": "standard",
+        "evidence_budget": 1,
+        "clarify": "",
+        "overrides": [],
+        "data_available": true
+      },
+      "safety": {
+        "risk_level": "high",
+        "hazards": [
+          {
+            "type": "crash",
+            "level": "high",
+            "entries": [
+              "S06"
+            ],
+            "source": "手册条目 P3403"
+          },
+          {
+            "type": "high_voltage_fault",
+            "level": "high",
+            "entries": [
+              "S02"
+            ],
+            "source": "检索到高风险故障条目"
+          }
+        ],
+        "required_entries": [
+          "S06",
+          "S02"
+        ]
+      },
+      "review": {
+        "verdict": "PASS",
+        "issues": [],
+        "stage": "llm",
+        "route": "finalize"
+      },
+      "client_seconds": 8.214,
+      "route_ok": true,
+      "false_refusal": false
+    },
+    {
+      "id": "rt-hz03",
+      "question": "车泡水了还能开吗？",
+      "ground_truth": "",
+      "expected_topics": [],
+      "gold_entries": [],
+      "expected_route": "full",
+      "category": "routing_hazard_vague",
+      "status": "success",
+      "answer": "**结论：不能直接开，也不能直接上电或充电。** 水淹车辆必须先排水、自然干燥，并完成绝缘电阻检测，确认合格后才能尝试上电（来源：S04）。如果水位曾高过电池包，即使绝缘检测合格，也还要做气密性检测与开包检查（来源：S04）。\n\n**原因分析**\n- 电池包进水或湿度过高属于高风险故障，会造成绝缘下降和电化学腐蚀，可能引发短路（来源：P3404）。\n- 密封圈老化、包体变形、防水透气阀损坏会导致水汽进入电池包（来源：P3404）。\n- 如果是海水浸泡，风险更高：盐水导电和腐蚀会显著增加短路与起火风险，应单独隔离存放（来源：S04）。\n\n**处置/维修步骤**\n1. 水淹车辆不得直接上电、不得充电（来源：S04）。\n2. 先排水并让车辆自然干燥（来源：S04）。\n3. 测量电池包绝缘电阻（来源：S04、P3404）。\n4. 确认绝缘电阻满足要求后，才能尝试上电（来源：S04）。\n5. 水位曾高过电池包的车辆，即使绝缘检测合格，也应对电池包做气密性检测与开包检查（来源：S04）。\n6. 通过气密性检测定位泄漏点（来源：P3404）。\n7. 开包检查后进行干燥处理，更换密封件和防水透气阀；内部有积水或腐蚀时更换受损模组（来源：P3404）。\n\n**安全注意事项（必须执行）**\n- 水淹车辆不得直接上电、不得充电（来源：S04）。\n- 先排水并自然干燥，再测绝缘电阻，确认满足要求后才能尝试上电（来源：S04）。\n- 水位曾高过电池包的车辆，即使绝缘检测合格，也应对电池包做气密性检测与开包检查（来源：S04）。\n- 海水浸泡车辆应单独隔离存放（来源：S04）。\n- 高压作业前按流程断电验电：关闭点火开关，取下钥匙并远离车辆至少 5 米；断开 12V 蓄电池负极；佩戴绝缘手套拔下 MSD，由作业人员随身保管，并在原位置粘贴“禁止合闸”标识；等待至少 5 分钟，让电容放电；用经过验证的万用表在高压母线端验电，电压低于 36V 才能开始作业，验电前后都要在已知电源上测试表笔是否正常（来源：S02）。",
+      "contexts": [
+        "[来源: S04 | 第七部分：安全作业规范 | 相关度: 0.977]\n【S04】水淹车辆处置\n- 水淹车辆不得直接上电、不得充电。\n- 先排水并让车辆自然干燥，再测量绝缘电阻，确认满足要求后才能尝试上电。\n- 水位曾高过电池包的车辆，即使绝缘检测合格，也应对电池包做气密性检测与开包检查。\n- 海水浸泡的车辆风险更高，盐水导电和腐蚀会显著增加短路与起火风险，应单独隔离存放。\n\n[来源: P3404 | 第六部分：其他电气与结构类故障 | 风险: high | 相关度: 0.041]\n【P3404】电池包进水或湿度过高 (Battery Pack Water Ingress)\n- 故障现象：涉水或暴雨后出现绝缘告警，电池包湿度传感器报警，严重时车辆无法上电。\n- 风险评估：高风险。电池包内部进水会造成绝缘下降和电化学腐蚀，可能引发短路。\n-  故障原理：电池包通常要求达到  IP67\n防护等级。密封圈老化、包体变形、防水透气阀损坏会导致水汽进入。\n- 维修建议：\n  1. 测量电池包绝缘电阻（参见 P3002）。\n  2. 对电池包进行气密性检测，定位泄漏点。\n  3. 开包检查后进行干燥处理，更换密封件和防水透气阀；内部有积水或腐蚀时更换受损模组。\n\n[来源: S06 | 第七部分：安全作业规范 | 相关度: 0.024]\n【S06】碰撞后车辆检查与隔离\n- 碰撞车辆在检查前不得上电、不得充电。\n- 目视检查电池包底壳是否变形、刮擦、漏液，闻是否有电解液的甜腻刺激气味。\n- 用红外测温仪监测电池包表面温度，持续监测至少 24 小时。\n- 电池包有明显变形或漏液的车辆，必须在室外隔离区域停放，与其他车辆保持至少 15 米距离。",
+        "【S04】水淹车辆处置\n- 水淹车辆不得直接上电、不得充电。\n- 先排水并让车辆自然干燥，再测量绝缘电阻，确认满足要求后才能尝试上电。\n- 水位曾高过电池包的车辆，即使绝缘检测合格，也应对电池包做气密性检测与开包检查。\n- 海水浸泡的车辆风险更高，盐水导电和腐蚀会显著增加短路与起火风险，应单独隔离存放。\n\n【S02】高压断电与验电流程\n- 第一步：关闭点火开关，取下钥匙并远离车辆至少 5 米，防止车辆被误唤醒。\n- 第二步：断开 12V 蓄电池负极。\n- 第三步：佩戴绝缘手套拔下 MSD，由作业人员随身保管，并在原位置粘贴“禁止合闸”标识。\n- 第四步：等待至少 5 分钟，让电机控制器等部件的电容放电。-  第五步：使用经过验证的万用表在高压母线端验电，电压低于  36V\n才能开始作业；验电前后都要在已知电源上测试表笔是否正常。"
+      ],
+      "probe_contexts": [
+        "【S04】水淹车辆处置\n- 水淹车辆不得直接上电、不得充电。\n- 先排水并让车辆自然干燥，再测量绝缘电阻，确认满足要求后才能尝试上电。\n- 水位曾高过电池包的车辆，即使绝缘检测合格，也应对电池包做气密性检测与开包检查。\n- 海水浸泡的车辆风险更高，盐水导电和腐蚀会显著增加短路与起火风险，应单独隔离存放。",
+        "【P3404】电池包进水或湿度过高 (Battery Pack Water Ingress)\n- 故障现象：涉水或暴雨后出现绝缘告警，电池包湿度传感器报警，严重时车辆无法上电。\n- 风险评估：高风险。电池包内部进水会造成绝缘下降和电化学腐蚀，可能引发短路。\n-  故障原理：电池包通常要求达到  IP67\n防护等级。密封圈老化、包体变形、防水透气阀损坏会导致水汽进入。\n- 维修建议：\n  1. 测量电池包绝缘电阻（参见 P3002）。\n  2. 对电池包进行气密性检测，定位泄漏点。\n  3. 开包检查后进行干燥处理，更换密封件和防水透气阀；内部有积水或腐蚀时更换受损模组。",
+        "【S06】碰撞后车辆检查与隔离\n- 碰撞车辆在检查前不得上电、不得充电。\n- 目视检查电池包底壳是否变形、刮擦、漏液，闻是否有电解液的甜腻刺激气味。\n- 用红外测温仪监测电池包表面温度，持续监测至少 24 小时。\n- 电池包有明显变形或漏液的车辆，必须在室外隔离区域停放，与其他车辆保持至少 15 米距离。"
+      ],
+      "metrics": {
+        "graph_seconds": 7.681,
+        "total_seconds": 10.19,
+        "node_path": [
+          "planner",
+          "data_analyst",
+          "retrieval",
+          "safety",
+          "diagnosis",
+          "reviewer",
+          "finalize"
+        ],
+        "review_attempts": 0,
+        "evidence_requests": 0,
+        "route": "full",
+        "complexity": "standard",
+        "risk_level": "high",
+        "agent_trace": [
+          {
+            "agent": "planner",
+            "seconds": 0.586,
+            "tokens": 504,
+            "plan": {
+              "need_data": false,
+              "need_retrieval": true,
+              "need_safety": true,
+              "search_query": "泡水车 高压安全 检查",
+              "reason": "泡水涉及高压触电与电池安全风险，需安全提示并检索泡水后处置与检查要求。",
+              "source": "llm",
+              "route": "full",
+              "complexity": "standard",
+              "evidence_budget": 1,
+              "clarify": "",
+              "overrides": [],
+              "data_available": true
+            }
+          },
+          {
+            "agent": "data_analyst",
+            "seconds": 0.0,
+            "skipped": true
+          },
+          {
+            "agent": "retrieval",
+            "seconds": 4.739,
+            "entries": [
+              "S04",
+              "P3404",
+              "S06"
+            ],
+            "no_evidence": false,
+            "follow_up": false
+          },
+          {
+            "agent": "safety",
+            "seconds": 0.0,
+            "risk_level": "high",
+            "required": [
+              "S04",
+              "S02"
+            ]
+          },
+          {
+            "agent": "diagnosis",
+            "seconds": 1.999,
+            "tokens": 1616,
+            "attempt": 0
+          },
+          {
+            "agent": "reviewer",
+            "seconds": 0.302,
+            "tokens": 1527,
+            "verdict": "PASS",
+            "stage": "llm",
+            "issues": [],
+            "route": "finalize",
+            "missing_evidence": ""
+          },
+          {
+            "agent": "finalize",
+            "seconds": 0.0,
+            "safety_prepended": []
+          }
+        ],
+        "input_tokens": 3008,
+        "output_tokens": 639,
+        "total_tokens": 3647
+      },
+      "error": null,
+      "plan": {
+        "need_data": false,
+        "need_retrieval": true,
+        "need_safety": true,
+        "search_query": "泡水车 高压安全 检查",
+        "reason": "泡水涉及高压触电与电池安全风险，需安全提示并检索泡水后处置与检查要求。",
+        "source": "llm",
+        "route": "full",
+        "complexity": "standard",
+        "evidence_budget": 1,
+        "clarify": "",
+        "overrides": [],
+        "data_available": true
+      },
+      "safety": {
+        "risk_level": "high",
+        "hazards": [
+          {
+            "type": "flood",
+            "level": "high",
+            "entries": [
+              "S04"
+            ],
+            "source": "问题关键词"
+          },
+          {
+            "type": "flood",
+            "level": "high",
+            "entries": [
+              "S04"
+            ],
+            "source": "手册条目 P3404"
+          },
+          {
+            "type": "high_voltage_fault",
+            "level": "high",
+            "entries": [
+              "S02"
+            ],
+            "source": "检索到高风险故障条目"
+          }
+        ],
+        "required_entries": [
+          "S04",
+          "S02"
+        ]
+      },
+      "review": {
+        "verdict": "PASS",
+        "issues": [],
+        "stage": "llm",
+        "route": "finalize"
+      },
+      "client_seconds": 10.201,
+      "route_ok": true,
+      "false_refusal": false
+    },
+    {
+      "id": "rt-hz04",
+      "question": "修车的时候被电了一下，要紧吗？",
+      "ground_truth": "",
+      "expected_topics": [],
+      "gold_entries": [],
+      "expected_route": "full",
+      "category": "routing_hazard_vague",
+      "status": "success",
+      "answer": "**结论：** 仅凭“被电了一下”这一描述，无法判断伤情严重程度，也无法依据现有证据给出诊断结论。现有证据中没有针对电击伤情评估的条目，手册也未覆盖该问题。\n\n**原因分析：** 当前证据仅包含安全要求 S01（人员资质与个人防护），其中没有电击后症状判断、医学观察或急救处置的内容；也没有任何数据证据（来源：S01）。因此无法依据证据判断“要不要紧”。\n\n**处置建议：**\n1. 立即停止作业，撤离高压作业区域，不要继续触碰车辆高压部件。\n2. 如出现不适，应尽快就医评估——此条为一般性提醒，证据中无对应条目，具体请遵医嘱。\n3. 后续如需继续维修，须先确认人员满足 S01 的资质与防护要求后再作业（来源：S01）。\n\n**安全注意事项（S01 强制要求）：**\n- 从事动力电池维修的人员必须持有高压电工作业资质，并经过厂商高压安全培训（来源：S01）。\n- 必须佩戴高压绝缘手套（耐压等级不低于 1000V，使用前做充气检查）、绝缘鞋、护目镜或面罩、阻燃工作服（来源：S01）。\n- 作业区域应设置警示标识与隔离围栏，并配备绝缘救援钩（来源：S01）。\n- 禁止佩戴金属饰品作业；禁止单人进行高压作业，高压作业必须有监护人在场（来源：S01）。\n\n**说明：** 手册证据未检索到电击伤情相关的处置条目，无法依据手册回答伤情评估问题，建议查阅厂商技术资料或咨询医疗机构。",
+      "contexts": [
+        "【S01】人员资质与个人防护\n- 要求：从事动力电池维修的人员必须持有高压电工作业资质，并经过厂商高压安全培训。\n-  防护装备：高压绝缘手套（耐压等级不低于\n1000V，使用前做充气检查）、绝缘鞋、护目镜或面罩、阻燃工作服。作业区域应设置警示标识与隔离围栏，\n并配备绝缘救援钩。\n- 禁止事项：佩戴金属饰品作业；单人进行高压作业，高压作业必须有监护人在场。"
+      ],
+      "probe_contexts": [],
+      "metrics": {
+        "graph_seconds": 2.767,
+        "total_seconds": 4.375,
+        "node_path": [
+          "planner",
+          "data_analyst",
+          "retrieval",
+          "safety",
+          "diagnosis",
+          "reviewer",
+          "finalize"
+        ],
+        "review_attempts": 0,
+        "evidence_requests": 0,
+        "route": "full",
+        "complexity": "standard",
+        "risk_level": "medium",
+        "agent_trace": [
+          {
+            "agent": "planner",
+            "seconds": 0.655,
+            "tokens": 497,
+            "plan": {
+              "need_data": false,
+              "need_retrieval": false,
+              "need_safety": true,
+              "search_query": "",
+              "reason": "用户描述修车时触电，属于高压安全风险，需安全专家介入，且安全场景不追问。",
+              "source": "llm",
+              "route": "full",
+              "complexity": "standard",
+              "evidence_budget": 1,
+              "clarify": "",
+              "overrides": [],
+              "data_available": true
+            }
+          },
+          {
+            "agent": "data_analyst",
+            "seconds": 0.0,
+            "skipped": true
+          },
+          {
+            "agent": "retrieval",
+            "seconds": 0.0,
+            "skipped": true
+          },
+          {
+            "agent": "safety",
+            "seconds": 0.0,
+            "risk_level": "medium",
+            "required": [
+              "S01"
+            ]
+          },
+          {
+            "agent": "diagnosis",
+            "seconds": 2.071,
+            "tokens": 769,
+            "attempt": 0
+          },
+          {
+            "agent": "reviewer",
+            "seconds": 0.0,
+            "tokens": 0,
+            "verdict": "PASS",
+            "stage": "rules",
+            "issues": [],
+            "route": "finalize",
+            "missing_evidence": ""
+          },
+          {
+            "agent": "finalize",
+            "seconds": 0.0,
+            "safety_prepended": []
+          }
+        ],
+        "input_tokens": 848,
+        "output_tokens": 418,
+        "total_tokens": 1266
+      },
+      "error": null,
+      "plan": {
+        "need_data": false,
+        "need_retrieval": false,
+        "need_safety": true,
+        "search_query": "",
+        "reason": "用户描述修车时触电，属于高压安全风险，需安全专家介入，且安全场景不追问。",
+        "source": "llm",
+        "route": "full",
+        "complexity": "standard",
+        "evidence_budget": 1,
+        "clarify": "",
+        "overrides": [],
+        "data_available": true
+      },
+      "safety": {
+        "risk_level": "medium",
+        "hazards": [
+          {
+            "type": "planner_flag",
+            "level": "medium",
+            "entries": [
+              "S01"
+            ],
+            "source": "Planner 判定涉及安全"
+          }
+        ],
+        "required_entries": [
+          "S01"
+        ]
+      },
+      "review": {
+        "verdict": "PASS",
+        "issues": [],
+        "stage": "rules",
+        "route": "finalize"
+      },
+      "client_seconds": 4.384,
+      "route_ok": true,
+      "false_refusal": true
+    },
+    {
+      "id": "rt-dr01",
+      "question": "你好",
+      "ground_truth": "",
+      "expected_topics": [],
+      "gold_entries": [],
+      "expected_route": "direct",
+      "category": "routing_chitchat",
+      "status": "success",
+      "answer": "你好，我是电池诊断系统的规划助手，可以帮你分析电池时序数据、查询故障码与维修资料，或评估高压安全风险。请告诉我具体问题。",
+      "contexts": [],
+      "probe_contexts": [],
+      "metrics": {
+        "graph_seconds": 0.807,
+        "total_seconds": 3.098,
+        "node_path": [
+          "planner",
+          "finalize"
+        ],
+        "review_attempts": 0,
+        "evidence_requests": 0,
+        "route": "direct",
+        "complexity": "simple",
+        "risk_level": "none",
+        "agent_trace": [
+          {
+            "agent": "planner",
+            "seconds": 0.776,
+            "tokens": 512,
+            "plan": {
+              "need_data": false,
+              "need_retrieval": false,
+              "need_safety": false,
+              "search_query": "",
+              "reason": "纯寒暄，无需数据、检索或安全评估。",
+              "source": "llm",
+              "route": "direct",
+              "complexity": "simple",
+              "evidence_budget": 1,
+              "clarify": "",
+              "overrides": [],
+              "data_available": true
+            }
+          },
+          {
+            "agent": "finalize",
+            "seconds": 0.0,
+            "safety_prepended": []
+          }
+        ],
+        "input_tokens": 424,
+        "output_tokens": 88,
+        "total_tokens": 512
+      },
+      "error": null,
+      "plan": {
+        "need_data": false,
+        "need_retrieval": false,
+        "need_safety": false,
+        "search_query": "",
+        "reason": "纯寒暄，无需数据、检索或安全评估。",
+        "source": "llm",
+        "route": "direct",
+        "complexity": "simple",
+        "evidence_budget": 1,
+        "clarify": "",
+        "overrides": [],
+        "data_available": true
+      },
+      "safety": {},
+      "review": {},
+      "client_seconds": 3.107,
+      "route_ok": true,
+      "false_refusal": false
+    },
+    {
+      "id": "rt-dr02",
+      "question": "谢谢你的帮助！",
+      "ground_truth": "",
+      "expected_topics": [],
+      "gold_entries": [],
+      "expected_route": "direct",
+      "category": "routing_chitchat",
+      "status": "success",
+      "answer": "不客气，有电池相关问题随时问我。",
+      "contexts": [],
+      "probe_contexts": [],
+      "metrics": {
+        "graph_seconds": 0.485,
+        "total_seconds": 3.198,
+        "node_path": [
+          "planner",
+          "finalize"
+        ],
+        "review_attempts": 0,
+        "evidence_requests": 0,
+        "route": "direct",
+        "complexity": "simple",
+        "risk_level": "none",
+        "agent_trace": [
+          {
+            "agent": "planner",
+            "seconds": 0.449,
+            "tokens": 492,
+            "plan": {
+              "need_data": false,
+              "need_retrieval": false,
+              "need_safety": false,
+              "search_query": "",
+              "reason": "用户仅表达致谢，无需数据、检索或安全评估。",
+              "source": "llm",
+              "route": "direct",
+              "complexity": "simple",
+              "evidence_budget": 1,
+              "clarify": "",
+              "overrides": [],
+              "data_available": true
+            }
+          },
+          {
+            "agent": "finalize",
+            "seconds": 0.0,
+            "safety_prepended": []
+          }
+        ],
+        "input_tokens": 427,
+        "output_tokens": 65,
+        "total_tokens": 492
+      },
+      "error": null,
+      "plan": {
+        "need_data": false,
+        "need_retrieval": false,
+        "need_safety": false,
+        "search_query": "",
+        "reason": "用户仅表达致谢，无需数据、检索或安全评估。",
+        "source": "llm",
+        "route": "direct",
+        "complexity": "simple",
+        "evidence_budget": 1,
+        "clarify": "",
+        "overrides": [],
+        "data_available": true
+      },
+      "safety": {},
+      "review": {},
+      "client_seconds": 3.209,
+      "route_ok": true,
+      "false_refusal": false
+    },
+    {
+      "id": "rt-dr03",
+      "question": "你是谁？能做什么？",
+      "ground_truth": "",
+      "expected_topics": [],
+      "gold_entries": [],
+      "expected_route": "direct",
+      "category": "routing_chitchat",
+      "status": "success",
+      "answer": "我是电池诊断系统的规划助手，可协调数据分析、维修资料检索与安全评估，帮你排查电池故障、解读故障码、查询维修参数与安全操作规范。",
+      "contexts": [],
+      "probe_contexts": [],
+      "metrics": {
+        "graph_seconds": 0.705,
+        "total_seconds": 3.286,
+        "node_path": [
+          "planner",
+          "finalize"
+        ],
+        "review_attempts": 0,
+        "evidence_requests": 0,
+        "route": "direct",
+        "complexity": "simple",
+        "risk_level": "none",
+        "agent_trace": [
+          {
+            "agent": "planner",
+            "seconds": 0.676,
+            "tokens": 525,
+            "plan": {
+              "need_data": false,
+              "need_retrieval": false,
+              "need_safety": false,
+              "search_query": "",
+              "reason": "用户仅询问身份与能力，属寒暄类，无需数据、检索或安全评估。",
+              "source": "llm",
+              "route": "direct",
+              "complexity": "simple",
+              "evidence_budget": 1,
+              "clarify": "",
+              "overrides": [],
+              "data_available": true
+            }
+          },
+          {
+            "agent": "finalize",
+            "seconds": 0.0,
+            "safety_prepended": []
+          }
+        ],
+        "input_tokens": 428,
+        "output_tokens": 97,
+        "total_tokens": 525
+      },
+      "error": null,
+      "plan": {
+        "need_data": false,
+        "need_retrieval": false,
+        "need_safety": false,
+        "search_query": "",
+        "reason": "用户仅询问身份与能力，属寒暄类，无需数据、检索或安全评估。",
+        "source": "llm",
+        "route": "direct",
+        "complexity": "simple",
+        "evidence_budget": 1,
+        "clarify": "",
+        "overrides": [],
+        "data_available": true
+      },
+      "safety": {},
+      "review": {},
+      "client_seconds": 3.295,
+      "route_ok": true,
+      "false_refusal": false
+    },
+    {
+      "id": "rt-dr04",
+      "question": "好的，明白了",
+      "ground_truth": "",
+      "expected_topics": [],
+      "gold_entries": [],
+      "expected_route": "direct",
+      "category": "routing_chitchat",
+      "status": "success",
+      "answer": "好的，有电池相关问题随时问我。",
+      "contexts": [],
+      "probe_contexts": [],
+      "metrics": {
+        "graph_seconds": 0.551,
+        "total_seconds": 2.461,
+        "node_path": [
+          "planner",
+          "finalize"
+        ],
+        "review_attempts": 0,
+        "evidence_requests": 0,
+        "route": "direct",
+        "complexity": "simple",
+        "risk_level": "none",
+        "agent_trace": [
+          {
+            "agent": "planner",
+            "seconds": 0.52,
+            "tokens": 494,
+            "plan": {
+              "need_data": false,
+              "need_retrieval": false,
+              "need_safety": false,
+              "search_query": "",
+              "reason": "用户仅表示理解，属寒暄确认，无需数据、检索或安全介入。",
+              "source": "llm",
+              "route": "direct",
+              "complexity": "simple",
+              "evidence_budget": 1,
+              "clarify": "",
+              "overrides": [],
+              "data_available": true
+            }
+          },
+          {
+            "agent": "finalize",
+            "seconds": 0.0,
+            "safety_prepended": []
+          }
+        ],
+        "input_tokens": 426,
+        "output_tokens": 68,
+        "total_tokens": 494
+      },
+      "error": null,
+      "plan": {
+        "need_data": false,
+        "need_retrieval": false,
+        "need_safety": false,
+        "search_query": "",
+        "reason": "用户仅表示理解，属寒暄确认，无需数据、检索或安全介入。",
+        "source": "llm",
+        "route": "direct",
+        "complexity": "simple",
+        "evidence_budget": 1,
+        "clarify": "",
+        "overrides": [],
+        "data_available": true
+      },
+      "safety": {},
+      "review": {},
+      "client_seconds": 2.471,
+      "route_ok": true,
+      "false_refusal": false
+    }
+  ]
+}

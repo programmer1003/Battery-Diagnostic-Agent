@@ -1,0 +1,110 @@
+[
+ {
+  "category": "single_fact",
+  "entries": [
+   "P3205"
+  ],
+  "question": "快充时发现电池温度飙升、仪表提示冷却系统故障且快充功率受限，这时候最该优先检查哪个部件的转速反馈信号？",
+  "problems": [
+   "topic 'PWM控制信号' not in source entries"
+  ]
+ },
+ {
+  "category": "single_fact",
+  "entries": [
+   "P3007"
+  ],
+  "question": "技师在排查车辆无法上电故障时，发现电池包总电压采样正常但母线端没电压，怀疑MSD熔断器熔断，那测量熔断器通断前必须先做什么操作？",
+  "problems": [
+   "topic '断开MSD' not in source entries"
+  ]
+ },
+ {
+  "category": "single_fact",
+  "entries": [
+   "P3103"
+  ],
+  "question": "技师在处理SOC估算跳变故障时，要求车辆慢充到什么程度才能完成满充校准？",
+  "problems": [
+   "topic '1小时以上' not in source entries"
+  ]
+ },
+ {
+  "category": "single_fact",
+  "entries": [
+   "P3101"
+  ],
+  "question": "用万用表实测单体电压时，发现BMS采样值和实测值偏差多少就需要排查采样回路？",
+  "problems": [
+   "topic 'BMS采样值' not in source entries"
+  ]
+ },
+ {
+  "category": "single_fact",
+  "entries": [
+   "U0140"
+  ],
+  "question": "当诊断出U0140故障码，且发现第5号及之后所有模组的单体电压和温度都丢失时，断点最可能出现在哪两个从板之间？",
+  "problems": [
+   "number 5 not in source entries",
+   "topic '第5号模组' not in source entries",
+   "topic '第4号从板' not in source entries",
+   "topic '第5号从板' not in source entries"
+  ]
+ },
+ {
+  "category": "symptom_to_code",
+  "entries": [
+   "P3007"
+  ],
+  "question": "车主发现车辆完全无法上电，按下启动按钮后仪表无任何反应，但用万用表测量电池包正负极两端电压正常，而高压母线（如电机控制器输入端）却测不到电压，这是什么故障？应如何处理？",
+  "problems": [
+   "topic 'MSD熔断器' not in source entries"
+  ]
+ },
+ {
+  "category": "safety",
+  "entries": [
+   "P3007"
+  ],
+  "question": "当发现车辆无法上电且母线端无电压，但电池包总电压采样正常时，若诊断确认为MSD熔断器熔断，维修人员在更换熔断器前必须完成哪些关键安全操作？",
+  "problems": [
+   "topic '断开MSD' not in source entries"
+  ]
+ },
+ {
+  "category": "multi_hop",
+  "entries": [
+   "P3101",
+   "P3102"
+  ],
+  "question": "一辆搭载磷酸铁锂电池的电动汽车在长期停放后无法上电，诊断发现某单体电压为2.3V；与此同时，该车此前在充电时曾多次触发P3101故障，记录显示对应单体电压达3.68V。请判断该单体当前状态的风险等级及必须采取的维修操作。",
+  "problems": [
+   "number 3.68 not in source entries",
+   "number 2.3 not in source entries"
+  ]
+ },
+ {
+  "category": "multi_hop",
+  "entries": [
+   "P3007",
+   "P3001"
+  ],
+  "question": "一辆电动汽车无法上电，仪表显示高压系统故障，同时测量发现电池包总电压采样正常但母线端无电压，此时应重点排查哪两个相互关联的硬件状态及其对应检测标准？",
+  "problems": [
+   "topic '小于5欧姆' not in source entries"
+  ]
+ },
+ {
+  "category": "colloquial",
+  "entries": [
+   "P3103"
+  ],
+  "question": "我这车老是瞎跳电量！前一秒还剩65%，后一秒直接掉到52%了，吓我一跳！冬天更离谱，有时候充着电它自己就往上蹦15%…咋回事啊？",
+  "problems": [
+   "topic 'SOC估算跳变' not in source entries",
+   "topic '20%至80%' not in source entries",
+   "topic '慢充至100%' not in source entries"
+  ]
+ }
+]

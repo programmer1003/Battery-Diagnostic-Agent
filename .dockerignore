@@ -1,0 +1,17 @@
+.git
+.env
+.env.*
+!.env.example
+__pycache__/
+*.py[cod]
+venv/
+.venv/
+battery_env/
+chroma_battery_db/
+api_db/
+*.pth
+*.pt
+evals/results/*.scoring.json
+loadtest/results/
+logs/
+*.jsonl.[0-9]*

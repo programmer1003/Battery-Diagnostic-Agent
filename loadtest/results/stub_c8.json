@@ -1,0 +1,266 @@
+{
+  "meta": {
+    "time": "2026-12-12T09:26:50+00:00",
+    "base_url": "http://127.0.0.1:8001",
+    "scenario": "throughput",
+    "concurrency": 8,
+    "rate_limit_per_minute": 100000,
+    "stub_llm_seconds": "0.5"
+  },
+  "summary": {
+    "requests": 48,
+    "status_counts": {
+      "200": 48
+    },
+    "error_rate": 0.0,
+    "throughput_rps": 0.497,
+    "wall_seconds": 96.64,
+    "p50_seconds": 14.597,
+    "p95_seconds": 20.169,
+    "p99_seconds": 21.877,
+    "mean_seconds": 15.404,
+    "retry_after": []
+  },
+  "results": [
+    {
+      "status": 200,
+      "seconds": 9.502878299999793,
+      "retry_after": null
+    },
+    {
+      "status": 200,
+      "seconds": 11.056408100000226,
+      "retry_after": null
+    },
+    {
+      "status": 200,
+      "seconds": 12.322979500000201,
+      "retry_after": null
+    },
+    {
+      "status": 200,
+      "seconds": 12.827801699999782,
+      "retry_after": null
+    },
+    {
+      "status": 200,
+      "seconds": 13.418200699999943,
+      "retry_after": null
+    },
+    {
+      "status": 200,
+      "seconds": 19.26132120000011,
+      "retry_after": null
+    },
+    {
+      "status": 200,
+      "seconds": 20.168977699999687,
+      "retry_after": null
+    },
+    {
+      "status": 200,
+      "seconds": 20.842669900000146,
+      "retry_after": null
+    },
+    {
+      "status": 200,
+      "seconds": 14.079768499999773,
+      "retry_after": null
+    },
+    {
+      "status": 200,
+      "seconds": 12.819638699999814,
+      "retry_after": null
+    },
+    {
+      "status": 200,
+      "seconds": 15.678591899999901,
+      "retry_after": null
+    },
+    {
+      "status": 200,
+      "seconds": 18.408990800000083,
+      "retry_after": null
+    },
+    {
+      "status": 200,
+      "seconds": 21.87664440000026,
+      "retry_after": null
+    },
+    {
+      "status": 200,
+      "seconds": 18.007466399999885,
+      "retry_after": null
+    },
+    {
+      "status": 200,
+      "seconds": 18.359222300000056,
+      "retry_after": null
+    },
+    {
+      "status": 200,
+      "seconds": 17.69786720000002,
+      "retry_after": null
+    },
+    {
+      "status": 200,
+      "seconds": 17.11451729999999,
+      "retry_after": null
+    },
+    {
+      "status": 200,
+      "seconds": 20.05442830000038,
+      "retry_after": null
+    },
+    {
+      "status": 200,
+      "seconds": 16.606854399999975,
+      "retry_after": null
+    },
+    {
+      "status": 200,
+      "seconds": 14.596637999999984,
+      "retry_after": null
+    },
+    {
+      "status": 200,
+      "seconds": 12.60198790000004,
+      "retry_after": null
+    },
+    {
+      "status": 200,
+      "seconds": 12.691745300000093,
+      "retry_after": null
+    },
+    {
+      "status": 200,
+      "seconds": 14.443136100000174,
+      "retry_after": null
+    },
+    {
+      "status": 200,
+      "seconds": 15.159938799999964,
+      "retry_after": null
+    },
+    {
+      "status": 200,
+      "seconds": 14.257789799999955,
+      "retry_after": null
+    },
+    {
+      "status": 200,
+      "seconds": 11.215054499999951,
+      "retry_after": null
+    },
+    {
+      "status": 200,
+      "seconds": 13.94007959999999,
+      "retry_after": null
+    },
+    {
+      "status": 200,
+      "seconds": 14.532752900000105,
+      "retry_after": null
+    },
+    {
+      "status": 200,
+      "seconds": 16.263132399999904,
+      "retry_after": null
+    },
+    {
+      "status": 200,
+      "seconds": 13.679211199999827,
+      "retry_after": null
+    },
+    {
+      "status": 200,
+      "seconds": 16.990398299999924,
+      "retry_after": null
+    },
+    {
+      "status": 200,
+      "seconds": 12.551564399999734,
+      "retry_after": null
+    },
+    {
+      "status": 200,
+      "seconds": 14.096387799999775,
+      "retry_after": null
+    },
+    {
+      "status": 200,
+      "seconds": 16.809548899999754,
+      "retry_after": null
+    },
+    {
+      "status": 200,
+      "seconds": 14.728111200000058,
+      "retry_after": null
+    },
+    {
+      "status": 200,
+      "seconds": 13.260531700000229,
+      "retry_after": null
+    },
+    {
+      "status": 200,
+      "seconds": 14.423000899999806,
+      "retry_after": null
+    },
+    {
+      "status": 200,
+      "seconds": 13.704847499999687,
+      "retry_after": null
+    },
+    {
+      "status": 200,
+      "seconds": 12.923489700000118,
+      "retry_after": null
+    },
+    {
+      "status": 200,
+      "seconds": 14.480017800000041,
+      "retry_after": null
+    },
+    {
+      "status": 200,
+      "seconds": 19.57224959999985,
+      "retry_after": null
+    },
+    {
+      "status": 200,
+      "seconds": 15.34655070000008,
+      "retry_after": null
+    },
+    {
+      "status": 200,
+      "seconds": 17.28944459999957,
+      "retry_after": null
+    },
+    {
+      "status": 200,
+      "seconds": 18.63422270000001,
+      "retry_after": null
+    },
+    {
+      "status": 200,
+      "seconds": 13.900760199999695,
+      "retry_after": null
+    },
+    {
+      "status": 200,
+      "seconds": 16.203251699999782,
+      "retry_after": null
+    },
+    {
+      "status": 200,
+      "seconds": 15.762323800000104,
+      "retry_after": null
+    },
+    {
+      "status": 200,
+      "seconds": 15.212303800000427,
+      "retry_after": null
+    }
+  ]
+}
