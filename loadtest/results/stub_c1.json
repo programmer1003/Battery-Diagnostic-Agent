@@ -1,0 +1,126 @@
+{
+  "meta": {
+    "time": "2026-12-12T09:20:57+00:00",
+    "base_url": "http://127.0.0.1:8001",
+    "scenario": "throughput",
+    "concurrency": 1,
+    "rate_limit_per_minute": 100000,
+    "stub_llm_seconds": "0.5"
+  },
+  "summary": {
+    "requests": 20,
+    "status_counts": {
+      "200": 20
+    },
+    "error_rate": 0.0,
+    "throughput_rps": 0.249,
+    "wall_seconds": 80.48,
+    "p50_seconds": 3.884,
+    "p95_seconds": 4.784,
+    "p99_seconds": 4.923,
+    "mean_seconds": 4.024,
+    "retry_after": []
+  },
+  "results": [
+    {
+      "status": 200,
+      "seconds": 4.397221600000194,
+      "retry_after": null
+    },
+    {
+      "status": 200,
+      "seconds": 3.815245700000105,
+      "retry_after": null
+    },
+    {
+      "status": 200,
+      "seconds": 3.6571329999999307,
+      "retry_after": null
+    },
+    {
+      "status": 200,
+      "seconds": 3.3695339999999305,
+      "retry_after": null
+    },
+    {
+      "status": 200,
+      "seconds": 4.44530379999992,
+      "retry_after": null
+    },
+    {
+      "status": 200,
+      "seconds": 4.207528400000001,
+      "retry_after": null
+    },
+    {
+      "status": 200,
+      "seconds": 3.317669199999955,
+      "retry_after": null
+    },
+    {
+      "status": 200,
+      "seconds": 4.385084300000017,
+      "retry_after": null
+    },
+    {
+      "status": 200,
+      "seconds": 3.799965999999813,
+      "retry_after": null
+    },
+    {
+      "status": 200,
+      "seconds": 3.4300100000000384,
+      "retry_after": null
+    },
+    {
+      "status": 200,
+      "seconds": 3.9182458000000224,
+      "retry_after": null
+    },
+    {
+      "status": 200,
+      "seconds": 4.419245900000078,
+      "retry_after": null
+    },
+    {
+      "status": 200,
+      "seconds": 4.922881999999845,
+      "retry_after": null
+    },
+    {
+      "status": 200,
+      "seconds": 4.424532199999703,
+      "retry_after": null
+    },
+    {
+      "status": 200,
+      "seconds": 4.7210674000002655,
+      "retry_after": null
+    },
+    {
+      "status": 200,
+      "seconds": 3.797043399999893,
+      "retry_after": null
+    },
+    {
+      "status": 200,
+      "seconds": 3.884280900000249,
+      "retry_after": null
+    },
+    {
+      "status": 200,
+      "seconds": 4.784430899999734,
+      "retry_after": null
+    },
+    {
+      "status": 200,
+      "seconds": 3.3700440000002345,
+      "retry_after": null
+    },
+    {
+      "status": 200,
+      "seconds": 3.411837800000285,
+      "retry_after": null
+    }
+  ]
+}

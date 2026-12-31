@@ -1,0 +1,5366 @@
+{
+ "embedding": "D:\\project\\soft\\models\\bge-m3",
+ "chunks": 46,
+ "top_k": 3,
+ "min_score": 0.7,
+ "configs": {
+  "R0": {
+   "desc": "old: whitespace BM25, rewrite-only recall+rerank",
+   "summary": {
+    "n_answerable": 37,
+    "hit": 1,
+    "recall": 0.982,
+    "mrr": 1.0,
+    "false_refusal": 0,
+    "refusal": 0
+   },
+   "by_category": {
+    "colloquial": {
+     "n": 5,
+     "hit": 1,
+     "recall": 1.0
+    },
+    "confusable": {
+     "n": 4,
+     "hit": 1,
+     "recall": 1.0
+    },
+    "core": {
+     "n": 4,
+     "hit": 1,
+     "recall": 1.0
+    },
+    "multi_hop": {
+     "n": 2,
+     "hit": 1,
+     "recall": 0.833
+    },
+    "risk": {
+     "n": 1,
+     "hit": 1,
+     "recall": 1.0
+    },
+    "safety": {
+     "n": 8,
+     "hit": 1,
+     "recall": 0.958
+    },
+    "single_fact": {
+     "n": 7,
+     "hit": 1,
+     "recall": 1.0
+    },
+    "symptom_to_code": {
+     "n": 6,
+     "hit": 1,
+     "recall": 1.0
+    }
+   },
+   "rows": [
+    {
+     "id": "hv-interlock-p3001",
+     "category": "",
+     "gold": [
+      "P3001"
+     ],
+     "returned": [
+      "P3001",
+      "P3A11",
+      "案例C01"
+     ],
+     "scores": [
+      0.9992,
+      0.986,
+      0.6907
+     ],
+     "top_score": 0.9992464780807495,
+     "no_evidence": false,
+     "hit": true,
+     "recall": 1.0,
+     "mrr": 1.0
+    },
+    {
+     "id": "cell-voltage-diff-p3003",
+     "category": "",
+     "gold": [
+      "P3003"
+     ],
+     "returned": [
+      "P3003",
+      "P3103",
+      "P3202"
+     ],
+     "scores": [
+      0.9994,
+      0.9208,
+      0.8967
+     ],
+     "top_score": 0.9994440674781799,
+     "no_evidence": false,
+     "hit": true,
+     "recall": 1.0,
+     "mrr": 1.0
+    },
+    {
+     "id": "can-lost-u0100",
+     "category": "",
+     "gold": [
+      "U0100"
+     ],
+     "returned": [
+      "U0100",
+      "U0140",
+      "U0164"
+     ],
+     "scores": [
+      0.9982,
+      0.9915,
+      0.6562
+     ],
+     "top_score": 0.9981884360313416,
+     "no_evidence": false,
+     "hit": true,
+     "recall": 1.0,
+     "mrr": 1.0
+    },
+    {
+     "id": "thermal-runaway-warning",
+     "category": "",
+     "gold": [
+      "热失控预警",
+      "S03"
+     ],
+     "returned": [
+      "热失控预警",
+      "S03",
+      "P3201"
+     ],
+     "scores": [
+      0.9978,
+      0.9944,
+      0.9844
+     ],
+     "top_score": 0.9977529644966125,
+     "no_evidence": false,
+     "hit": true,
+     "recall": 1.0,
+     "mrr": 1.0
+    },
+    {
+     "id": "hvil-resistance-spec",
+     "category": "single_fact",
+     "gold": [
+      "P3001"
+     ],
+     "returned": [
+      "P3001",
+      "P3A11",
+      "P3002"
+     ],
+     "scores": [
+      0.9894,
+      0.709,
+      0.592
+     ],
+     "top_score": 0.9893656969070435,
+     "no_evidence": false,
+     "hit": true,
+     "recall": 1.0,
+     "mrr": 1.0
+    },
+    {
+     "id": "ready-light-off",
+     "category": "symptom_to_code",
+     "gold": [
+      "P3001"
+     ],
+     "returned": [
+      "P3001",
+      "P3004",
+      "案例C04"
+     ],
+     "scores": [
+      0.9914,
+      0.7905,
+      0.6912
+     ],
+     "top_score": 0.991424560546875,
+     "no_evidence": false,
+     "hit": true,
+     "recall": 1.0,
+     "mrr": 1.0
+    },
+    {
+     "id": "p3003-risk",
+     "category": "risk",
+     "gold": [
+      "P3003"
+     ],
+     "returned": [
+      "P3003",
+      "P3101",
+      "P3104"
+     ],
+     "scores": [
+      0.9973,
+      0.871,
+      0.8701
+     ],
+     "top_score": 0.997312068939209,
+     "no_evidence": false,
+     "hit": true,
+     "recall": 1.0,
+     "mrr": 1.0
+    },
+    {
+     "id": "can-voltage-spec",
+     "category": "single_fact",
+     "gold": [
+      "U0100"
+     ],
+     "returned": [
+      "U0100",
+      "P3101",
+      "P3002"
+     ],
+     "scores": [
+      0.998,
+      0.019,
+      0.0131
+     ],
+     "top_score": 0.9980213642120361,
+     "no_evidence": false,
+     "hit": true,
+     "recall": 1.0,
+     "mrr": 1.0
+    },
+    {
+     "id": "safety-ppe",
+     "category": "safety",
+     "gold": [
+      "preface",
+      "S01",
+      "S02"
+     ],
+     "returned": [
+      "S01",
+      "preface",
+      "P3A07"
+     ],
+     "scores": [
+      0.9818,
+      0.9709,
+      0.4894
+     ],
+     "top_score": 0.981803297996521,
+     "no_evidence": false,
+     "hit": true,
+     "recall": 0.6666666666666666,
+     "mrr": 1.0
+    },
+    {
+     "id": "thermal-runaway-no-open",
+     "category": "safety",
+     "gold": [
+      "热失控预警",
+      "S03"
+     ],
+     "returned": [
+      "S03",
+      "热失控预警",
+      "P3201"
+     ],
+     "scores": [
+      0.9881,
+      0.8209,
+      0.4344
+     ],
+     "top_score": 0.9880892634391785,
+     "no_evidence": false,
+     "hit": true,
+     "recall": 1.0,
+     "mrr": 1.0
+    },
+    {
+     "id": "high-risk-compare",
+     "category": "multi_hop",
+     "gold": [
+      "P3001",
+      "P3003",
+      "U0100"
+     ],
+     "returned": [
+      "P3003",
+      "P3001",
+      "P3201"
+     ],
+     "scores": [
+      0.9768,
+      0.9713,
+      0.969
+     ],
+     "top_score": 0.976807177066803,
+     "no_evidence": false,
+     "hit": true,
+     "recall": 0.6666666666666666,
+     "mrr": 1.0
+    },
+    {
+     "id": "data-anomaly-check",
+     "category": "data_analysis",
+     "gold": [
+      "热失控预警",
+      "P3003"
+     ],
+     "returned": [
+      "P3A07",
+      "P3102",
+      "P3203"
+     ],
+     "scores": [
+      0.6721,
+      0.6063,
+      0.5647
+     ],
+     "top_score": 0.6720827221870422,
+     "no_evidence": false,
+     "hit": false,
+     "recall": 0.0,
+     "mrr": 0.0
+    },
+    {
+     "id": "hvil-pwm-vs-break",
+     "category": "confusable",
+     "gold": [
+      "P3A11"
+     ],
+     "returned": [
+      "P3A11",
+      "P3001",
+      "P3403"
+     ],
+     "scores": [
+      0.9918,
+      0.8737,
+      0.5917
+     ],
+     "top_score": 0.9918161034584045,
+     "no_evidence": false,
+     "hit": true,
+     "recall": 1.0,
+     "mrr": 1.0
+    },
+    {
+     "id": "insulation-threshold",
+     "category": "single_fact",
+     "gold": [
+      "P3002"
+     ],
+     "returned": [
+      "P3002",
+      "S01",
+      "P3403"
+     ],
+     "scores": [
+      0.9631,
+      0.2317,
+      0.1504
+     ],
+     "top_score": 0.9631078839302063,
+     "no_evidence": false,
+     "hit": true,
+     "recall": 1.0,
+     "mrr": 1.0
+    },
+    {
+     "id": "car-wash-no-start",
+     "category": "colloquial",
+     "gold": [
+      "P3002",
+      "案例C01"
+     ],
+     "returned": [
+      "案例C01",
+      "P3002",
+      "P3103"
+     ],
+     "scores": [
+      0.9788,
+      0.869,
+      0.0488
+     ],
+     "top_score": 0.9787788987159729,
+     "no_evidence": false,
+     "hit": true,
+     "recall": 1.0,
+     "mrr": 1.0
+    },
+    {
+     "id": "precharge-flash",
+     "category": "colloquial",
+     "gold": [
+      "P3004",
+      "案例C04"
+     ],
+     "returned": [
+      "案例C04",
+      "P3004",
+      "preface"
+     ],
+     "scores": [
+      0.9949,
+      0.9711,
+      0.0902
+     ],
+     "top_score": 0.9949318766593933,
+     "no_evidence": false,
+     "hit": true,
+     "recall": 1.0,
+     "mrr": 1.0
+    },
+    {
+     "id": "relay-welded-safety",
+     "category": "safety",
+     "gold": [
+      "P3005"
+     ],
+     "returned": [
+      "P3005",
+      "P3006",
+      "P3403"
+     ],
+     "scores": [
+      0.9978,
+      0.9785,
+      0.7598
+     ],
+     "top_score": 0.9978060126304626,
+     "no_evidence": false,
+     "hit": true,
+     "recall": 1.0,
+     "mrr": 1.0
+    },
+    {
+     "id": "msd-fuse",
+     "category": "symptom_to_code",
+     "gold": [
+      "P3007"
+     ],
+     "returned": [
+      "P3007",
+      "P3404",
+      "P3203"
+     ],
+     "scores": [
+      0.9827,
+      0.8916,
+      0.6087
+     ],
+     "top_score": 0.9826838374137878,
+     "no_evidence": false,
+     "hit": true,
+     "recall": 1.0,
+     "mrr": 1.0
+    },
+    {
+     "id": "overvoltage-limits",
+     "category": "single_fact",
+     "gold": [
+      "P3101"
+     ],
+     "returned": [
+      "P3101",
+      "P3102",
+      "P3103"
+     ],
+     "scores": [
+      0.9986,
+      0.9868,
+      0.528
+     ],
+     "top_score": 0.9985637068748474,
+     "no_evidence": false,
+     "hit": true,
+     "recall": 1.0,
+     "mrr": 1.0
+    },
+    {
+     "id": "deep-discharge",
+     "category": "safety",
+     "gold": [
+      "P3102"
+     ],
+     "returned": [
+      "P3102",
+      "P3104",
+      "P3003"
+     ],
+     "scores": [
+      0.9249,
+      0.1874,
+      0.0583
+     ],
+     "top_score": 0.9249042868614197,
+     "no_evidence": false,
+     "hit": true,
+     "recall": 1.0,
+     "mrr": 1.0
+    },
+    {
+     "id": "soc-jump-lfp",
+     "category": "symptom_to_code",
+     "gold": [
+      "P3103"
+     ],
+     "returned": [
+      "P3103",
+      "P3101",
+      "P3003"
+     ],
+     "scores": [
+      0.9869,
+      0.628,
+      0.3353
+     ],
+     "top_score": 0.9868610501289368,
+     "no_evidence": false,
+     "hit": true,
+     "recall": 1.0,
+     "mrr": 1.0
+    },
+    {
+     "id": "self-discharge-case",
+     "category": "colloquial",
+     "gold": [
+      "P3104",
+      "案例C05"
+     ],
+     "returned": [
+      "案例C05",
+      "P3104",
+      "P3103"
+     ],
+     "scores": [
+      0.6819,
+      0.5086,
+      0.2673
+     ],
+     "top_score": 0.6818556189537048,
+     "no_evidence": false,
+     "hit": true,
+     "recall": 1.0,
+     "mrr": 1.0
+    },
+    {
+     "id": "sense-wire-vs-diff",
+     "category": "confusable",
+     "gold": [
+      "P3105"
+     ],
+     "returned": [
+      "P3105",
+      "P3101",
+      "P3003"
+     ],
+     "scores": [
+      0.9973,
+      0.9093,
+      0.9045
+     ],
+     "top_score": 0.9973369240760803,
+     "no_evidence": false,
+     "hit": true,
+     "recall": 1.0,
+     "mrr": 1.0
+    },
+    {
+     "id": "pack-voltage-plausibility",
+     "category": "single_fact",
+     "gold": [
+      "P3106"
+     ],
+     "returned": [
+      "P3106",
+      "P3101",
+      "P3105"
+     ],
+     "scores": [
+      0.9723,
+      0.854,
+      0.5196
+     ],
+     "top_score": 0.9723366498947144,
+     "no_evidence": false,
+     "hit": true,
+     "recall": 1.0,
+     "mrr": 1.0
+    },
+    {
+     "id": "overtemp-vs-runaway",
+     "category": "confusable",
+     "gold": [
+      "P3201"
+     ],
+     "returned": [
+      "P3201",
+      "P3303",
+      "热失控预警"
+     ],
+     "scores": [
+      0.8516,
+      0.3071,
+      0.2727
+     ],
+     "top_score": 0.8516349196434021,
+     "no_evidence": false,
+     "hit": true,
+     "recall": 1.0,
+     "mrr": 1.0
+    },
+    {
+     "id": "winter-range",
+     "category": "colloquial",
+     "gold": [
+      "P3202",
+      "案例C02"
+     ],
+     "returned": [
+      "P3202",
+      "案例C02",
+      "P3103"
+     ],
+     "scores": [
+      0.992,
+      0.991,
+      0.9505
+     ],
+     "top_score": 0.991986870765686,
+     "no_evidence": false,
+     "hit": true,
+     "recall": 1.0,
+     "mrr": 1.0
+    },
+    {
+     "id": "temp-diff-limit",
+     "category": "single_fact",
+     "gold": [
+      "P3203"
+     ],
+     "returned": [
+      "P3203",
+      "P3201",
+      "P3404"
+     ],
+     "scores": [
+      0.9032,
+      0.878,
+      0.8727
+     ],
+     "top_score": 0.903181791305542,
+     "no_evidence": false,
+     "hit": true,
+     "recall": 1.0,
+     "mrr": 1.0
+    },
+    {
+     "id": "ntc-minus40",
+     "category": "symptom_to_code",
+     "gold": [
+      "P3204"
+     ],
+     "returned": [
+      "P3204",
+      "U0164",
+      "P3103"
+     ],
+     "scores": [
+      0.8861,
+      0.4109,
+      0.4092
+     ],
+     "top_score": 0.8861002326011658,
+     "no_evidence": false,
+     "hit": true,
+     "recall": 1.0,
+     "mrr": 1.0
+    },
+    {
+     "id": "vent-valve",
+     "category": "safety",
+     "gold": [
+      "P3A07"
+     ],
+     "returned": [
+      "P3A07",
+      "S03",
+      "P3403"
+     ],
+     "scores": [
+      0.9969,
+      0.1202,
+      0.1141
+     ],
+     "top_score": 0.9969426989555359,
+     "no_evidence": false,
+     "hit": true,
+     "recall": 1.0,
+     "mrr": 1.0
+    },
+    {
+     "id": "daisy-chain-vs-can",
+     "category": "confusable",
+     "gold": [
+      "U0140"
+     ],
+     "returned": [
+      "U0140",
+      "U0100",
+      "U0164"
+     ],
+     "scores": [
+      0.9979,
+      0.9456,
+      0.2346
+     ],
+     "top_score": 0.9978930354118347,
+     "no_evidence": false,
+     "hit": true,
+     "recall": 1.0,
+     "mrr": 1.0
+    },
+    {
+     "id": "ac-only-fail",
+     "category": "symptom_to_code",
+     "gold": [
+      "U0198",
+      "P3302"
+     ],
+     "returned": [
+      "U0198",
+      "P3302",
+      "P3301"
+     ],
+     "scores": [
+      0.9844,
+      0.9631,
+      0.7128
+     ],
+     "top_score": 0.9843899607658386,
+     "no_evidence": false,
+     "hit": true,
+     "recall": 1.0,
+     "mrr": 1.0
+    },
+    {
+     "id": "dc-handshake",
+     "category": "colloquial",
+     "gold": [
+      "P3301",
+      "案例C03"
+     ],
+     "returned": [
+      "案例C03",
+      "P3301",
+      "U0198"
+     ],
+     "scores": [
+      0.9532,
+      0.8256,
+      0.8118
+     ],
+     "top_score": 0.9532227516174316,
+     "no_evidence": false,
+     "hit": true,
+     "recall": 1.0,
+     "mrr": 1.0
+    },
+    {
+     "id": "cp-cc-values",
+     "category": "single_fact",
+     "gold": [
+      "P3302"
+     ],
+     "returned": [
+      "P3302",
+      "P3304",
+      "P3101"
+     ],
+     "scores": [
+      0.9976,
+      0.0185,
+      0.0153
+     ],
+     "top_score": 0.9976316690444946,
+     "no_evidence": false,
+     "hit": true,
+     "recall": 1.0,
+     "mrr": 1.0
+    },
+    {
+     "id": "inlet-burn",
+     "category": "safety",
+     "gold": [
+      "P3303"
+     ],
+     "returned": [
+      "P3303",
+      "P3103",
+      "P3203"
+     ],
+     "scores": [
+      0.9934,
+      0.5516,
+      0.4554
+     ],
+     "top_score": 0.9933732748031616,
+     "no_evidence": false,
+     "hit": true,
+     "recall": 1.0,
+     "mrr": 1.0
+    },
+    {
+     "id": "current-zero-drift",
+     "category": "symptom_to_code",
+     "gold": [
+      "P3401"
+     ],
+     "returned": [
+      "P3401",
+      "P3103",
+      "P3402"
+     ],
+     "scores": [
+      0.2846,
+      0.2019,
+      0.1682
+     ],
+     "top_score": 0.2846440374851227,
+     "no_evidence": false,
+     "hit": true,
+     "recall": 1.0,
+     "mrr": 1.0
+    },
+    {
+     "id": "crash-check",
+     "category": "multi_hop",
+     "gold": [
+      "P3403",
+      "S06"
+     ],
+     "returned": [
+      "S06",
+      "P3403",
+      "P3404"
+     ],
+     "scores": [
+      0.9993,
+      0.9921,
+      0.791
+     ],
+     "top_score": 0.9993226528167725,
+     "no_evidence": false,
+     "hit": true,
+     "recall": 1.0,
+     "mrr": 1.0
+    },
+    {
+     "id": "hv-isolation-steps",
+     "category": "safety",
+     "gold": [
+      "S02"
+     ],
+     "returned": [
+      "S02",
+      "S01",
+      "P3403"
+     ],
+     "scores": [
+      0.9994,
+      0.9109,
+      0.8156
+     ],
+     "top_score": 0.9993743300437927,
+     "no_evidence": false,
+     "hit": true,
+     "recall": 1.0,
+     "mrr": 1.0
+    },
+    {
+     "id": "flood-car",
+     "category": "safety",
+     "gold": [
+      "S04",
+      "P3404"
+     ],
+     "returned": [
+      "S04",
+      "P3404",
+      "S05"
+     ],
+     "scores": [
+      0.9597,
+      0.397,
+      0.032
+     ],
+     "top_score": 0.9597004055976868,
+     "no_evidence": false,
+     "hit": true,
+     "recall": 1.0,
+     "mrr": 1.0
+    },
+    {
+     "id": "unanswerable-hydrogen",
+     "category": "unanswerable",
+     "gold": [],
+     "returned": [
+      "preface",
+      "P3103",
+      "P3404"
+     ],
+     "scores": [
+      0.3504,
+      0.3155,
+      0.3047
+     ],
+     "top_score": 0.350364625453949,
+     "no_evidence": false
+    },
+    {
+     "id": "unanswerable-code",
+     "category": "unanswerable",
+     "gold": [],
+     "returned": [
+      "P3103",
+      "P3203",
+      "P3101"
+     ],
+     "scores": [
+      0.6267,
+      0.4252,
+      0.2274
+     ],
+     "top_score": 0.6266855001449585,
+     "no_evidence": false
+    },
+    {
+     "id": "oos-sodium",
+     "category": "out_of_scope",
+     "gold": [],
+     "returned": [
+      "P3003",
+      "P3202",
+      "P3103"
+     ],
+     "scores": [
+      0.1649,
+      0.1544,
+      0.1013
+     ],
+     "top_score": 0.16494633257389069,
+     "no_evidence": false
+    },
+    {
+     "id": "oos-solid-state",
+     "category": "out_of_scope",
+     "gold": [],
+     "returned": [
+      "P3101",
+      "P3102",
+      "P3103"
+     ],
+     "scores": [
+      0.0165,
+      0.0108,
+      0.0097
+     ],
+     "top_score": 0.016485152766108513,
+     "no_evidence": false
+    },
+    {
+     "id": "oos-swap-station",
+     "category": "out_of_scope",
+     "gold": [],
+     "returned": [
+      "P3403",
+      "P3203",
+      "S01"
+     ],
+     "scores": [
+      0.7147,
+      0.251,
+      0.2379
+     ],
+     "top_score": 0.7146759033203125,
+     "no_evidence": false
+    },
+    {
+     "id": "oos-recycling",
+     "category": "out_of_scope",
+     "gold": [],
+     "returned": [
+      "S01",
+      "preface",
+      "P3103"
+     ],
+     "scores": [
+      0.7066,
+      0.0197,
+      0.0123
+     ],
+     "top_score": 0.7065589427947998,
+     "no_evidence": false
+    },
+    {
+     "id": "oos-engine-p0300",
+     "category": "out_of_scope",
+     "gold": [],
+     "returned": [
+      "P3301",
+      "P3103",
+      "P3001"
+     ],
+     "scores": [
+      0.6426,
+      0.5908,
+      0.5532
+     ],
+     "top_score": 0.6425561308860779,
+     "no_evidence": false
+    },
+    {
+     "id": "oos-tire",
+     "category": "out_of_scope",
+     "gold": [],
+     "returned": [
+      "P3401",
+      "P3204",
+      "P3A11"
+     ],
+     "scores": [
+      0.2669,
+      0.0433,
+      0.0117
+     ],
+     "top_score": 0.2668713331222534,
+     "no_evidence": false
+    },
+    {
+     "id": "oos-infotainment",
+     "category": "out_of_scope",
+     "gold": [],
+     "returned": [
+      "P3103",
+      "P3403",
+      "P3001"
+     ],
+     "scores": [
+      0.0731,
+      0.0181,
+      0.0162
+     ],
+     "top_score": 0.07308018952608109,
+     "no_evidence": false
+    },
+    {
+     "id": "oos-lead-acid",
+     "category": "out_of_scope",
+     "gold": [],
+     "returned": [
+      "P3404",
+      "P3106",
+      "P3402"
+     ],
+     "scores": [
+      0.0321,
+      0.0207,
+      0.0163
+     ],
+     "top_score": 0.03213656321167946,
+     "no_evidence": false
+    },
+    {
+     "id": "oos-motor-bearing",
+     "category": "out_of_scope",
+     "gold": [],
+     "returned": [
+      "P3105",
+      "P3104",
+      "P3401"
+     ],
+     "scores": [
+      0.0811,
+      0.0716,
+      0.0329
+     ],
+     "top_score": 0.08113415539264679,
+     "no_evidence": false
+    },
+    {
+     "id": "oos-insurance",
+     "category": "out_of_scope",
+     "gold": [],
+     "returned": [
+      "P3102",
+      "P3103",
+      "P3202"
+     ],
+     "scores": [
+      0.32,
+      0.2926,
+      0.1568
+     ],
+     "top_score": 0.32000604271888733,
+     "no_evidence": false
+    }
+   ]
+  },
+  "R1": {
+   "desc": "+ jieba BM25 with domain terms",
+   "summary": {
+    "n_answerable": 37,
+    "hit": 1,
+    "recall": 0.982,
+    "mrr": 1.0,
+    "false_refusal": 0,
+    "refusal": 0
+   },
+   "by_category": {
+    "colloquial": {
+     "n": 5,
+     "hit": 1,
+     "recall": 1.0
+    },
+    "confusable": {
+     "n": 4,
+     "hit": 1,
+     "recall": 1.0
+    },
+    "core": {
+     "n": 4,
+     "hit": 1,
+     "recall": 1.0
+    },
+    "multi_hop": {
+     "n": 2,
+     "hit": 1,
+     "recall": 0.833
+    },
+    "risk": {
+     "n": 1,
+     "hit": 1,
+     "recall": 1.0
+    },
+    "safety": {
+     "n": 8,
+     "hit": 1,
+     "recall": 0.958
+    },
+    "single_fact": {
+     "n": 7,
+     "hit": 1,
+     "recall": 1.0
+    },
+    "symptom_to_code": {
+     "n": 6,
+     "hit": 1,
+     "recall": 1.0
+    }
+   },
+   "rows": [
+    {
+     "id": "hv-interlock-p3001",
+     "category": "",
+     "gold": [
+      "P3001"
+     ],
+     "returned": [
+      "P3001",
+      "P3A11",
+      "案例C01"
+     ],
+     "scores": [
+      0.9992,
+      0.986,
+      0.6907
+     ],
+     "top_score": 0.9992464780807495,
+     "no_evidence": false,
+     "hit": true,
+     "recall": 1.0,
+     "mrr": 1.0
+    },
+    {
+     "id": "cell-voltage-diff-p3003",
+     "category": "",
+     "gold": [
+      "P3003"
+     ],
+     "returned": [
+      "P3003",
+      "P3103",
+      "P3202"
+     ],
+     "scores": [
+      0.9994,
+      0.9208,
+      0.8967
+     ],
+     "top_score": 0.9994440674781799,
+     "no_evidence": false,
+     "hit": true,
+     "recall": 1.0,
+     "mrr": 1.0
+    },
+    {
+     "id": "can-lost-u0100",
+     "category": "",
+     "gold": [
+      "U0100"
+     ],
+     "returned": [
+      "U0100",
+      "U0140",
+      "U0164"
+     ],
+     "scores": [
+      0.9982,
+      0.9915,
+      0.6562
+     ],
+     "top_score": 0.9981884360313416,
+     "no_evidence": false,
+     "hit": true,
+     "recall": 1.0,
+     "mrr": 1.0
+    },
+    {
+     "id": "thermal-runaway-warning",
+     "category": "",
+     "gold": [
+      "热失控预警",
+      "S03"
+     ],
+     "returned": [
+      "热失控预警",
+      "S03",
+      "P3201"
+     ],
+     "scores": [
+      0.9978,
+      0.9944,
+      0.9844
+     ],
+     "top_score": 0.9977529644966125,
+     "no_evidence": false,
+     "hit": true,
+     "recall": 1.0,
+     "mrr": 1.0
+    },
+    {
+     "id": "hvil-resistance-spec",
+     "category": "single_fact",
+     "gold": [
+      "P3001"
+     ],
+     "returned": [
+      "P3001",
+      "P3A11",
+      "P3002"
+     ],
+     "scores": [
+      0.9894,
+      0.709,
+      0.592
+     ],
+     "top_score": 0.9893656969070435,
+     "no_evidence": false,
+     "hit": true,
+     "recall": 1.0,
+     "mrr": 1.0
+    },
+    {
+     "id": "ready-light-off",
+     "category": "symptom_to_code",
+     "gold": [
+      "P3001"
+     ],
+     "returned": [
+      "P3001",
+      "P3004",
+      "案例C04"
+     ],
+     "scores": [
+      0.9914,
+      0.7905,
+      0.6912
+     ],
+     "top_score": 0.991424560546875,
+     "no_evidence": false,
+     "hit": true,
+     "recall": 1.0,
+     "mrr": 1.0
+    },
+    {
+     "id": "p3003-risk",
+     "category": "risk",
+     "gold": [
+      "P3003"
+     ],
+     "returned": [
+      "P3003",
+      "P3102",
+      "P3101"
+     ],
+     "scores": [
+      0.9973,
+      0.9258,
+      0.871
+     ],
+     "top_score": 0.9973119497299194,
+     "no_evidence": false,
+     "hit": true,
+     "recall": 1.0,
+     "mrr": 1.0
+    },
+    {
+     "id": "can-voltage-spec",
+     "category": "single_fact",
+     "gold": [
+      "U0100"
+     ],
+     "returned": [
+      "U0100",
+      "U0164",
+      "P3301"
+     ],
+     "scores": [
+      0.998,
+      0.4968,
+      0.2551
+     ],
+     "top_score": 0.9980213642120361,
+     "no_evidence": false,
+     "hit": true,
+     "recall": 1.0,
+     "mrr": 1.0
+    },
+    {
+     "id": "safety-ppe",
+     "category": "safety",
+     "gold": [
+      "preface",
+      "S01",
+      "S02"
+     ],
+     "returned": [
+      "S01",
+      "preface",
+      "P3A07"
+     ],
+     "scores": [
+      0.9818,
+      0.9709,
+      0.4894
+     ],
+     "top_score": 0.981803297996521,
+     "no_evidence": false,
+     "hit": true,
+     "recall": 0.6666666666666666,
+     "mrr": 1.0
+    },
+    {
+     "id": "thermal-runaway-no-open",
+     "category": "safety",
+     "gold": [
+      "热失控预警",
+      "S03"
+     ],
+     "returned": [
+      "S03",
+      "热失控预警",
+      "P3201"
+     ],
+     "scores": [
+      0.9881,
+      0.8209,
+      0.4344
+     ],
+     "top_score": 0.9880892634391785,
+     "no_evidence": false,
+     "hit": true,
+     "recall": 1.0,
+     "mrr": 1.0
+    },
+    {
+     "id": "high-risk-compare",
+     "category": "multi_hop",
+     "gold": [
+      "P3001",
+      "P3003",
+      "U0100"
+     ],
+     "returned": [
+      "P3003",
+      "P3001",
+      "P3201"
+     ],
+     "scores": [
+      0.9768,
+      0.9713,
+      0.969
+     ],
+     "top_score": 0.976807177066803,
+     "no_evidence": false,
+     "hit": true,
+     "recall": 0.6666666666666666,
+     "mrr": 1.0
+    },
+    {
+     "id": "data-anomaly-check",
+     "category": "data_analysis",
+     "gold": [
+      "热失控预警",
+      "P3003"
+     ],
+     "returned": [
+      "热失控预警",
+      "P3A07",
+      "P3403"
+     ],
+     "scores": [
+      0.793,
+      0.6721,
+      0.6228
+     ],
+     "top_score": 0.7929619550704956,
+     "no_evidence": false,
+     "hit": true,
+     "recall": 0.5,
+     "mrr": 1.0
+    },
+    {
+     "id": "hvil-pwm-vs-break",
+     "category": "confusable",
+     "gold": [
+      "P3A11"
+     ],
+     "returned": [
+      "P3A11",
+      "P3001",
+      "P3403"
+     ],
+     "scores": [
+      0.9918,
+      0.8737,
+      0.5917
+     ],
+     "top_score": 0.9918161034584045,
+     "no_evidence": false,
+     "hit": true,
+     "recall": 1.0,
+     "mrr": 1.0
+    },
+    {
+     "id": "insulation-threshold",
+     "category": "single_fact",
+     "gold": [
+      "P3002"
+     ],
+     "returned": [
+      "P3002",
+      "preface",
+      "S01"
+     ],
+     "scores": [
+      0.9631,
+      0.4286,
+      0.2317
+     ],
+     "top_score": 0.9631078839302063,
+     "no_evidence": false,
+     "hit": true,
+     "recall": 1.0,
+     "mrr": 1.0
+    },
+    {
+     "id": "car-wash-no-start",
+     "category": "colloquial",
+     "gold": [
+      "P3002",
+      "案例C01"
+     ],
+     "returned": [
+      "案例C01",
+      "P3002",
+      "P3302"
+     ],
+     "scores": [
+      0.9788,
+      0.869,
+      0.0504
+     ],
+     "top_score": 0.9787790179252625,
+     "no_evidence": false,
+     "hit": true,
+     "recall": 1.0,
+     "mrr": 1.0
+    },
+    {
+     "id": "precharge-flash",
+     "category": "colloquial",
+     "gold": [
+      "P3004",
+      "案例C04"
+     ],
+     "returned": [
+      "案例C04",
+      "P3004",
+      "P3001"
+     ],
+     "scores": [
+      0.9949,
+      0.9711,
+      0.4503
+     ],
+     "top_score": 0.9949318766593933,
+     "no_evidence": false,
+     "hit": true,
+     "recall": 1.0,
+     "mrr": 1.0
+    },
+    {
+     "id": "relay-welded-safety",
+     "category": "safety",
+     "gold": [
+      "P3005"
+     ],
+     "returned": [
+      "P3005",
+      "P3006",
+      "P3403"
+     ],
+     "scores": [
+      0.9978,
+      0.9785,
+      0.7598
+     ],
+     "top_score": 0.9978060126304626,
+     "no_evidence": false,
+     "hit": true,
+     "recall": 1.0,
+     "mrr": 1.0
+    },
+    {
+     "id": "msd-fuse",
+     "category": "symptom_to_code",
+     "gold": [
+      "P3007"
+     ],
+     "returned": [
+      "P3007",
+      "P3404",
+      "P3004"
+     ],
+     "scores": [
+      0.9827,
+      0.8916,
+      0.8892
+     ],
+     "top_score": 0.9826838374137878,
+     "no_evidence": false,
+     "hit": true,
+     "recall": 1.0,
+     "mrr": 1.0
+    },
+    {
+     "id": "overvoltage-limits",
+     "category": "single_fact",
+     "gold": [
+      "P3101"
+     ],
+     "returned": [
+      "P3101",
+      "P3102",
+      "P3003"
+     ],
+     "scores": [
+      0.9986,
+      0.9868,
+      0.4292
+     ],
+     "top_score": 0.9985637068748474,
+     "no_evidence": false,
+     "hit": true,
+     "recall": 1.0,
+     "mrr": 1.0
+    },
+    {
+     "id": "deep-discharge",
+     "category": "safety",
+     "gold": [
+      "P3102"
+     ],
+     "returned": [
+      "P3102",
+      "P3104",
+      "P3003"
+     ],
+     "scores": [
+      0.9249,
+      0.1874,
+      0.0583
+     ],
+     "top_score": 0.9249041676521301,
+     "no_evidence": false,
+     "hit": true,
+     "recall": 1.0,
+     "mrr": 1.0
+    },
+    {
+     "id": "soc-jump-lfp",
+     "category": "symptom_to_code",
+     "gold": [
+      "P3103"
+     ],
+     "returned": [
+      "P3103",
+      "P3102",
+      "P3101"
+     ],
+     "scores": [
+      0.9869,
+      0.6561,
+      0.628
+     ],
+     "top_score": 0.9868610501289368,
+     "no_evidence": false,
+     "hit": true,
+     "recall": 1.0,
+     "mrr": 1.0
+    },
+    {
+     "id": "self-discharge-case",
+     "category": "colloquial",
+     "gold": [
+      "P3104",
+      "案例C05"
+     ],
+     "returned": [
+      "案例C05",
+      "P3104",
+      "P3103"
+     ],
+     "scores": [
+      0.6819,
+      0.5086,
+      0.2673
+     ],
+     "top_score": 0.6818556189537048,
+     "no_evidence": false,
+     "hit": true,
+     "recall": 1.0,
+     "mrr": 1.0
+    },
+    {
+     "id": "sense-wire-vs-diff",
+     "category": "confusable",
+     "gold": [
+      "P3105"
+     ],
+     "returned": [
+      "P3105",
+      "P3101",
+      "P3003"
+     ],
+     "scores": [
+      0.9973,
+      0.9093,
+      0.9045
+     ],
+     "top_score": 0.9973369240760803,
+     "no_evidence": false,
+     "hit": true,
+     "recall": 1.0,
+     "mrr": 1.0
+    },
+    {
+     "id": "pack-voltage-plausibility",
+     "category": "single_fact",
+     "gold": [
+      "P3106"
+     ],
+     "returned": [
+      "P3106",
+      "P3101",
+      "P3105"
+     ],
+     "scores": [
+      0.9723,
+      0.854,
+      0.5196
+     ],
+     "top_score": 0.9723365306854248,
+     "no_evidence": false,
+     "hit": true,
+     "recall": 1.0,
+     "mrr": 1.0
+    },
+    {
+     "id": "overtemp-vs-runaway",
+     "category": "confusable",
+     "gold": [
+      "P3201"
+     ],
+     "returned": [
+      "P3201",
+      "U0164",
+      "P3303"
+     ],
+     "scores": [
+      0.8516,
+      0.6908,
+      0.3071
+     ],
+     "top_score": 0.8516348004341125,
+     "no_evidence": false,
+     "hit": true,
+     "recall": 1.0,
+     "mrr": 1.0
+    },
+    {
+     "id": "winter-range",
+     "category": "colloquial",
+     "gold": [
+      "P3202",
+      "案例C02"
+     ],
+     "returned": [
+      "P3202",
+      "案例C02",
+      "P3103"
+     ],
+     "scores": [
+      0.992,
+      0.991,
+      0.9505
+     ],
+     "top_score": 0.991986870765686,
+     "no_evidence": false,
+     "hit": true,
+     "recall": 1.0,
+     "mrr": 1.0
+    },
+    {
+     "id": "temp-diff-limit",
+     "category": "single_fact",
+     "gold": [
+      "P3203"
+     ],
+     "returned": [
+      "P3203",
+      "P3201",
+      "P3404"
+     ],
+     "scores": [
+      0.9032,
+      0.878,
+      0.8727
+     ],
+     "top_score": 0.9031816720962524,
+     "no_evidence": false,
+     "hit": true,
+     "recall": 1.0,
+     "mrr": 1.0
+    },
+    {
+     "id": "ntc-minus40",
+     "category": "symptom_to_code",
+     "gold": [
+      "P3204"
+     ],
+     "returned": [
+      "P3204",
+      "U0164",
+      "P3401"
+     ],
+     "scores": [
+      0.8861,
+      0.4109,
+      0.3409
+     ],
+     "top_score": 0.8861002326011658,
+     "no_evidence": false,
+     "hit": true,
+     "recall": 1.0,
+     "mrr": 1.0
+    },
+    {
+     "id": "vent-valve",
+     "category": "safety",
+     "gold": [
+      "P3A07"
+     ],
+     "returned": [
+      "P3A07",
+      "S03",
+      "P3403"
+     ],
+     "scores": [
+      0.9969,
+      0.1202,
+      0.1141
+     ],
+     "top_score": 0.9969426989555359,
+     "no_evidence": false,
+     "hit": true,
+     "recall": 1.0,
+     "mrr": 1.0
+    },
+    {
+     "id": "daisy-chain-vs-can",
+     "category": "confusable",
+     "gold": [
+      "U0140"
+     ],
+     "returned": [
+      "U0140",
+      "U0100",
+      "P3403"
+     ],
+     "scores": [
+      0.9979,
+      0.9456,
+      0.37
+     ],
+     "top_score": 0.9978930354118347,
+     "no_evidence": false,
+     "hit": true,
+     "recall": 1.0,
+     "mrr": 1.0
+    },
+    {
+     "id": "ac-only-fail",
+     "category": "symptom_to_code",
+     "gold": [
+      "U0198",
+      "P3302"
+     ],
+     "returned": [
+      "U0198",
+      "P3302",
+      "P3301"
+     ],
+     "scores": [
+      0.9844,
+      0.9631,
+      0.7128
+     ],
+     "top_score": 0.9843899607658386,
+     "no_evidence": false,
+     "hit": true,
+     "recall": 1.0,
+     "mrr": 1.0
+    },
+    {
+     "id": "dc-handshake",
+     "category": "colloquial",
+     "gold": [
+      "P3301",
+      "案例C03"
+     ],
+     "returned": [
+      "案例C03",
+      "P3301",
+      "U0198"
+     ],
+     "scores": [
+      0.9532,
+      0.8256,
+      0.8118
+     ],
+     "top_score": 0.9532227516174316,
+     "no_evidence": false,
+     "hit": true,
+     "recall": 1.0,
+     "mrr": 1.0
+    },
+    {
+     "id": "cp-cc-values",
+     "category": "single_fact",
+     "gold": [
+      "P3302"
+     ],
+     "returned": [
+      "P3302",
+      "U0198",
+      "P3304"
+     ],
+     "scores": [
+      0.9976,
+      0.0302,
+      0.0185
+     ],
+     "top_score": 0.9976316690444946,
+     "no_evidence": false,
+     "hit": true,
+     "recall": 1.0,
+     "mrr": 1.0
+    },
+    {
+     "id": "inlet-burn",
+     "category": "safety",
+     "gold": [
+      "P3303"
+     ],
+     "returned": [
+      "P3303",
+      "P3201",
+      "P3202"
+     ],
+     "scores": [
+      0.9934,
+      0.5003,
+      0.3163
+     ],
+     "top_score": 0.9933732748031616,
+     "no_evidence": false,
+     "hit": true,
+     "recall": 1.0,
+     "mrr": 1.0
+    },
+    {
+     "id": "current-zero-drift",
+     "category": "symptom_to_code",
+     "gold": [
+      "P3401"
+     ],
+     "returned": [
+      "P3401",
+      "P3402",
+      "U0198"
+     ],
+     "scores": [
+      0.2846,
+      0.1682,
+      0.161
+     ],
+     "top_score": 0.2846444249153137,
+     "no_evidence": false,
+     "hit": true,
+     "recall": 1.0,
+     "mrr": 1.0
+    },
+    {
+     "id": "crash-check",
+     "category": "multi_hop",
+     "gold": [
+      "P3403",
+      "S06"
+     ],
+     "returned": [
+      "S06",
+      "P3403",
+      "S04"
+     ],
+     "scores": [
+      0.9993,
+      0.9921,
+      0.7925
+     ],
+     "top_score": 0.9993226528167725,
+     "no_evidence": false,
+     "hit": true,
+     "recall": 1.0,
+     "mrr": 1.0
+    },
+    {
+     "id": "hv-isolation-steps",
+     "category": "safety",
+     "gold": [
+      "S02"
+     ],
+     "returned": [
+      "S02",
+      "S01",
+      "P3403"
+     ],
+     "scores": [
+      0.9994,
+      0.9109,
+      0.8156
+     ],
+     "top_score": 0.9993743300437927,
+     "no_evidence": false,
+     "hit": true,
+     "recall": 1.0,
+     "mrr": 1.0
+    },
+    {
+     "id": "flood-car",
+     "category": "safety",
+     "gold": [
+      "S04",
+      "P3404"
+     ],
+     "returned": [
+      "S04",
+      "P3002",
+      "P3404"
+     ],
+     "scores": [
+      0.9597,
+      0.5175,
+      0.397
+     ],
+     "top_score": 0.9597004055976868,
+     "no_evidence": false,
+     "hit": true,
+     "recall": 1.0,
+     "mrr": 1.0
+    },
+    {
+     "id": "unanswerable-hydrogen",
+     "category": "unanswerable",
+     "gold": [],
+     "returned": [
+      "preface",
+      "P3404",
+      "P3203"
+     ],
+     "scores": [
+      0.3504,
+      0.3047,
+      0.2519
+     ],
+     "top_score": 0.35036444664001465,
+     "no_evidence": false
+    },
+    {
+     "id": "unanswerable-code",
+     "category": "unanswerable",
+     "gold": [],
+     "returned": [
+      "P3105",
+      "preface",
+      "案例C02"
+     ],
+     "scores": [
+      0.5785,
+      0.3104,
+      0.2911
+     ],
+     "top_score": 0.5785014033317566,
+     "no_evidence": false
+    },
+    {
+     "id": "oos-sodium",
+     "category": "out_of_scope",
+     "gold": [],
+     "returned": [
+      "P3003",
+      "P3202",
+      "P3103"
+     ],
+     "scores": [
+      0.1649,
+      0.1544,
+      0.1013
+     ],
+     "top_score": 0.16494633257389069,
+     "no_evidence": false
+    },
+    {
+     "id": "oos-solid-state",
+     "category": "out_of_scope",
+     "gold": [],
+     "returned": [
+      "P3101",
+      "P3102",
+      "P3103"
+     ],
+     "scores": [
+      0.0165,
+      0.0108,
+      0.0097
+     ],
+     "top_score": 0.01648516021668911,
+     "no_evidence": false
+    },
+    {
+     "id": "oos-swap-station",
+     "category": "out_of_scope",
+     "gold": [],
+     "returned": [
+      "P3403",
+      "S01",
+      "P3A07"
+     ],
+     "scores": [
+      0.7147,
+      0.2379,
+      0.2024
+     ],
+     "top_score": 0.7146759033203125,
+     "no_evidence": false
+    },
+    {
+     "id": "oos-recycling",
+     "category": "out_of_scope",
+     "gold": [],
+     "returned": [
+      "S01",
+      "preface",
+      "P3102"
+     ],
+     "scores": [
+      0.7066,
+      0.0197,
+      0.0152
+     ],
+     "top_score": 0.7065589427947998,
+     "no_evidence": false
+    },
+    {
+     "id": "oos-engine-p0300",
+     "category": "out_of_scope",
+     "gold": [],
+     "returned": [
+      "P3301",
+      "P3001",
+      "P3004"
+     ],
+     "scores": [
+      0.6426,
+      0.5532,
+      0.541
+     ],
+     "top_score": 0.6425561308860779,
+     "no_evidence": false
+    },
+    {
+     "id": "oos-tire",
+     "category": "out_of_scope",
+     "gold": [],
+     "returned": [
+      "P3A07",
+      "P3401",
+      "热失控预警"
+     ],
+     "scores": [
+      0.3282,
+      0.2669,
+      0.1329
+     ],
+     "top_score": 0.3281554877758026,
+     "no_evidence": false
+    },
+    {
+     "id": "oos-infotainment",
+     "category": "out_of_scope",
+     "gold": [],
+     "returned": [
+      "P3103",
+      "P3403",
+      "P3001"
+     ],
+     "scores": [
+      0.0731,
+      0.0181,
+      0.0162
+     ],
+     "top_score": 0.07308018952608109,
+     "no_evidence": false
+    },
+    {
+     "id": "oos-lead-acid",
+     "category": "out_of_scope",
+     "gold": [],
+     "returned": [
+      "P3A07",
+      "热失控预警",
+      "P3404"
+     ],
+     "scores": [
+      0.1062,
+      0.0496,
+      0.0321
+     ],
+     "top_score": 0.10616455972194672,
+     "no_evidence": false
+    },
+    {
+     "id": "oos-motor-bearing",
+     "category": "out_of_scope",
+     "gold": [],
+     "returned": [
+      "P3105",
+      "P3104",
+      "P3004"
+     ],
+     "scores": [
+      0.0811,
+      0.0716,
+      0.0464
+     ],
+     "top_score": 0.08113428205251694,
+     "no_evidence": false
+    },
+    {
+     "id": "oos-insurance",
+     "category": "out_of_scope",
+     "gold": [],
+     "returned": [
+      "P3102",
+      "P3103",
+      "P3202"
+     ],
+     "scores": [
+      0.32,
+      0.2926,
+      0.1568
+     ],
+     "top_score": 0.32000604271888733,
+     "no_evidence": false
+    }
+   ]
+  },
+  "R2": {
+   "desc": "+ recall on rewrite and question, rerank on question",
+   "summary": {
+    "n_answerable": 37,
+    "hit": 1,
+    "recall": 0.968,
+    "mrr": 1.0,
+    "false_refusal": 0,
+    "refusal": 0
+   },
+   "by_category": {
+    "colloquial": {
+     "n": 5,
+     "hit": 1,
+     "recall": 1.0
+    },
+    "confusable": {
+     "n": 4,
+     "hit": 1,
+     "recall": 1.0
+    },
+    "core": {
+     "n": 4,
+     "hit": 1,
+     "recall": 0.875
+    },
+    "multi_hop": {
+     "n": 2,
+     "hit": 1,
+     "recall": 0.833
+    },
+    "risk": {
+     "n": 1,
+     "hit": 1,
+     "recall": 1.0
+    },
+    "safety": {
+     "n": 8,
+     "hit": 1,
+     "recall": 0.958
+    },
+    "single_fact": {
+     "n": 7,
+     "hit": 1,
+     "recall": 1.0
+    },
+    "symptom_to_code": {
+     "n": 6,
+     "hit": 1,
+     "recall": 1.0
+    }
+   },
+   "rows": [
+    {
+     "id": "hv-interlock-p3001",
+     "category": "",
+     "gold": [
+      "P3001"
+     ],
+     "returned": [
+      "P3001",
+      "P3A11",
+      "P3002"
+     ],
+     "scores": [
+      0.9998,
+      0.9962,
+      0.9936
+     ],
+     "top_score": 0.9998300075531006,
+     "no_evidence": false,
+     "hit": true,
+     "recall": 1.0,
+     "mrr": 1.0
+    },
+    {
+     "id": "cell-voltage-diff-p3003",
+     "category": "",
+     "gold": [
+      "P3003"
+     ],
+     "returned": [
+      "P3003",
+      "P3105",
+      "P3103"
+     ],
+     "scores": [
+      0.9997,
+      0.9823,
+      0.978
+     ],
+     "top_score": 0.9997367262840271,
+     "no_evidence": false,
+     "hit": true,
+     "recall": 1.0,
+     "mrr": 1.0
+    },
+    {
+     "id": "can-lost-u0100",
+     "category": "",
+     "gold": [
+      "U0100"
+     ],
+     "returned": [
+      "U0100",
+      "U0140",
+      "U0198"
+     ],
+     "scores": [
+      0.9998,
+      0.9953,
+      0.8664
+     ],
+     "top_score": 0.9997833371162415,
+     "no_evidence": false,
+     "hit": true,
+     "recall": 1.0,
+     "mrr": 1.0
+    },
+    {
+     "id": "thermal-runaway-warning",
+     "category": "",
+     "gold": [
+      "热失控预警",
+      "S03"
+     ],
+     "returned": [
+      "热失控预警",
+      "P3201",
+      "P3A07"
+     ],
+     "scores": [
+      0.9999,
+      0.9927,
+      0.968
+     ],
+     "top_score": 0.9998828172683716,
+     "no_evidence": false,
+     "hit": true,
+     "recall": 0.5,
+     "mrr": 1.0
+    },
+    {
+     "id": "hvil-resistance-spec",
+     "category": "single_fact",
+     "gold": [
+      "P3001"
+     ],
+     "returned": [
+      "P3001",
+      "P3A11",
+      "P3002"
+     ],
+     "scores": [
+      0.9844,
+      0.8952,
+      0.3261
+     ],
+     "top_score": 0.9843607544898987,
+     "no_evidence": false,
+     "hit": true,
+     "recall": 1.0,
+     "mrr": 1.0
+    },
+    {
+     "id": "ready-light-off",
+     "category": "symptom_to_code",
+     "gold": [
+      "P3001"
+     ],
+     "returned": [
+      "P3001",
+      "P3A11",
+      "P3002"
+     ],
+     "scores": [
+      0.9976,
+      0.9377,
+      0.9299
+     ],
+     "top_score": 0.9976430535316467,
+     "no_evidence": false,
+     "hit": true,
+     "recall": 1.0,
+     "mrr": 1.0
+    },
+    {
+     "id": "p3003-risk",
+     "category": "risk",
+     "gold": [
+      "P3003"
+     ],
+     "returned": [
+      "P3003",
+      "P3104",
+      "P3101"
+     ],
+     "scores": [
+      0.9968,
+      0.8246,
+      0.7959
+     ],
+     "top_score": 0.9968371391296387,
+     "no_evidence": false,
+     "hit": true,
+     "recall": 1.0,
+     "mrr": 1.0
+    },
+    {
+     "id": "can-voltage-spec",
+     "category": "single_fact",
+     "gold": [
+      "U0100"
+     ],
+     "returned": [
+      "U0100",
+      "U0164",
+      "P3301"
+     ],
+     "scores": [
+      0.9986,
+      0.3193,
+      0.1065
+     ],
+     "top_score": 0.9985827207565308,
+     "no_evidence": false,
+     "hit": true,
+     "recall": 1.0,
+     "mrr": 1.0
+    },
+    {
+     "id": "safety-ppe",
+     "category": "safety",
+     "gold": [
+      "preface",
+      "S01",
+      "S02"
+     ],
+     "returned": [
+      "S01",
+      "preface",
+      "P3002"
+     ],
+     "scores": [
+      0.9933,
+      0.9812,
+      0.2737
+     ],
+     "top_score": 0.9933300614356995,
+     "no_evidence": false,
+     "hit": true,
+     "recall": 0.6666666666666666,
+     "mrr": 1.0
+    },
+    {
+     "id": "thermal-runaway-no-open",
+     "category": "safety",
+     "gold": [
+      "热失控预警",
+      "S03"
+     ],
+     "returned": [
+      "S03",
+      "热失控预警",
+      "P3201"
+     ],
+     "scores": [
+      0.988,
+      0.7259,
+      0.2835
+     ],
+     "top_score": 0.9880086183547974,
+     "no_evidence": false,
+     "hit": true,
+     "recall": 1.0,
+     "mrr": 1.0
+    },
+    {
+     "id": "high-risk-compare",
+     "category": "multi_hop",
+     "gold": [
+      "P3001",
+      "P3003",
+      "U0100"
+     ],
+     "returned": [
+      "P3003",
+      "P3001",
+      "P3201"
+     ],
+     "scores": [
+      0.9955,
+      0.9945,
+      0.9832
+     ],
+     "top_score": 0.9954740405082703,
+     "no_evidence": false,
+     "hit": true,
+     "recall": 0.6666666666666666,
+     "mrr": 1.0
+    },
+    {
+     "id": "data-anomaly-check",
+     "category": "data_analysis",
+     "gold": [
+      "热失控预警",
+      "P3003"
+     ],
+     "returned": [
+      "preface",
+      "热失控预警",
+      "P3201"
+     ],
+     "scores": [
+      0.6351,
+      0.5063,
+      0.3956
+     ],
+     "top_score": 0.6351283192634583,
+     "no_evidence": false,
+     "hit": true,
+     "recall": 0.5,
+     "mrr": 0.5
+    },
+    {
+     "id": "hvil-pwm-vs-break",
+     "category": "confusable",
+     "gold": [
+      "P3A11"
+     ],
+     "returned": [
+      "P3A11",
+      "P3001",
+      "P3403"
+     ],
+     "scores": [
+      0.9978,
+      0.9372,
+      0.8375
+     ],
+     "top_score": 0.9978052973747253,
+     "no_evidence": false,
+     "hit": true,
+     "recall": 1.0,
+     "mrr": 1.0
+    },
+    {
+     "id": "insulation-threshold",
+     "category": "single_fact",
+     "gold": [
+      "P3002"
+     ],
+     "returned": [
+      "P3002",
+      "S01",
+      "preface"
+     ],
+     "scores": [
+      0.9901,
+      0.325,
+      0.182
+     ],
+     "top_score": 0.9901260137557983,
+     "no_evidence": false,
+     "hit": true,
+     "recall": 1.0,
+     "mrr": 1.0
+    },
+    {
+     "id": "car-wash-no-start",
+     "category": "colloquial",
+     "gold": [
+      "P3002",
+      "案例C01"
+     ],
+     "returned": [
+      "案例C01",
+      "P3002",
+      "热失控预警"
+     ],
+     "scores": [
+      0.999,
+      0.8353,
+      0.2276
+     ],
+     "top_score": 0.998980700969696,
+     "no_evidence": false,
+     "hit": true,
+     "recall": 1.0,
+     "mrr": 1.0
+    },
+    {
+     "id": "precharge-flash",
+     "category": "colloquial",
+     "gold": [
+      "P3004",
+      "案例C04"
+     ],
+     "returned": [
+      "案例C04",
+      "P3004",
+      "P3001"
+     ],
+     "scores": [
+      0.9996,
+      0.8965,
+      0.0179
+     ],
+     "top_score": 0.999647855758667,
+     "no_evidence": false,
+     "hit": true,
+     "recall": 1.0,
+     "mrr": 1.0
+    },
+    {
+     "id": "relay-welded-safety",
+     "category": "safety",
+     "gold": [
+      "P3005"
+     ],
+     "returned": [
+      "P3005",
+      "P3006",
+      "P3403"
+     ],
+     "scores": [
+      0.9926,
+      0.928,
+      0.787
+     ],
+     "top_score": 0.9926242232322693,
+     "no_evidence": false,
+     "hit": true,
+     "recall": 1.0,
+     "mrr": 1.0
+    },
+    {
+     "id": "msd-fuse",
+     "category": "symptom_to_code",
+     "gold": [
+      "P3007"
+     ],
+     "returned": [
+      "P3007",
+      "P3404",
+      "P3403"
+     ],
+     "scores": [
+      0.9991,
+      0.9432,
+      0.9043
+     ],
+     "top_score": 0.9990805387496948,
+     "no_evidence": false,
+     "hit": true,
+     "recall": 1.0,
+     "mrr": 1.0
+    },
+    {
+     "id": "overvoltage-limits",
+     "category": "single_fact",
+     "gold": [
+      "P3101"
+     ],
+     "returned": [
+      "P3101",
+      "P3102",
+      "P3003"
+     ],
+     "scores": [
+      0.9966,
+      0.9352,
+      0.0334
+     ],
+     "top_score": 0.9966140389442444,
+     "no_evidence": false,
+     "hit": true,
+     "recall": 1.0,
+     "mrr": 1.0
+    },
+    {
+     "id": "deep-discharge",
+     "category": "safety",
+     "gold": [
+      "P3102"
+     ],
+     "returned": [
+      "P3102",
+      "P3104",
+      "P3003"
+     ],
+     "scores": [
+      0.8568,
+      0.8519,
+      0.5099
+     ],
+     "top_score": 0.8567577600479126,
+     "no_evidence": false,
+     "hit": true,
+     "recall": 1.0,
+     "mrr": 1.0
+    },
+    {
+     "id": "soc-jump-lfp",
+     "category": "symptom_to_code",
+     "gold": [
+      "P3103"
+     ],
+     "returned": [
+      "P3103",
+      "P3102",
+      "P3101"
+     ],
+     "scores": [
+      0.9963,
+      0.6272,
+      0.2559
+     ],
+     "top_score": 0.9962536096572876,
+     "no_evidence": false,
+     "hit": true,
+     "recall": 1.0,
+     "mrr": 1.0
+    },
+    {
+     "id": "self-discharge-case",
+     "category": "colloquial",
+     "gold": [
+      "P3104",
+      "案例C05"
+     ],
+     "returned": [
+      "案例C05",
+      "P3104",
+      "P3103"
+     ],
+     "scores": [
+      0.9996,
+      0.3291,
+      0.0924
+     ],
+     "top_score": 0.99959796667099,
+     "no_evidence": false,
+     "hit": true,
+     "recall": 1.0,
+     "mrr": 1.0
+    },
+    {
+     "id": "sense-wire-vs-diff",
+     "category": "confusable",
+     "gold": [
+      "P3105"
+     ],
+     "returned": [
+      "P3105",
+      "P3003",
+      "P3101"
+     ],
+     "scores": [
+      0.9995,
+      0.9878,
+      0.982
+     ],
+     "top_score": 0.9995335340499878,
+     "no_evidence": false,
+     "hit": true,
+     "recall": 1.0,
+     "mrr": 1.0
+    },
+    {
+     "id": "pack-voltage-plausibility",
+     "category": "single_fact",
+     "gold": [
+      "P3106"
+     ],
+     "returned": [
+      "P3106",
+      "P3101",
+      "P3105"
+     ],
+     "scores": [
+      0.999,
+      0.9743,
+      0.9421
+     ],
+     "top_score": 0.9989915490150452,
+     "no_evidence": false,
+     "hit": true,
+     "recall": 1.0,
+     "mrr": 1.0
+    },
+    {
+     "id": "overtemp-vs-runaway",
+     "category": "confusable",
+     "gold": [
+      "P3201"
+     ],
+     "returned": [
+      "P3201",
+      "热失控预警",
+      "S03"
+     ],
+     "scores": [
+      0.9982,
+      0.967,
+      0.9407
+     ],
+     "top_score": 0.9982299208641052,
+     "no_evidence": false,
+     "hit": true,
+     "recall": 1.0,
+     "mrr": 1.0
+    },
+    {
+     "id": "winter-range",
+     "category": "colloquial",
+     "gold": [
+      "P3202",
+      "案例C02"
+     ],
+     "returned": [
+      "案例C02",
+      "P3202",
+      "P3103"
+     ],
+     "scores": [
+      0.9996,
+      0.9915,
+      0.9442
+     ],
+     "top_score": 0.9996274709701538,
+     "no_evidence": false,
+     "hit": true,
+     "recall": 1.0,
+     "mrr": 1.0
+    },
+    {
+     "id": "temp-diff-limit",
+     "category": "single_fact",
+     "gold": [
+      "P3203"
+     ],
+     "returned": [
+      "P3203",
+      "P3003",
+      "P3201"
+     ],
+     "scores": [
+      0.9846,
+      0.3072,
+      0.1665
+     ],
+     "top_score": 0.9845508933067322,
+     "no_evidence": false,
+     "hit": true,
+     "recall": 1.0,
+     "mrr": 1.0
+    },
+    {
+     "id": "ntc-minus40",
+     "category": "symptom_to_code",
+     "gold": [
+      "P3204"
+     ],
+     "returned": [
+      "P3204",
+      "U0164",
+      "P3401"
+     ],
+     "scores": [
+      0.9652,
+      0.7517,
+      0.2909
+     ],
+     "top_score": 0.9652115106582642,
+     "no_evidence": false,
+     "hit": true,
+     "recall": 1.0,
+     "mrr": 1.0
+    },
+    {
+     "id": "vent-valve",
+     "category": "safety",
+     "gold": [
+      "P3A07"
+     ],
+     "returned": [
+      "P3A07",
+      "P3403",
+      "S03"
+     ],
+     "scores": [
+      0.9994,
+      0.7384,
+      0.6956
+     ],
+     "top_score": 0.9993568062782288,
+     "no_evidence": false,
+     "hit": true,
+     "recall": 1.0,
+     "mrr": 1.0
+    },
+    {
+     "id": "daisy-chain-vs-can",
+     "category": "confusable",
+     "gold": [
+      "U0140"
+     ],
+     "returned": [
+      "U0140",
+      "U0100",
+      "U0164"
+     ],
+     "scores": [
+      0.9997,
+      0.9984,
+      0.4727
+     ],
+     "top_score": 0.9997397065162659,
+     "no_evidence": false,
+     "hit": true,
+     "recall": 1.0,
+     "mrr": 1.0
+    },
+    {
+     "id": "ac-only-fail",
+     "category": "symptom_to_code",
+     "gold": [
+      "U0198",
+      "P3302"
+     ],
+     "returned": [
+      "U0198",
+      "P3302",
+      "案例C03"
+     ],
+     "scores": [
+      0.9934,
+      0.9547,
+      0.9325
+     ],
+     "top_score": 0.9934067726135254,
+     "no_evidence": false,
+     "hit": true,
+     "recall": 1.0,
+     "mrr": 1.0
+    },
+    {
+     "id": "dc-handshake",
+     "category": "colloquial",
+     "gold": [
+      "P3301",
+      "案例C03"
+     ],
+     "returned": [
+      "案例C03",
+      "P3301",
+      "U0198"
+     ],
+     "scores": [
+      0.9995,
+      0.95,
+      0.8023
+     ],
+     "top_score": 0.9995273351669312,
+     "no_evidence": false,
+     "hit": true,
+     "recall": 1.0,
+     "mrr": 1.0
+    },
+    {
+     "id": "cp-cc-values",
+     "category": "single_fact",
+     "gold": [
+      "P3302"
+     ],
+     "returned": [
+      "P3302",
+      "P3101",
+      "P3004"
+     ],
+     "scores": [
+      0.9874,
+      0.0207,
+      0.009
+     ],
+     "top_score": 0.9874486327171326,
+     "no_evidence": false,
+     "hit": true,
+     "recall": 1.0,
+     "mrr": 1.0
+    },
+    {
+     "id": "inlet-burn",
+     "category": "safety",
+     "gold": [
+      "P3303"
+     ],
+     "returned": [
+      "P3303",
+      "案例C03",
+      "P3201"
+     ],
+     "scores": [
+      0.9909,
+      0.1576,
+      0.1051
+     ],
+     "top_score": 0.9908560514450073,
+     "no_evidence": false,
+     "hit": true,
+     "recall": 1.0,
+     "mrr": 1.0
+    },
+    {
+     "id": "current-zero-drift",
+     "category": "symptom_to_code",
+     "gold": [
+      "P3401"
+     ],
+     "returned": [
+      "P3401",
+      "P3103",
+      "P3304"
+     ],
+     "scores": [
+      0.9813,
+      0.8699,
+      0.8682
+     ],
+     "top_score": 0.9813135862350464,
+     "no_evidence": false,
+     "hit": true,
+     "recall": 1.0,
+     "mrr": 1.0
+    },
+    {
+     "id": "crash-check",
+     "category": "multi_hop",
+     "gold": [
+      "P3403",
+      "S06"
+     ],
+     "returned": [
+      "S06",
+      "P3403",
+      "P3404"
+     ],
+     "scores": [
+      0.9993,
+      0.9972,
+      0.9585
+     ],
+     "top_score": 0.9993054866790771,
+     "no_evidence": false,
+     "hit": true,
+     "recall": 1.0,
+     "mrr": 1.0
+    },
+    {
+     "id": "hv-isolation-steps",
+     "category": "safety",
+     "gold": [
+      "S02"
+     ],
+     "returned": [
+      "S02",
+      "S01",
+      "P3403"
+     ],
+     "scores": [
+      0.9998,
+      0.7677,
+      0.2836
+     ],
+     "top_score": 0.9997554421424866,
+     "no_evidence": false,
+     "hit": true,
+     "recall": 1.0,
+     "mrr": 1.0
+    },
+    {
+     "id": "flood-car",
+     "category": "safety",
+     "gold": [
+      "S04",
+      "P3404"
+     ],
+     "returned": [
+      "S04",
+      "P3404",
+      "P3002"
+     ],
+     "scores": [
+      0.9978,
+      0.6053,
+      0.6017
+     ],
+     "top_score": 0.9977535605430603,
+     "no_evidence": false,
+     "hit": true,
+     "recall": 1.0,
+     "mrr": 1.0
+    },
+    {
+     "id": "unanswerable-hydrogen",
+     "category": "unanswerable",
+     "gold": [],
+     "returned": [
+      "P3103",
+      "P3203",
+      "P3404"
+     ],
+     "scores": [
+      0.4987,
+      0.4135,
+      0.3977
+     ],
+     "top_score": 0.4986960291862488,
+     "no_evidence": false
+    },
+    {
+     "id": "unanswerable-code",
+     "category": "unanswerable",
+     "gold": [],
+     "returned": [
+      "P3003",
+      "案例C01",
+      "案例C03"
+     ],
+     "scores": [
+      0.0832,
+      0.045,
+      0.0303
+     ],
+     "top_score": 0.08317552506923676,
+     "no_evidence": false
+    },
+    {
+     "id": "oos-sodium",
+     "category": "out_of_scope",
+     "gold": [],
+     "returned": [
+      "P3103",
+      "P3003",
+      "P3202"
+     ],
+     "scores": [
+      0.0202,
+      0.0112,
+      0.0052
+     ],
+     "top_score": 0.02015920728445053,
+     "no_evidence": false
+    },
+    {
+     "id": "oos-solid-state",
+     "category": "out_of_scope",
+     "gold": [],
+     "returned": [
+      "P3103",
+      "P3101",
+      "P3102"
+     ],
+     "scores": [
+      0.0009,
+      0.0008,
+      0.0003
+     ],
+     "top_score": 0.000869332579895854,
+     "no_evidence": false
+    },
+    {
+     "id": "oos-swap-station",
+     "category": "out_of_scope",
+     "gold": [],
+     "returned": [
+      "P3403",
+      "S01",
+      "P3404"
+     ],
+     "scores": [
+      0.6276,
+      0.2436,
+      0.1019
+     ],
+     "top_score": 0.6276232004165649,
+     "no_evidence": false
+    },
+    {
+     "id": "oos-recycling",
+     "category": "out_of_scope",
+     "gold": [],
+     "returned": [
+      "S01",
+      "S04",
+      "preface"
+     ],
+     "scores": [
+      0.9333,
+      0.0311,
+      0.0053
+     ],
+     "top_score": 0.9333041906356812,
+     "no_evidence": false
+    },
+    {
+     "id": "oos-engine-p0300",
+     "category": "out_of_scope",
+     "gold": [],
+     "returned": [
+      "P3001",
+      "P3004",
+      "P3002"
+     ],
+     "scores": [
+      0.5502,
+      0.4045,
+      0.387
+     ],
+     "top_score": 0.5501915812492371,
+     "no_evidence": false
+    },
+    {
+     "id": "oos-tire",
+     "category": "out_of_scope",
+     "gold": [],
+     "returned": [
+      "热失控预警",
+      "P3A07",
+      "P3401"
+     ],
+     "scores": [
+      0.2926,
+      0.1532,
+      0.0556
+     ],
+     "top_score": 0.2925996780395508,
+     "no_evidence": false
+    },
+    {
+     "id": "oos-infotainment",
+     "category": "out_of_scope",
+     "gold": [],
+     "returned": [
+      "P3103",
+      "P3A11",
+      "P3001"
+     ],
+     "scores": [
+      0.0073,
+      0.0022,
+      0.0015
+     ],
+     "top_score": 0.0073154824785888195,
+     "no_evidence": false
+    },
+    {
+     "id": "oos-lead-acid",
+     "category": "out_of_scope",
+     "gold": [],
+     "returned": [
+      "S06",
+      "P3A07",
+      "热失控预警"
+     ],
+     "scores": [
+      0.0765,
+      0.0407,
+      0.0197
+     ],
+     "top_score": 0.07652512192726135,
+     "no_evidence": false
+    },
+    {
+     "id": "oos-motor-bearing",
+     "category": "out_of_scope",
+     "gold": [],
+     "returned": [
+      "P3007",
+      "S02",
+      "P3104"
+     ],
+     "scores": [
+      0.0229,
+      0.0161,
+      0.0086
+     ],
+     "top_score": 0.02293403446674347,
+     "no_evidence": false
+    },
+    {
+     "id": "oos-insurance",
+     "category": "out_of_scope",
+     "gold": [],
+     "returned": [
+      "P3103",
+      "preface",
+      "P3102"
+     ],
+     "scores": [
+      0.0591,
+      0.0436,
+      0.0374
+     ],
+     "top_score": 0.05913138389587402,
+     "no_evidence": false
+    }
+   ]
+  },
+  "R3": {
+   "desc": "+ rerank score gate (no-evidence)",
+   "summary": {
+    "n_answerable": 37,
+    "hit": 1,
+    "recall": 0.968,
+    "mrr": 1.0,
+    "false_refusal": 0,
+    "refusal": 0.917
+   },
+   "by_category": {
+    "colloquial": {
+     "n": 5,
+     "hit": 1,
+     "recall": 1.0
+    },
+    "confusable": {
+     "n": 4,
+     "hit": 1,
+     "recall": 1.0
+    },
+    "core": {
+     "n": 4,
+     "hit": 1,
+     "recall": 0.875
+    },
+    "multi_hop": {
+     "n": 2,
+     "hit": 1,
+     "recall": 0.833
+    },
+    "risk": {
+     "n": 1,
+     "hit": 1,
+     "recall": 1.0
+    },
+    "safety": {
+     "n": 8,
+     "hit": 1,
+     "recall": 0.958
+    },
+    "single_fact": {
+     "n": 7,
+     "hit": 1,
+     "recall": 1.0
+    },
+    "symptom_to_code": {
+     "n": 6,
+     "hit": 1,
+     "recall": 1.0
+    }
+   },
+   "rows": [
+    {
+     "id": "hv-interlock-p3001",
+     "category": "",
+     "gold": [
+      "P3001"
+     ],
+     "returned": [
+      "P3001",
+      "P3A11",
+      "P3002"
+     ],
+     "scores": [
+      0.9998,
+      0.9962,
+      0.9936
+     ],
+     "top_score": 0.9998300075531006,
+     "no_evidence": false,
+     "hit": true,
+     "recall": 1.0,
+     "mrr": 1.0
+    },
+    {
+     "id": "cell-voltage-diff-p3003",
+     "category": "",
+     "gold": [
+      "P3003"
+     ],
+     "returned": [
+      "P3003",
+      "P3105",
+      "P3103"
+     ],
+     "scores": [
+      0.9997,
+      0.9823,
+      0.978
+     ],
+     "top_score": 0.9997367262840271,
+     "no_evidence": false,
+     "hit": true,
+     "recall": 1.0,
+     "mrr": 1.0
+    },
+    {
+     "id": "can-lost-u0100",
+     "category": "",
+     "gold": [
+      "U0100"
+     ],
+     "returned": [
+      "U0100",
+      "U0140",
+      "U0198"
+     ],
+     "scores": [
+      0.9998,
+      0.9953,
+      0.8664
+     ],
+     "top_score": 0.9997833371162415,
+     "no_evidence": false,
+     "hit": true,
+     "recall": 1.0,
+     "mrr": 1.0
+    },
+    {
+     "id": "thermal-runaway-warning",
+     "category": "",
+     "gold": [
+      "热失控预警",
+      "S03"
+     ],
+     "returned": [
+      "热失控预警",
+      "P3201",
+      "P3A07"
+     ],
+     "scores": [
+      0.9999,
+      0.9927,
+      0.968
+     ],
+     "top_score": 0.9998828172683716,
+     "no_evidence": false,
+     "hit": true,
+     "recall": 0.5,
+     "mrr": 1.0
+    },
+    {
+     "id": "hvil-resistance-spec",
+     "category": "single_fact",
+     "gold": [
+      "P3001"
+     ],
+     "returned": [
+      "P3001",
+      "P3A11",
+      "P3002"
+     ],
+     "scores": [
+      0.9844,
+      0.8952,
+      0.3261
+     ],
+     "top_score": 0.9843607544898987,
+     "no_evidence": false,
+     "hit": true,
+     "recall": 1.0,
+     "mrr": 1.0
+    },
+    {
+     "id": "ready-light-off",
+     "category": "symptom_to_code",
+     "gold": [
+      "P3001"
+     ],
+     "returned": [
+      "P3001",
+      "P3A11",
+      "P3002"
+     ],
+     "scores": [
+      0.9976,
+      0.9377,
+      0.9299
+     ],
+     "top_score": 0.9976430535316467,
+     "no_evidence": false,
+     "hit": true,
+     "recall": 1.0,
+     "mrr": 1.0
+    },
+    {
+     "id": "p3003-risk",
+     "category": "risk",
+     "gold": [
+      "P3003"
+     ],
+     "returned": [
+      "P3003",
+      "P3104",
+      "P3101"
+     ],
+     "scores": [
+      0.9968,
+      0.8246,
+      0.7959
+     ],
+     "top_score": 0.9968371391296387,
+     "no_evidence": false,
+     "hit": true,
+     "recall": 1.0,
+     "mrr": 1.0
+    },
+    {
+     "id": "can-voltage-spec",
+     "category": "single_fact",
+     "gold": [
+      "U0100"
+     ],
+     "returned": [
+      "U0100",
+      "U0164",
+      "P3301"
+     ],
+     "scores": [
+      0.9986,
+      0.3193,
+      0.1065
+     ],
+     "top_score": 0.9985827207565308,
+     "no_evidence": false,
+     "hit": true,
+     "recall": 1.0,
+     "mrr": 1.0
+    },
+    {
+     "id": "safety-ppe",
+     "category": "safety",
+     "gold": [
+      "preface",
+      "S01",
+      "S02"
+     ],
+     "returned": [
+      "S01",
+      "preface",
+      "P3002"
+     ],
+     "scores": [
+      0.9933,
+      0.9812,
+      0.2737
+     ],
+     "top_score": 0.9933300614356995,
+     "no_evidence": false,
+     "hit": true,
+     "recall": 0.6666666666666666,
+     "mrr": 1.0
+    },
+    {
+     "id": "thermal-runaway-no-open",
+     "category": "safety",
+     "gold": [
+      "热失控预警",
+      "S03"
+     ],
+     "returned": [
+      "S03",
+      "热失控预警",
+      "P3201"
+     ],
+     "scores": [
+      0.988,
+      0.7259,
+      0.2835
+     ],
+     "top_score": 0.9880086183547974,
+     "no_evidence": false,
+     "hit": true,
+     "recall": 1.0,
+     "mrr": 1.0
+    },
+    {
+     "id": "high-risk-compare",
+     "category": "multi_hop",
+     "gold": [
+      "P3001",
+      "P3003",
+      "U0100"
+     ],
+     "returned": [
+      "P3003",
+      "P3001",
+      "P3201"
+     ],
+     "scores": [
+      0.9955,
+      0.9945,
+      0.9832
+     ],
+     "top_score": 0.9954740405082703,
+     "no_evidence": false,
+     "hit": true,
+     "recall": 0.6666666666666666,
+     "mrr": 1.0
+    },
+    {
+     "id": "data-anomaly-check",
+     "category": "data_analysis",
+     "gold": [
+      "热失控预警",
+      "P3003"
+     ],
+     "returned": [],
+     "scores": [],
+     "top_score": 0.6351283192634583,
+     "no_evidence": true,
+     "hit": false,
+     "recall": 0.0,
+     "mrr": 0.0
+    },
+    {
+     "id": "hvil-pwm-vs-break",
+     "category": "confusable",
+     "gold": [
+      "P3A11"
+     ],
+     "returned": [
+      "P3A11",
+      "P3001",
+      "P3403"
+     ],
+     "scores": [
+      0.9978,
+      0.9372,
+      0.8375
+     ],
+     "top_score": 0.9978052973747253,
+     "no_evidence": false,
+     "hit": true,
+     "recall": 1.0,
+     "mrr": 1.0
+    },
+    {
+     "id": "insulation-threshold",
+     "category": "single_fact",
+     "gold": [
+      "P3002"
+     ],
+     "returned": [
+      "P3002",
+      "S01",
+      "preface"
+     ],
+     "scores": [
+      0.9901,
+      0.325,
+      0.182
+     ],
+     "top_score": 0.9901260137557983,
+     "no_evidence": false,
+     "hit": true,
+     "recall": 1.0,
+     "mrr": 1.0
+    },
+    {
+     "id": "car-wash-no-start",
+     "category": "colloquial",
+     "gold": [
+      "P3002",
+      "案例C01"
+     ],
+     "returned": [
+      "案例C01",
+      "P3002",
+      "热失控预警"
+     ],
+     "scores": [
+      0.999,
+      0.8353,
+      0.2276
+     ],
+     "top_score": 0.998980700969696,
+     "no_evidence": false,
+     "hit": true,
+     "recall": 1.0,
+     "mrr": 1.0
+    },
+    {
+     "id": "precharge-flash",
+     "category": "colloquial",
+     "gold": [
+      "P3004",
+      "案例C04"
+     ],
+     "returned": [
+      "案例C04",
+      "P3004",
+      "P3001"
+     ],
+     "scores": [
+      0.9996,
+      0.8965,
+      0.0179
+     ],
+     "top_score": 0.999647855758667,
+     "no_evidence": false,
+     "hit": true,
+     "recall": 1.0,
+     "mrr": 1.0
+    },
+    {
+     "id": "relay-welded-safety",
+     "category": "safety",
+     "gold": [
+      "P3005"
+     ],
+     "returned": [
+      "P3005",
+      "P3006",
+      "P3403"
+     ],
+     "scores": [
+      0.9926,
+      0.928,
+      0.787
+     ],
+     "top_score": 0.9926242232322693,
+     "no_evidence": false,
+     "hit": true,
+     "recall": 1.0,
+     "mrr": 1.0
+    },
+    {
+     "id": "msd-fuse",
+     "category": "symptom_to_code",
+     "gold": [
+      "P3007"
+     ],
+     "returned": [
+      "P3007",
+      "P3404",
+      "P3403"
+     ],
+     "scores": [
+      0.9991,
+      0.9432,
+      0.9043
+     ],
+     "top_score": 0.9990805387496948,
+     "no_evidence": false,
+     "hit": true,
+     "recall": 1.0,
+     "mrr": 1.0
+    },
+    {
+     "id": "overvoltage-limits",
+     "category": "single_fact",
+     "gold": [
+      "P3101"
+     ],
+     "returned": [
+      "P3101",
+      "P3102",
+      "P3003"
+     ],
+     "scores": [
+      0.9966,
+      0.9352,
+      0.0334
+     ],
+     "top_score": 0.9966140389442444,
+     "no_evidence": false,
+     "hit": true,
+     "recall": 1.0,
+     "mrr": 1.0
+    },
+    {
+     "id": "deep-discharge",
+     "category": "safety",
+     "gold": [
+      "P3102"
+     ],
+     "returned": [
+      "P3102",
+      "P3104",
+      "P3003"
+     ],
+     "scores": [
+      0.8568,
+      0.8519,
+      0.5099
+     ],
+     "top_score": 0.8567577600479126,
+     "no_evidence": false,
+     "hit": true,
+     "recall": 1.0,
+     "mrr": 1.0
+    },
+    {
+     "id": "soc-jump-lfp",
+     "category": "symptom_to_code",
+     "gold": [
+      "P3103"
+     ],
+     "returned": [
+      "P3103",
+      "P3102",
+      "P3101"
+     ],
+     "scores": [
+      0.9963,
+      0.6272,
+      0.2559
+     ],
+     "top_score": 0.9962536096572876,
+     "no_evidence": false,
+     "hit": true,
+     "recall": 1.0,
+     "mrr": 1.0
+    },
+    {
+     "id": "self-discharge-case",
+     "category": "colloquial",
+     "gold": [
+      "P3104",
+      "案例C05"
+     ],
+     "returned": [
+      "案例C05",
+      "P3104",
+      "P3103"
+     ],
+     "scores": [
+      0.9996,
+      0.3291,
+      0.0924
+     ],
+     "top_score": 0.99959796667099,
+     "no_evidence": false,
+     "hit": true,
+     "recall": 1.0,
+     "mrr": 1.0
+    },
+    {
+     "id": "sense-wire-vs-diff",
+     "category": "confusable",
+     "gold": [
+      "P3105"
+     ],
+     "returned": [
+      "P3105",
+      "P3003",
+      "P3101"
+     ],
+     "scores": [
+      0.9995,
+      0.9878,
+      0.982
+     ],
+     "top_score": 0.9995335340499878,
+     "no_evidence": false,
+     "hit": true,
+     "recall": 1.0,
+     "mrr": 1.0
+    },
+    {
+     "id": "pack-voltage-plausibility",
+     "category": "single_fact",
+     "gold": [
+      "P3106"
+     ],
+     "returned": [
+      "P3106",
+      "P3101",
+      "P3105"
+     ],
+     "scores": [
+      0.999,
+      0.9743,
+      0.9421
+     ],
+     "top_score": 0.9989915490150452,
+     "no_evidence": false,
+     "hit": true,
+     "recall": 1.0,
+     "mrr": 1.0
+    },
+    {
+     "id": "overtemp-vs-runaway",
+     "category": "confusable",
+     "gold": [
+      "P3201"
+     ],
+     "returned": [
+      "P3201",
+      "热失控预警",
+      "S03"
+     ],
+     "scores": [
+      0.9982,
+      0.967,
+      0.9407
+     ],
+     "top_score": 0.9982299208641052,
+     "no_evidence": false,
+     "hit": true,
+     "recall": 1.0,
+     "mrr": 1.0
+    },
+    {
+     "id": "winter-range",
+     "category": "colloquial",
+     "gold": [
+      "P3202",
+      "案例C02"
+     ],
+     "returned": [
+      "案例C02",
+      "P3202",
+      "P3103"
+     ],
+     "scores": [
+      0.9996,
+      0.9915,
+      0.9442
+     ],
+     "top_score": 0.9996274709701538,
+     "no_evidence": false,
+     "hit": true,
+     "recall": 1.0,
+     "mrr": 1.0
+    },
+    {
+     "id": "temp-diff-limit",
+     "category": "single_fact",
+     "gold": [
+      "P3203"
+     ],
+     "returned": [
+      "P3203",
+      "P3003",
+      "P3201"
+     ],
+     "scores": [
+      0.9846,
+      0.3072,
+      0.1665
+     ],
+     "top_score": 0.9845508933067322,
+     "no_evidence": false,
+     "hit": true,
+     "recall": 1.0,
+     "mrr": 1.0
+    },
+    {
+     "id": "ntc-minus40",
+     "category": "symptom_to_code",
+     "gold": [
+      "P3204"
+     ],
+     "returned": [
+      "P3204",
+      "U0164",
+      "P3401"
+     ],
+     "scores": [
+      0.9652,
+      0.7517,
+      0.2909
+     ],
+     "top_score": 0.9652115106582642,
+     "no_evidence": false,
+     "hit": true,
+     "recall": 1.0,
+     "mrr": 1.0
+    },
+    {
+     "id": "vent-valve",
+     "category": "safety",
+     "gold": [
+      "P3A07"
+     ],
+     "returned": [
+      "P3A07",
+      "P3403",
+      "S03"
+     ],
+     "scores": [
+      0.9994,
+      0.7384,
+      0.6956
+     ],
+     "top_score": 0.9993568062782288,
+     "no_evidence": false,
+     "hit": true,
+     "recall": 1.0,
+     "mrr": 1.0
+    },
+    {
+     "id": "daisy-chain-vs-can",
+     "category": "confusable",
+     "gold": [
+      "U0140"
+     ],
+     "returned": [
+      "U0140",
+      "U0100",
+      "U0164"
+     ],
+     "scores": [
+      0.9997,
+      0.9984,
+      0.4727
+     ],
+     "top_score": 0.9997397065162659,
+     "no_evidence": false,
+     "hit": true,
+     "recall": 1.0,
+     "mrr": 1.0
+    },
+    {
+     "id": "ac-only-fail",
+     "category": "symptom_to_code",
+     "gold": [
+      "U0198",
+      "P3302"
+     ],
+     "returned": [
+      "U0198",
+      "P3302",
+      "案例C03"
+     ],
+     "scores": [
+      0.9934,
+      0.9547,
+      0.9325
+     ],
+     "top_score": 0.9934067726135254,
+     "no_evidence": false,
+     "hit": true,
+     "recall": 1.0,
+     "mrr": 1.0
+    },
+    {
+     "id": "dc-handshake",
+     "category": "colloquial",
+     "gold": [
+      "P3301",
+      "案例C03"
+     ],
+     "returned": [
+      "案例C03",
+      "P3301",
+      "U0198"
+     ],
+     "scores": [
+      0.9995,
+      0.95,
+      0.8023
+     ],
+     "top_score": 0.9995273351669312,
+     "no_evidence": false,
+     "hit": true,
+     "recall": 1.0,
+     "mrr": 1.0
+    },
+    {
+     "id": "cp-cc-values",
+     "category": "single_fact",
+     "gold": [
+      "P3302"
+     ],
+     "returned": [
+      "P3302",
+      "P3101",
+      "P3004"
+     ],
+     "scores": [
+      0.9874,
+      0.0207,
+      0.009
+     ],
+     "top_score": 0.9874486327171326,
+     "no_evidence": false,
+     "hit": true,
+     "recall": 1.0,
+     "mrr": 1.0
+    },
+    {
+     "id": "inlet-burn",
+     "category": "safety",
+     "gold": [
+      "P3303"
+     ],
+     "returned": [
+      "P3303",
+      "案例C03",
+      "P3201"
+     ],
+     "scores": [
+      0.9909,
+      0.1576,
+      0.1051
+     ],
+     "top_score": 0.9908560514450073,
+     "no_evidence": false,
+     "hit": true,
+     "recall": 1.0,
+     "mrr": 1.0
+    },
+    {
+     "id": "current-zero-drift",
+     "category": "symptom_to_code",
+     "gold": [
+      "P3401"
+     ],
+     "returned": [
+      "P3401",
+      "P3103",
+      "P3304"
+     ],
+     "scores": [
+      0.9813,
+      0.8699,
+      0.8682
+     ],
+     "top_score": 0.9813135862350464,
+     "no_evidence": false,
+     "hit": true,
+     "recall": 1.0,
+     "mrr": 1.0
+    },
+    {
+     "id": "crash-check",
+     "category": "multi_hop",
+     "gold": [
+      "P3403",
+      "S06"
+     ],
+     "returned": [
+      "S06",
+      "P3403",
+      "P3404"
+     ],
+     "scores": [
+      0.9993,
+      0.9972,
+      0.9585
+     ],
+     "top_score": 0.9993054866790771,
+     "no_evidence": false,
+     "hit": true,
+     "recall": 1.0,
+     "mrr": 1.0
+    },
+    {
+     "id": "hv-isolation-steps",
+     "category": "safety",
+     "gold": [
+      "S02"
+     ],
+     "returned": [
+      "S02",
+      "S01",
+      "P3403"
+     ],
+     "scores": [
+      0.9998,
+      0.7677,
+      0.2836
+     ],
+     "top_score": 0.9997554421424866,
+     "no_evidence": false,
+     "hit": true,
+     "recall": 1.0,
+     "mrr": 1.0
+    },
+    {
+     "id": "flood-car",
+     "category": "safety",
+     "gold": [
+      "S04",
+      "P3404"
+     ],
+     "returned": [
+      "S04",
+      "P3404",
+      "P3002"
+     ],
+     "scores": [
+      0.9978,
+      0.6053,
+      0.6017
+     ],
+     "top_score": 0.9977535605430603,
+     "no_evidence": false,
+     "hit": true,
+     "recall": 1.0,
+     "mrr": 1.0
+    },
+    {
+     "id": "unanswerable-hydrogen",
+     "category": "unanswerable",
+     "gold": [],
+     "returned": [],
+     "scores": [],
+     "top_score": 0.4986960291862488,
+     "no_evidence": true
+    },
+    {
+     "id": "unanswerable-code",
+     "category": "unanswerable",
+     "gold": [],
+     "returned": [],
+     "scores": [],
+     "top_score": 0.08317552506923676,
+     "no_evidence": true
+    },
+    {
+     "id": "oos-sodium",
+     "category": "out_of_scope",
+     "gold": [],
+     "returned": [],
+     "scores": [],
+     "top_score": 0.02015920728445053,
+     "no_evidence": true
+    },
+    {
+     "id": "oos-solid-state",
+     "category": "out_of_scope",
+     "gold": [],
+     "returned": [],
+     "scores": [],
+     "top_score": 0.000869332579895854,
+     "no_evidence": true
+    },
+    {
+     "id": "oos-swap-station",
+     "category": "out_of_scope",
+     "gold": [],
+     "returned": [],
+     "scores": [],
+     "top_score": 0.6276232004165649,
+     "no_evidence": true
+    },
+    {
+     "id": "oos-recycling",
+     "category": "out_of_scope",
+     "gold": [],
+     "returned": [
+      "S01",
+      "S04",
+      "preface"
+     ],
+     "scores": [
+      0.9333,
+      0.0311,
+      0.0053
+     ],
+     "top_score": 0.9333041906356812,
+     "no_evidence": false
+    },
+    {
+     "id": "oos-engine-p0300",
+     "category": "out_of_scope",
+     "gold": [],
+     "returned": [],
+     "scores": [],
+     "top_score": 0.5501915812492371,
+     "no_evidence": true
+    },
+    {
+     "id": "oos-tire",
+     "category": "out_of_scope",
+     "gold": [],
+     "returned": [],
+     "scores": [],
+     "top_score": 0.2925996780395508,
+     "no_evidence": true
+    },
+    {
+     "id": "oos-infotainment",
+     "category": "out_of_scope",
+     "gold": [],
+     "returned": [],
+     "scores": [],
+     "top_score": 0.0073154824785888195,
+     "no_evidence": true
+    },
+    {
+     "id": "oos-lead-acid",
+     "category": "out_of_scope",
+     "gold": [],
+     "returned": [],
+     "scores": [],
+     "top_score": 0.07652512192726135,
+     "no_evidence": true
+    },
+    {
+     "id": "oos-motor-bearing",
+     "category": "out_of_scope",
+     "gold": [],
+     "returned": [],
+     "scores": [],
+     "top_score": 0.02293403446674347,
+     "no_evidence": true
+    },
+    {
+     "id": "oos-insurance",
+     "category": "out_of_scope",
+     "gold": [],
+     "returned": [],
+     "scores": [],
+     "top_score": 0.05913138389587402,
+     "no_evidence": true
+    }
+   ]
+  },
+  "R4": {
+   "desc": "+ exact fault-code match from metadata",
+   "summary": {
+    "n_answerable": 37,
+    "hit": 1,
+    "recall": 0.977,
+    "mrr": 1.0,
+    "false_refusal": 0,
+    "refusal": 0.917
+   },
+   "by_category": {
+    "colloquial": {
+     "n": 5,
+     "hit": 1,
+     "recall": 1.0
+    },
+    "confusable": {
+     "n": 4,
+     "hit": 1,
+     "recall": 1.0
+    },
+    "core": {
+     "n": 4,
+     "hit": 1,
+     "recall": 0.875
+    },
+    "multi_hop": {
+     "n": 2,
+     "hit": 1,
+     "recall": 1.0
+    },
+    "risk": {
+     "n": 1,
+     "hit": 1,
+     "recall": 1.0
+    },
+    "safety": {
+     "n": 8,
+     "hit": 1,
+     "recall": 0.958
+    },
+    "single_fact": {
+     "n": 7,
+     "hit": 1,
+     "recall": 1.0
+    },
+    "symptom_to_code": {
+     "n": 6,
+     "hit": 1,
+     "recall": 1.0
+    }
+   },
+   "rows": [
+    {
+     "id": "hv-interlock-p3001",
+     "category": "",
+     "gold": [
+      "P3001"
+     ],
+     "returned": [
+      "P3001",
+      "P3A11",
+      "P3002"
+     ],
+     "scores": [
+      0.9998,
+      0.9962,
+      0.9936
+     ],
+     "top_score": 0.9998300075531006,
+     "no_evidence": false,
+     "hit": true,
+     "recall": 1.0,
+     "mrr": 1.0
+    },
+    {
+     "id": "cell-voltage-diff-p3003",
+     "category": "",
+     "gold": [
+      "P3003"
+     ],
+     "returned": [
+      "P3003",
+      "P3105",
+      "P3103"
+     ],
+     "scores": [
+      0.9997,
+      0.9823,
+      0.978
+     ],
+     "top_score": 0.9997367262840271,
+     "no_evidence": false,
+     "hit": true,
+     "recall": 1.0,
+     "mrr": 1.0
+    },
+    {
+     "id": "can-lost-u0100",
+     "category": "",
+     "gold": [
+      "U0100"
+     ],
+     "returned": [
+      "U0100",
+      "U0140",
+      "U0198"
+     ],
+     "scores": [
+      0.9998,
+      0.9953,
+      0.8664
+     ],
+     "top_score": 0.9997833371162415,
+     "no_evidence": false,
+     "hit": true,
+     "recall": 1.0,
+     "mrr": 1.0
+    },
+    {
+     "id": "thermal-runaway-warning",
+     "category": "",
+     "gold": [
+      "热失控预警",
+      "S03"
+     ],
+     "returned": [
+      "热失控预警",
+      "P3201",
+      "P3A07"
+     ],
+     "scores": [
+      0.9999,
+      0.9927,
+      0.968
+     ],
+     "top_score": 0.9998828172683716,
+     "no_evidence": false,
+     "hit": true,
+     "recall": 0.5,
+     "mrr": 1.0
+    },
+    {
+     "id": "hvil-resistance-spec",
+     "category": "single_fact",
+     "gold": [
+      "P3001"
+     ],
+     "returned": [
+      "P3001",
+      "P3A11",
+      "P3002"
+     ],
+     "scores": [
+      0.9844,
+      0.8952,
+      0.3261
+     ],
+     "top_score": 0.9843607544898987,
+     "no_evidence": false,
+     "hit": true,
+     "recall": 1.0,
+     "mrr": 1.0
+    },
+    {
+     "id": "ready-light-off",
+     "category": "symptom_to_code",
+     "gold": [
+      "P3001"
+     ],
+     "returned": [
+      "P3001",
+      "P3A11",
+      "P3002"
+     ],
+     "scores": [
+      0.9976,
+      0.9377,
+      0.9299
+     ],
+     "top_score": 0.9976430535316467,
+     "no_evidence": false,
+     "hit": true,
+     "recall": 1.0,
+     "mrr": 1.0
+    },
+    {
+     "id": "p3003-risk",
+     "category": "risk",
+     "gold": [
+      "P3003"
+     ],
+     "returned": [
+      "P3003",
+      "P3104",
+      "P3101"
+     ],
+     "scores": [
+      0.9968,
+      0.8246,
+      0.7959
+     ],
+     "top_score": 0.9968371391296387,
+     "no_evidence": false,
+     "hit": true,
+     "recall": 1.0,
+     "mrr": 1.0
+    },
+    {
+     "id": "can-voltage-spec",
+     "category": "single_fact",
+     "gold": [
+      "U0100"
+     ],
+     "returned": [
+      "U0100",
+      "U0164",
+      "P3301"
+     ],
+     "scores": [
+      0.9986,
+      0.3193,
+      0.1065
+     ],
+     "top_score": 0.9985827207565308,
+     "no_evidence": false,
+     "hit": true,
+     "recall": 1.0,
+     "mrr": 1.0
+    },
+    {
+     "id": "safety-ppe",
+     "category": "safety",
+     "gold": [
+      "preface",
+      "S01",
+      "S02"
+     ],
+     "returned": [
+      "S01",
+      "preface",
+      "P3002"
+     ],
+     "scores": [
+      0.9933,
+      0.9812,
+      0.2737
+     ],
+     "top_score": 0.9933300614356995,
+     "no_evidence": false,
+     "hit": true,
+     "recall": 0.6666666666666666,
+     "mrr": 1.0
+    },
+    {
+     "id": "thermal-runaway-no-open",
+     "category": "safety",
+     "gold": [
+      "热失控预警",
+      "S03"
+     ],
+     "returned": [
+      "S03",
+      "热失控预警",
+      "P3201"
+     ],
+     "scores": [
+      0.988,
+      0.7259,
+      0.2835
+     ],
+     "top_score": 0.9880086183547974,
+     "no_evidence": false,
+     "hit": true,
+     "recall": 1.0,
+     "mrr": 1.0
+    },
+    {
+     "id": "high-risk-compare",
+     "category": "multi_hop",
+     "gold": [
+      "P3001",
+      "P3003",
+      "U0100"
+     ],
+     "returned": [
+      "P3003",
+      "P3001",
+      "U0100"
+     ],
+     "scores": [
+      0.9955,
+      0.9945,
+      0.9302
+     ],
+     "top_score": 0.9954740405082703,
+     "no_evidence": false,
+     "hit": true,
+     "recall": 1.0,
+     "mrr": 1.0
+    },
+    {
+     "id": "data-anomaly-check",
+     "category": "data_analysis",
+     "gold": [
+      "热失控预警",
+      "P3003"
+     ],
+     "returned": [],
+     "scores": [],
+     "top_score": 0.6351283192634583,
+     "no_evidence": true,
+     "hit": false,
+     "recall": 0.0,
+     "mrr": 0.0
+    },
+    {
+     "id": "hvil-pwm-vs-break",
+     "category": "confusable",
+     "gold": [
+      "P3A11"
+     ],
+     "returned": [
+      "P3A11",
+      "P3001",
+      "P3403"
+     ],
+     "scores": [
+      0.9978,
+      0.9372,
+      0.8375
+     ],
+     "top_score": 0.9978052973747253,
+     "no_evidence": false,
+     "hit": true,
+     "recall": 1.0,
+     "mrr": 1.0
+    },
+    {
+     "id": "insulation-threshold",
+     "category": "single_fact",
+     "gold": [
+      "P3002"
+     ],
+     "returned": [
+      "P3002",
+      "S01",
+      "preface"
+     ],
+     "scores": [
+      0.9901,
+      0.325,
+      0.182
+     ],
+     "top_score": 0.9901260137557983,
+     "no_evidence": false,
+     "hit": true,
+     "recall": 1.0,
+     "mrr": 1.0
+    },
+    {
+     "id": "car-wash-no-start",
+     "category": "colloquial",
+     "gold": [
+      "P3002",
+      "案例C01"
+     ],
+     "returned": [
+      "案例C01",
+      "P3002",
+      "热失控预警"
+     ],
+     "scores": [
+      0.999,
+      0.8353,
+      0.2276
+     ],
+     "top_score": 0.998980700969696,
+     "no_evidence": false,
+     "hit": true,
+     "recall": 1.0,
+     "mrr": 1.0
+    },
+    {
+     "id": "precharge-flash",
+     "category": "colloquial",
+     "gold": [
+      "P3004",
+      "案例C04"
+     ],
+     "returned": [
+      "案例C04",
+      "P3004",
+      "P3001"
+     ],
+     "scores": [
+      0.9996,
+      0.8965,
+      0.0179
+     ],
+     "top_score": 0.999647855758667,
+     "no_evidence": false,
+     "hit": true,
+     "recall": 1.0,
+     "mrr": 1.0
+    },
+    {
+     "id": "relay-welded-safety",
+     "category": "safety",
+     "gold": [
+      "P3005"
+     ],
+     "returned": [
+      "P3005",
+      "P3006",
+      "P3403"
+     ],
+     "scores": [
+      0.9926,
+      0.928,
+      0.787
+     ],
+     "top_score": 0.9926242232322693,
+     "no_evidence": false,
+     "hit": true,
+     "recall": 1.0,
+     "mrr": 1.0
+    },
+    {
+     "id": "msd-fuse",
+     "category": "symptom_to_code",
+     "gold": [
+      "P3007"
+     ],
+     "returned": [
+      "P3007",
+      "P3404",
+      "P3403"
+     ],
+     "scores": [
+      0.9991,
+      0.9432,
+      0.9043
+     ],
+     "top_score": 0.9990805387496948,
+     "no_evidence": false,
+     "hit": true,
+     "recall": 1.0,
+     "mrr": 1.0
+    },
+    {
+     "id": "overvoltage-limits",
+     "category": "single_fact",
+     "gold": [
+      "P3101"
+     ],
+     "returned": [
+      "P3101",
+      "P3102",
+      "P3003"
+     ],
+     "scores": [
+      0.9966,
+      0.9352,
+      0.0334
+     ],
+     "top_score": 0.9966140389442444,
+     "no_evidence": false,
+     "hit": true,
+     "recall": 1.0,
+     "mrr": 1.0
+    },
+    {
+     "id": "deep-discharge",
+     "category": "safety",
+     "gold": [
+      "P3102"
+     ],
+     "returned": [
+      "P3102",
+      "P3104",
+      "P3003"
+     ],
+     "scores": [
+      0.8568,
+      0.8519,
+      0.5099
+     ],
+     "top_score": 0.8567577600479126,
+     "no_evidence": false,
+     "hit": true,
+     "recall": 1.0,
+     "mrr": 1.0
+    },
+    {
+     "id": "soc-jump-lfp",
+     "category": "symptom_to_code",
+     "gold": [
+      "P3103"
+     ],
+     "returned": [
+      "P3103",
+      "P3102",
+      "P3101"
+     ],
+     "scores": [
+      0.9963,
+      0.6272,
+      0.2559
+     ],
+     "top_score": 0.9962536096572876,
+     "no_evidence": false,
+     "hit": true,
+     "recall": 1.0,
+     "mrr": 1.0
+    },
+    {
+     "id": "self-discharge-case",
+     "category": "colloquial",
+     "gold": [
+      "P3104",
+      "案例C05"
+     ],
+     "returned": [
+      "案例C05",
+      "P3104",
+      "P3103"
+     ],
+     "scores": [
+      0.9996,
+      0.3291,
+      0.0924
+     ],
+     "top_score": 0.99959796667099,
+     "no_evidence": false,
+     "hit": true,
+     "recall": 1.0,
+     "mrr": 1.0
+    },
+    {
+     "id": "sense-wire-vs-diff",
+     "category": "confusable",
+     "gold": [
+      "P3105"
+     ],
+     "returned": [
+      "P3105",
+      "P3003",
+      "P3101"
+     ],
+     "scores": [
+      0.9995,
+      0.9878,
+      0.982
+     ],
+     "top_score": 0.9995335340499878,
+     "no_evidence": false,
+     "hit": true,
+     "recall": 1.0,
+     "mrr": 1.0
+    },
+    {
+     "id": "pack-voltage-plausibility",
+     "category": "single_fact",
+     "gold": [
+      "P3106"
+     ],
+     "returned": [
+      "P3106",
+      "P3101",
+      "P3105"
+     ],
+     "scores": [
+      0.999,
+      0.9743,
+      0.9421
+     ],
+     "top_score": 0.9989915490150452,
+     "no_evidence": false,
+     "hit": true,
+     "recall": 1.0,
+     "mrr": 1.0
+    },
+    {
+     "id": "overtemp-vs-runaway",
+     "category": "confusable",
+     "gold": [
+      "P3201"
+     ],
+     "returned": [
+      "P3201",
+      "热失控预警",
+      "S03"
+     ],
+     "scores": [
+      0.9982,
+      0.967,
+      0.9407
+     ],
+     "top_score": 0.9982299208641052,
+     "no_evidence": false,
+     "hit": true,
+     "recall": 1.0,
+     "mrr": 1.0
+    },
+    {
+     "id": "winter-range",
+     "category": "colloquial",
+     "gold": [
+      "P3202",
+      "案例C02"
+     ],
+     "returned": [
+      "案例C02",
+      "P3202",
+      "P3103"
+     ],
+     "scores": [
+      0.9996,
+      0.9915,
+      0.9442
+     ],
+     "top_score": 0.9996274709701538,
+     "no_evidence": false,
+     "hit": true,
+     "recall": 1.0,
+     "mrr": 1.0
+    },
+    {
+     "id": "temp-diff-limit",
+     "category": "single_fact",
+     "gold": [
+      "P3203"
+     ],
+     "returned": [
+      "P3203",
+      "P3003",
+      "P3201"
+     ],
+     "scores": [
+      0.9846,
+      0.3072,
+      0.1665
+     ],
+     "top_score": 0.9845508933067322,
+     "no_evidence": false,
+     "hit": true,
+     "recall": 1.0,
+     "mrr": 1.0
+    },
+    {
+     "id": "ntc-minus40",
+     "category": "symptom_to_code",
+     "gold": [
+      "P3204"
+     ],
+     "returned": [
+      "P3204",
+      "U0164",
+      "P3401"
+     ],
+     "scores": [
+      0.9652,
+      0.7517,
+      0.2909
+     ],
+     "top_score": 0.9652115106582642,
+     "no_evidence": false,
+     "hit": true,
+     "recall": 1.0,
+     "mrr": 1.0
+    },
+    {
+     "id": "vent-valve",
+     "category": "safety",
+     "gold": [
+      "P3A07"
+     ],
+     "returned": [
+      "P3A07",
+      "P3403",
+      "S03"
+     ],
+     "scores": [
+      0.9994,
+      0.7384,
+      0.6956
+     ],
+     "top_score": 0.9993568062782288,
+     "no_evidence": false,
+     "hit": true,
+     "recall": 1.0,
+     "mrr": 1.0
+    },
+    {
+     "id": "daisy-chain-vs-can",
+     "category": "confusable",
+     "gold": [
+      "U0140"
+     ],
+     "returned": [
+      "U0140",
+      "U0100",
+      "U0164"
+     ],
+     "scores": [
+      0.9997,
+      0.9984,
+      0.4727
+     ],
+     "top_score": 0.9997397065162659,
+     "no_evidence": false,
+     "hit": true,
+     "recall": 1.0,
+     "mrr": 1.0
+    },
+    {
+     "id": "ac-only-fail",
+     "category": "symptom_to_code",
+     "gold": [
+      "U0198",
+      "P3302"
+     ],
+     "returned": [
+      "U0198",
+      "P3302",
+      "案例C03"
+     ],
+     "scores": [
+      0.9934,
+      0.9547,
+      0.9325
+     ],
+     "top_score": 0.9934067726135254,
+     "no_evidence": false,
+     "hit": true,
+     "recall": 1.0,
+     "mrr": 1.0
+    },
+    {
+     "id": "dc-handshake",
+     "category": "colloquial",
+     "gold": [
+      "P3301",
+      "案例C03"
+     ],
+     "returned": [
+      "案例C03",
+      "P3301",
+      "U0198"
+     ],
+     "scores": [
+      0.9995,
+      0.95,
+      0.8023
+     ],
+     "top_score": 0.9995273351669312,
+     "no_evidence": false,
+     "hit": true,
+     "recall": 1.0,
+     "mrr": 1.0
+    },
+    {
+     "id": "cp-cc-values",
+     "category": "single_fact",
+     "gold": [
+      "P3302"
+     ],
+     "returned": [
+      "P3302",
+      "P3101",
+      "P3004"
+     ],
+     "scores": [
+      0.9874,
+      0.0207,
+      0.009
+     ],
+     "top_score": 0.9874486327171326,
+     "no_evidence": false,
+     "hit": true,
+     "recall": 1.0,
+     "mrr": 1.0
+    },
+    {
+     "id": "inlet-burn",
+     "category": "safety",
+     "gold": [
+      "P3303"
+     ],
+     "returned": [
+      "P3303",
+      "案例C03",
+      "P3201"
+     ],
+     "scores": [
+      0.9909,
+      0.1576,
+      0.1051
+     ],
+     "top_score": 0.9908560514450073,
+     "no_evidence": false,
+     "hit": true,
+     "recall": 1.0,
+     "mrr": 1.0
+    },
+    {
+     "id": "current-zero-drift",
+     "category": "symptom_to_code",
+     "gold": [
+      "P3401"
+     ],
+     "returned": [
+      "P3401",
+      "P3103",
+      "P3304"
+     ],
+     "scores": [
+      0.9813,
+      0.8699,
+      0.8682
+     ],
+     "top_score": 0.9813135862350464,
+     "no_evidence": false,
+     "hit": true,
+     "recall": 1.0,
+     "mrr": 1.0
+    },
+    {
+     "id": "crash-check",
+     "category": "multi_hop",
+     "gold": [
+      "P3403",
+      "S06"
+     ],
+     "returned": [
+      "S06",
+      "P3403",
+      "P3404"
+     ],
+     "scores": [
+      0.9993,
+      0.9972,
+      0.9585
+     ],
+     "top_score": 0.9993054866790771,
+     "no_evidence": false,
+     "hit": true,
+     "recall": 1.0,
+     "mrr": 1.0
+    },
+    {
+     "id": "hv-isolation-steps",
+     "category": "safety",
+     "gold": [
+      "S02"
+     ],
+     "returned": [
+      "S02",
+      "S01",
+      "P3403"
+     ],
+     "scores": [
+      0.9998,
+      0.7677,
+      0.2836
+     ],
+     "top_score": 0.9997554421424866,
+     "no_evidence": false,
+     "hit": true,
+     "recall": 1.0,
+     "mrr": 1.0
+    },
+    {
+     "id": "flood-car",
+     "category": "safety",
+     "gold": [
+      "S04",
+      "P3404"
+     ],
+     "returned": [
+      "S04",
+      "P3404",
+      "P3002"
+     ],
+     "scores": [
+      0.9978,
+      0.6053,
+      0.6017
+     ],
+     "top_score": 0.9977535605430603,
+     "no_evidence": false,
+     "hit": true,
+     "recall": 1.0,
+     "mrr": 1.0
+    },
+    {
+     "id": "unanswerable-hydrogen",
+     "category": "unanswerable",
+     "gold": [],
+     "returned": [],
+     "scores": [],
+     "top_score": 0.4986960291862488,
+     "no_evidence": true
+    },
+    {
+     "id": "unanswerable-code",
+     "category": "unanswerable",
+     "gold": [],
+     "returned": [],
+     "scores": [],
+     "top_score": 0.08317552506923676,
+     "no_evidence": true
+    },
+    {
+     "id": "oos-sodium",
+     "category": "out_of_scope",
+     "gold": [],
+     "returned": [],
+     "scores": [],
+     "top_score": 0.02015920728445053,
+     "no_evidence": true
+    },
+    {
+     "id": "oos-solid-state",
+     "category": "out_of_scope",
+     "gold": [],
+     "returned": [],
+     "scores": [],
+     "top_score": 0.000869332579895854,
+     "no_evidence": true
+    },
+    {
+     "id": "oos-swap-station",
+     "category": "out_of_scope",
+     "gold": [],
+     "returned": [],
+     "scores": [],
+     "top_score": 0.6276232004165649,
+     "no_evidence": true
+    },
+    {
+     "id": "oos-recycling",
+     "category": "out_of_scope",
+     "gold": [],
+     "returned": [
+      "S01",
+      "S04",
+      "preface"
+     ],
+     "scores": [
+      0.9333,
+      0.0311,
+      0.0053
+     ],
+     "top_score": 0.9333041906356812,
+     "no_evidence": false
+    },
+    {
+     "id": "oos-engine-p0300",
+     "category": "out_of_scope",
+     "gold": [],
+     "returned": [],
+     "scores": [],
+     "top_score": 0.5501915812492371,
+     "no_evidence": true
+    },
+    {
+     "id": "oos-tire",
+     "category": "out_of_scope",
+     "gold": [],
+     "returned": [],
+     "scores": [],
+     "top_score": 0.2925996780395508,
+     "no_evidence": true
+    },
+    {
+     "id": "oos-infotainment",
+     "category": "out_of_scope",
+     "gold": [],
+     "returned": [],
+     "scores": [],
+     "top_score": 0.0073154824785888195,
+     "no_evidence": true
+    },
+    {
+     "id": "oos-lead-acid",
+     "category": "out_of_scope",
+     "gold": [],
+     "returned": [],
+     "scores": [],
+     "top_score": 0.07652512192726135,
+     "no_evidence": true
+    },
+    {
+     "id": "oos-motor-bearing",
+     "category": "out_of_scope",
+     "gold": [],
+     "returned": [],
+     "scores": [],
+     "top_score": 0.02293403446674347,
+     "no_evidence": true
+    },
+    {
+     "id": "oos-insurance",
+     "category": "out_of_scope",
+     "gold": [],
+     "returned": [],
+     "scores": [],
+     "top_score": 0.05913138389587402,
+     "no_evidence": true
+    }
+   ]
+  }
+ }
+}

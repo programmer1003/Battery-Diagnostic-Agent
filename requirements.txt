@@ -1,11 +1,37 @@
-langchain==0.0.184
+langchain>=0.2,<0.4
+langchain-core>=0.2,<0.4
+langchain-community>=0.2,<0.4
+langchain-openai>=0.1,<0.3
+langchain-huggingface>=0.0.3,<0.2
+langgraph>=0.2,<0.4
+langgraph-checkpoint-postgres==3.0.5
 PyPDF2==3.0.1
 python-dotenv==1.0.0
-streamlit==1.18.1
-openai==0.27.6
-faiss-cpu==1.7.4
-altair==4
-tiktoken==0.4.0
+streamlit>=1.68,<2
+altair>=5,<7
+langsmith>=0.16.10,<0.17
+openai>=1.30,<2
+redis>=5,<6
+SQLAlchemy>=2,<3
+psycopg[binary]>=3.1,<4
+fastapi>=0.110,<1
+uvicorn[standard]>=0.29,<1
+pandas>=2,<3
+# chromadb 0.5.x requires numpy<2. pyarrow 18.x ships an old msvcp140.dll (14.28) that makes onnxruntime/hnswlib crash with an access violation on Windows; 19.0.1 does not.
+numpy==1.26.4
+pyarrow==19.0.1
+sentence-transformers>=2.6,<4
+# chromadb 0.6.x pins chroma-hnswlib==0.7.6, which has no Windows/Python 3.12 wheel and needs MSVC to build.
+chromadb==0.5.4
+chroma-hnswlib==0.7.5
+# onnxruntime is pulled in by chromadb; 1.20.1 is the version verified with this stack.
+onnxruntime==1.20.1
+rank-bm25>=0.2,<1
+# Chinese tokenizer for BM25; without it BM25 splits on spaces and barely matches Chinese text.
+jieba==0.42.1
+datasets>=2.18,<4
+ragas==0.3.2
+tiktoken>=0.7,<1
 # uncomment to use huggingface llms
 # huggingface-hub==0.14.1
 

@@ -1,0 +1,57 @@
+{
+  "meta": {
+    "time": "2026-12-12T09:27:29+00:00",
+    "base_url": "http://127.0.0.1:8001",
+    "scenario": "lock",
+    "concurrency": 6,
+    "rate_limit_per_minute": 100000,
+    "stub_llm_seconds": "0.5"
+  },
+  "summary": {
+    "requests": 6,
+    "status_counts": {
+      "200": 2,
+      "409": 4
+    },
+    "error_rate": 0.6667,
+    "throughput_rps": 0.23,
+    "wall_seconds": 8.68,
+    "p50_seconds": 4.622,
+    "p95_seconds": 8.677,
+    "p99_seconds": 8.677,
+    "mean_seconds": 6.65,
+    "retry_after": []
+  },
+  "results": [
+    {
+      "status": 200,
+      "seconds": 4.622451700000056,
+      "retry_after": null
+    },
+    {
+      "status": 409,
+      "seconds": 4.942397799999981,
+      "retry_after": null
+    },
+    {
+      "status": 409,
+      "seconds": 4.94297349999988,
+      "retry_after": null
+    },
+    {
+      "status": 409,
+      "seconds": 4.943892000000233,
+      "retry_after": null
+    },
+    {
+      "status": 409,
+      "seconds": 6.695888799999921,
+      "retry_after": null
+    },
+    {
+      "status": 200,
+      "seconds": 8.676769700000023,
+      "retry_after": null
+    }
+  ]
+}
